@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Hand-written page content for the static SEO pages (US English, worldwide-friendly).
+"""Hand-written page content (NGSS-aligned since 29 Nov 2026) for the static SEO pages (US English, worldwide-friendly).
 Used by _tools/build_seo_pages.py. Edit text here, then re-run the builder.
 
 Each science topic maps to one adventure inside the game app (key = adventure name in index.html).
@@ -14,130 +14,283 @@ GRADES = {
     6: dict(ord="6th", age="11–12", emoji="🧪"),
 }
 
-GRADE_INTRO = {
-    1: "First graders learn science best through their senses: looking, listening, touching and asking “why?”. These free games cover the human body, animals, fruits and vegetables, colors and shapes, and the weather, with big pictures and read-aloud questions for early readers.",
-    2: "Second grade science builds on curiosity about the world outside: the Sun, Moon and stars, healthy habits, where animals live, how plants grow and how things move. Each game is short, picture-based and gives a hint instead of a red X.",
-    3: "Third graders are ready for simple cause and effect: why shadows change, what magnets attract, how rocks and soil differ, and how teeth and beaks fit the food animals eat. The games turn each idea into a quick picture quiz with a “Did you know?” fact.",
-    4: "Fourth grade science goes deeper into living things: how plants make food, why bees matter to flowers, where water comes from and goes, what makes a balanced plate, and how animals are built for their lives.",
-    5: "Fifth graders explore how systems work: animal senses, how seeds travel, the water cycle and how our body digests food. Questions ask kids to explain, not just name things.",
-    6: "Sixth grade science connects ideas: habitats and food chains, nutrients, magnets and motion, and states of matter. The games work as quick review before a test or as a warm-up at the start of a lesson.",
-}
+GRADE_INTRO = {1: '1st grade science in the Next Generation Science Standards (NGSS) covers light and sound, how plant and animal parts help them survive, how '
+    'parents help their young, and patterns of the Sun, Moon and stars. These free games follow those units with big pictures and read-aloud '
+    'questions.',
+ 2: '2nd grade NGSS science covers matter and materials, how plants depend on water, light and animals, habitats around the world, and how land and '
+    "water change Earth's surface. Each game is short and picture-based, with a hint instead of a red X.",
+ 3: '3rd grade NGSS science covers forces and magnets, life cycles and inherited traits, how animals survive in groups and changing habitats '
+    '(including fossils), and weather and climate. Each question ends with a short fact to remember.',
+ 4: '4th grade NGSS science covers energy and circuits, waves and how information travels, the structures plants and animals use to survive, and how '
+    'weathering, erosion, earthquakes and volcanoes shape Earth.',
+ 5: "5th grade NGSS science covers the properties of matter, food webs and how energy flows from the Sun, Earth's systems and water, and the Sun, "
+    'stars and gravity. Questions ask kids to explain, not just name things.',
+ 6: '6th grade (middle school) NGSS science covers cells and body systems, ecosystems and interactions, forces, motion and energy, and weather and '
+    'climate. The games work as quick review before a test or as a class warm-up.'}
 
-# slug, H1/keyword phrase, meta description, intro paragraph, two try-at-home ideas
-TOPICS = {
-    "My Body": dict(slug="body-parts-game-for-kids", kw="Body Parts Game for Kids",
-        meta="Free body parts and five senses game for kids ages 6–7. Picture questions about eyes, ears, nose and more. No ads, no sign-up.",
-        intro="This free game helps young kids name their body parts and learn what each one does: eyes to see, ears to hear, a nose to smell and legs to run. Every question has a picture and can be read aloud, so even early readers can play on their own.",
-        home=["Play “Simon says touch your…” and name each body part as you go.", "Close your eyes and guess a fruit by smell only. Which sense did you use?"]),
-    "Animal Friends": dict(slug="animal-sounds-game-for-kids", kw="Animal Sounds Game for Kids",
-        meta="Free animal sounds and animal facts game for kids ages 6–7: who says moo, who can fly, where animals live. Picture quiz, no ads.",
-        intro="Kids match animals to their sounds, find out which animals can fly or swim, and learn a fun fact about each one. It is a gentle first step into sorting animals by what they do and how they move.",
-        home=["Take a “sound walk” outside and list every animal you hear.", "Sort toy animals into groups: ones that fly, swim or walk."]),
-    "Yummy Garden": dict(slug="fruits-and-vegetables-game-for-kids", kw="Fruits and Vegetables Game for Kids",
-        meta="Free fruits and vegetables game for kids: name them, sort them and learn why they keep us healthy. Ages 6–7, picture-based, ad-free.",
-        intro="In this picture quiz, children spot fruits and vegetables, learn which part of a plant we eat, and discover why a colorful plate gives us energy. It pairs well with a trip to the grocery store or farmers market.",
-        home=["At the store, let your child find one fruit for every color of the rainbow.", "Cut an apple across the middle and count the seeds in the star shape."]),
-    "Colors & Shapes": dict(slug="colors-and-shapes-game-for-kids", kw="Colors and Shapes Game for Kids",
-        meta="Free colors and shapes game for kids ages 6–7: mix paint colors, spot circles, squares and triangles. Picture quiz, no ads, no sign-up.",
-        intro="Kids find out what happens when colors mix, spot shapes in everyday objects and practice the names of colors. It is early science and early math at the same time.",
-        home=["Mix two paint colors on a paper plate and predict the new color first.", "Go on a shape hunt: find three circles and three rectangles at home."]),
-    "Weather Fun": dict(slug="weather-game-for-kids", kw="Weather Game for Kids",
-        meta="Free weather game for kids ages 6–7: sun, rain, wind, clouds and rainbows. Learn what to wear in each weather. Picture quiz, ad-free.",
-        intro="This game teaches the basics of weather: sunny, rainy, windy and snowy days, what clouds bring, when rainbows appear and what clothes we wear in each kind of weather.",
-        home=["Keep a one-week weather chart with a drawing for each day.", "Spray water in the sunshine with your back to the Sun and look for a rainbow."]),
-    "Sky Watchers": dict(slug="sun-moon-and-stars-game-for-kids", kw="Sun, Moon and Stars Game for Kids",
-        meta="Free space game for kids ages 7–8: learn about the Sun, Moon and stars with picture questions and fun facts. No ads, no sign-up.",
-        intro="Kids explore the sky: why we have day and night, why the Moon seems to change shape, and what stars are. Short questions and fun facts make it a great first space game.",
-        home=["Draw the Moon every night for a week and compare the shapes.", "Use a flashlight and a ball to show how one side of Earth faces the Sun."]),
-    "Healthy Habits": dict(slug="healthy-habits-game-for-kids", kw="Healthy Habits Game for Kids",
-        meta="Free healthy habits game for kids ages 7–8: hand washing, sleep, exercise, brushing teeth and healthy food. Picture quiz, ad-free.",
-        intro="This game helps children understand why we wash our hands, brush our teeth, sleep well, drink water and move our bodies every day, with friendly pictures instead of rules.",
-        home=["Sing “Happy Birthday” twice while washing hands — that is about 20 seconds.", "Make a simple morning routine chart together with pictures."]),
-    "Animal Homes": dict(slug="animal-habitats-game-for-kids", kw="Animal Homes and Habitats Game for Kids",
-        meta="Free animal homes game for kids ages 7–8: nests, hives, burrows, dens and more. Learn where animals live. Picture quiz, no ads.",
-        intro="Kids match animals to their homes — a nest, a hive, a burrow, a den or the ocean — and learn why each home keeps the animal safe. It is a first look at habitats.",
-        home=["Look for a bird's nest or a spider web in your neighborhood (look, don't touch).", "Build a mini “burrow” with a cardboard box and talk about why animals dig."]),
-    "Green Friends": dict(slug="parts-of-a-plant-game-for-kids", kw="Parts of a Plant Game for Kids",
-        meta="Free parts of a plant game for kids ages 7–8: roots, stem, leaves, flowers and fruits. Picture quiz with fun facts. No ads.",
-        intro="Children learn the parts of a plant and what each part does, from roots that drink water to leaves that make food. The game uses clear pictures and a hint for every question.",
-        home=["Put a celery stick in colored water and check the leaves the next day.", "Grow a bean in a clear jar with wet paper towels and watch the root appear."]),
-    "Things That Move": dict(slug="transportation-game-for-kids", kw="Transportation Game for Kids",
-        meta="Free transportation game for kids ages 7–8: cars, trains, planes and ships — on land, water and air. Picture quiz, ad-free.",
-        intro="Kids sort vehicles by where they travel — land, water or air — and learn simple ideas about pushes, pulls and wheels. Great for children who love cars, trains and planes.",
-        home=["Race toy cars down a ramp made of a book. Does a steeper ramp go faster?", "Make a paper boat and test which shape floats longest."]),
-    "Light & Shadows": dict(slug="light-and-shadows-game-for-kids", kw="Light and Shadows Game for Kids",
-        meta="Free light and shadows game for kids ages 8–9: how shadows form, mirrors, light sources. Picture quiz with facts. No ads.",
-        intro="Kids discover how shadows form when an object blocks light, why shadows change size, and how mirrors reflect light. Each question ends with a short fact to remember.",
-        home=["Trace your shadow with chalk in the morning and again at noon.", "Make hand shadow animals with a flashlight on a wall."]),
-    "Magnet Magic": dict(slug="magnets-game-for-kids", kw="Magnets Game for Kids",
-        meta="Free magnets game for kids ages 8–9: what magnets attract, push and pull, poles. Picture quiz with hints. No ads, no sign-up.",
-        intro="This game shows which things a magnet attracts, what the north and south poles do and why magnets can push as well as pull. It is a perfect partner for a fridge-magnet experiment.",
-        home=["Test 10 objects at home with a fridge magnet and sort them into “sticks” and “doesn't stick”.", "Can a magnet work through paper? Through a book? Try it."]),
-    "Rocks & Soil": dict(slug="rocks-and-soil-game-for-kids", kw="Rocks and Soil Game for Kids",
-        meta="Free rocks and soil game for kids ages 8–9: sand, clay, pebbles and how soil helps plants grow. Picture quiz, ad-free.",
-        intro="Kids compare sand, clay and rocks, learn how soil forms and why plants need it. The questions use everyday examples like the playground, the garden and the beach.",
-        home=["Collect five small rocks and sort them by color, size and how rough they feel.", "Shake soil in a jar of water and watch the layers settle overnight."]),
-    "Food & Teeth": dict(slug="teeth-and-food-game-for-kids", kw="Teeth and Food Game for Kids",
-        meta="Free teeth and healthy food game for kids ages 8–9: types of teeth, tooth care and what animals eat. Picture quiz, no ads.",
-        intro="Children learn about different kinds of teeth and what each one does, how to keep teeth healthy, and how animal teeth match the food they eat.",
-        home=["Look in a mirror and count your teeth. Which ones bite and which ones chew?", "Compare what an apple slice looks like after biting with front teeth and back teeth."]),
-    "Birds & Insects": dict(slug="birds-and-insects-game-for-kids", kw="Birds and Insects Game for Kids",
-        meta="Free birds and insects game for kids ages 8–9: wings, legs, feelers and beaks. Learn how to tell them apart. Picture quiz, ad-free.",
-        intro="Kids learn how to tell insects from other small animals (six legs!), how bird beaks fit their food, and what feelers and wings are for.",
-        home=["Count the legs on a bug you find outside (look closely, don't touch).", "Put out a small dish of water and watch which birds visit."]),
-    "Plant Power": dict(slug="how-plants-grow-game-for-kids", kw="How Plants Grow Game for Kids",
-        meta="Free plant science game for kids ages 9–10: roots, stems, seeds, and how leaves use sunlight to make food. Quiz with facts. No ads.",
-        intro="This game explains how plants grow: roots take in water, stems carry it up, and leaves use sunlight, air and water to make food. Kids also learn what a seed needs to sprout.",
-        home=["Plant two seeds: keep one in the light and one in a dark cupboard. Compare after a week.", "Cover one leaf of a houseplant with foil for a few days and see what changes."]),
-    "Bee & Flower Lab": dict(slug="pollination-game-for-kids", kw="Pollination Game for Kids",
-        meta="Free pollination game for kids ages 9–10: how bees and butterflies help flowers make seeds. Picture quiz with fun facts. Ad-free.",
-        intro="Kids discover why bees visit flowers, what pollen and nectar are, and how insects help flowers make seeds and fruit. It is an easy way to explain why bees matter.",
-        home=["Watch a flowering plant for 10 minutes and count the insect visitors.", "Rub a cotton swab inside a flower and look at the yellow pollen it picks up."]),
-    "Water Detective": dict(slug="water-science-game-for-kids", kw="Water Science Game for Kids",
-        meta="Free water science game for kids ages 9–10: evaporation, sources of water and saving water. Picture quiz with hints. No ads.",
-        intro="Children learn where water comes from, what happens when water is heated, and simple ways to save water at home and school.",
-        home=["Leave a dish of water in the sun and mark the level each day.", "Time how long the tap runs while brushing teeth — then try with the tap off."]),
-    "Food Explorer": dict(slug="food-and-nutrition-game-for-kids", kw="Food and Nutrition Game for Kids",
-        meta="Free food and nutrition game for kids ages 9–10: where food comes from, plant and animal sources, balanced meals. Ad-free quiz.",
-        intro="Kids find out which foods come from plants and which come from animals, which part of a plant we eat, and what makes a balanced meal.",
-        home=["Sort your groceries into “from plants” and “from animals”.", "Plan a balanced lunch together using foods from different groups."]),
-    "Animal Detectives": dict(slug="animal-adaptations-game-for-kids", kw="Animal Adaptations Game for Kids",
-        meta="Free animal adaptations game for kids ages 9–10: ears, beaks, teeth and nests — how animals are built for their lives. No ads.",
-        intro="This game is about adaptations: why elephants have big ears, why beaks and teeth differ, and why birds build nests. Kids learn to connect an animal's body to the way it lives.",
-        home=["Pick an animal and draw it in a new home (desert, ocean, snow). What body parts would it need?", "Compare a duck's feet and a chicken's feet in photos. Why are they different?"]),
-    "Super Senses": dict(slug="animal-senses-game-for-kids", kw="Animal Senses Game for Kids",
-        meta="Free animal senses game for kids ages 10–11: how animals see, hear and smell, and how senses help them survive. Ad-free quiz.",
-        intro="Kids learn how animals use super senses — sharp eyes, big ears and powerful noses — to find food and stay safe, and how these compare with our own senses.",
-        home=["Play a blindfolded smell test with 5 kitchen spices.", "Cup your hands behind your ears and notice how sounds get louder."]),
-    "Seed Stories": dict(slug="seed-dispersal-game-for-kids", kw="Seed Dispersal Game for Kids",
-        meta="Free seed dispersal game for kids ages 10–11: how seeds travel by wind, water and animals, and how they germinate. No ads.",
-        intro="Children explore how seeds travel — floating on wind, drifting on water, or hitching a ride on animals — and what they need to germinate.",
-        home=["Collect different seeds on a walk and guess how each one travels.", "Drop a maple “helicopter” seed and a pebble from the same height. Which lands first?"]),
-    "Water Wonders": dict(slug="water-cycle-game-for-kids", kw="Water Cycle Game for Kids",
-        meta="Free water cycle game for kids ages 10–11: evaporation, condensation, clouds and rain, and saving water. Quiz with hints. No ads.",
-        intro="This game walks through the water cycle: the Sun warms water, it evaporates, cools into clouds and falls as rain. Kids also learn why saving water matters.",
-        home=["Put ice on a plate over a cup of warm water and watch “rain” form.", "Make a water cycle in a sealed bag taped to a sunny window."]),
-    "Food & Digestion": dict(slug="digestive-system-game-for-kids", kw="Digestive System Game for Kids",
-        meta="Free digestive system game for kids ages 10–11: from mouth to stomach to intestines. Learn how the body uses food. Ad-free quiz.",
-        intro="Kids follow food on its journey through the body — mouth, food pipe, stomach and intestines — and learn what each part does.",
-        home=["Chew a cracker slowly for 30 seconds. Does it start to taste sweet? (Saliva is working!)", "Lay out a 6-meter string — that is roughly how long an adult's small intestine is!"]),
-    "Living World": dict(slug="habitats-and-food-chains-game-for-kids", kw="Habitats and Food Chains Game for Kids",
-        meta="Free habitats and food chains game for kids ages 11–12: living vs non-living, habitats, plants and animals. Quiz with hints. No ads.",
-        intro="This game covers the living world: what makes something alive, how habitats provide food and shelter, and how plants and animals depend on each other.",
-        home=["List 10 things in your yard or park and sort them into living and non-living.", "Draw a food chain that starts with the Sun."]),
-    "Healthy Eating": dict(slug="nutrients-and-balanced-diet-game-for-kids", kw="Nutrients and Balanced Diet Game for Kids",
-        meta="Free nutrition game for kids ages 11–12: carbohydrates, proteins, fats, vitamins and minerals, and balanced meals. Ad-free quiz.",
-        intro="Kids learn the main nutrients — carbohydrates, proteins, fats, vitamins and minerals — what each one does and how to build a balanced meal.",
-        home=["Read a food label together and find the protein and sugar.", "Plan one balanced dinner for the family."]),
-    "Magnets & Motion": dict(slug="magnets-and-motion-game-for-kids", kw="Magnets and Motion Game for Kids",
-        meta="Free magnets and motion game for kids ages 11–12: magnetic poles, measuring length and types of motion. Quiz with hints. No ads.",
-        intro="This game combines magnets, measurement and motion: how poles attract and repel, how we measure length correctly and the different ways things move.",
-        home=["Make a compass: rub a needle with a magnet and float it on a leaf in water.", "Find examples of straight, circular and back-and-forth motion at home."]),
-    "Water & Materials": dict(slug="states-of-matter-game-for-kids", kw="States of Matter and Materials Game for Kids",
-        meta="Free states of matter game for kids ages 11–12: solid, liquid, gas, and separating mixtures. Picture quiz with hints. No ads.",
-        intro="Kids learn the three states of water — ice, water and vapor — what changes them, and simple ways to separate mixtures such as filtering and evaporation.",
-        home=["Freeze, melt and boil water (with an adult) and name each change.", "Mix sand and salt in water, then filter and let it dry. What is left?"]),
-}
+# slug, keyword (H1), meta, intro, try-at-home ideas, NGSS code + topic (empty ngss = health bonus topic)
+TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
+                   'kw': 'Light and Sound Game for 1st Grade',
+                   'meta': 'Free 1st grade light and sound game (NGSS 1-PS4): shadows, mirrors, light sources and vibrations. Picture quiz with '
+                           'hints. No ads.',
+                   'intro': 'This free game covers the 1st grade NGSS unit on light and sound: why we need light to see, how shadows form, what '
+                            'mirrors do, and how vibrating objects make sound. Every question has pictures and a hint, so early readers can play on '
+                            'their own.',
+                   'home': ['Hold a rubber band tight and pluck it. Watch it vibrate and listen to the sound.',
+                            'Make shadow puppets with a flashlight, then try a clear glass and a book. Which one makes a shadow?'],
+                   'ngss': '1-PS4',
+                   'ngss_label': 'Waves: Light and Sound'},
+ 'Plant & Animal Parts': {'slug': 'plant-and-animal-parts-game-1st-grade',
+                          'kw': 'Plant and Animal Parts Game for 1st Grade',
+                          'meta': 'Free 1st grade game on plant and animal parts (NGSS 1-LS1-1): roots, stems, leaves, wings, gills and more. '
+                                  'Picture quiz, no ads.',
+                          'intro': 'Kids learn how plant and animal parts help them survive: roots drink water, stems hold plants up, leaves make '
+                                   'food, wings help birds fly and gills let fish breathe. It matches the 1st grade NGSS idea that body parts have '
+                                   'jobs.',
+                          'home': ['Pull up a weed and look at its roots, stem and leaves. What does each part do?',
+                                   'Look at a bird, a cat and a fish in pictures. Which body parts help each one move?'],
+                          'ngss': '1-LS1-1',
+                          'ngss_label': 'Structure, Function, and Information Processing'},
+ 'Animal Parents & Babies': {'slug': 'animal-parents-and-babies-game-1st-grade',
+                             'kw': 'Animal Parents and Babies Game for 1st Grade',
+                             'meta': 'Free 1st grade game about animal parents and babies (NGSS 1-LS1-2, 1-LS3-1): how parents help young and why '
+                                     'babies look like parents.',
+                             'intro': 'This game explores how animal parents feed and protect their young, why babies call out, and how young '
+                                      'animals look like their parents but are not exactly the same — the 1st grade NGSS life science ideas.',
+                             'home': ['Look at family photos. Which features do you share with your parents?',
+                                      'Watch a video of a mother bird feeding chicks and count the trips she makes.'],
+                             'ngss': '1-LS1-2, 1-LS3-1',
+                             'ngss_label': 'Structure, Function, and Information Processing'},
+ 'Sun, Moon & Stars': {'slug': 'sun-moon-and-stars-game-1st-grade',
+                       'kw': 'Sun, Moon and Stars Game for 1st Grade',
+                       'meta': 'Free 1st grade space game (NGSS 1-ESS1): patterns of the Sun, Moon and stars, day and night, and daylight in '
+                               'different seasons. No ads.',
+                       'intro': 'Kids discover the patterns in the sky from the 1st grade NGSS space unit: the Sun rises in the east, the Moon seems '
+                                'to change shape, stars shine at night, and summer days are longer than winter days.',
+                       'home': ['Draw the Moon every night for two weeks and compare the shapes.',
+                                'Write down sunset time once a week. Are the days getting longer or shorter?'],
+                       'ngss': '1-ESS1',
+                       'ngss_label': 'Space Systems: Patterns and Cycles'},
+ 'Matter & Materials': {'slug': 'matter-and-materials-game-2nd-grade',
+                        'kw': 'Matter and Materials Game for 2nd Grade',
+                        'meta': "Free 2nd grade matter game (NGSS 2-PS1): solids and liquids, choosing materials, and changes you can or can't undo. "
+                                'Picture quiz, no ads.',
+                        'intro': 'This 2nd grade NGSS game helps kids sort solids and liquids, choose the best material for a job, and tell which '
+                                 'changes can be reversed (melting ice) and which cannot (cooking an egg).',
+                        'home': ['Freeze juice into ice pops, then let one melt. Can you freeze it again?',
+                                 'Test which materials soak up water: paper towel, foil, cloth and plastic.'],
+                        'ngss': '2-PS1',
+                        'ngss_label': 'Structure and Properties of Matter'},
+ 'Plants, Pollinators & Seeds': {'slug': 'plants-and-pollinators-game-2nd-grade',
+                                 'kw': 'Plants and Pollinators Game for 2nd Grade',
+                                 'meta': 'Free 2nd grade game on what plants need, pollination and seed dispersal (NGSS 2-LS2). Picture quiz with '
+                                         'fun facts. No ads.',
+                                 'intro': 'Kids learn what plants need to grow and how animals help them: bees carry pollen between flowers, and '
+                                          'birds and furry animals spread seeds. These are the 2nd grade NGSS ecosystem ideas.',
+                                 'home': ['Grow two bean plants: one with water and light, one without water. Compare after a week.',
+                                          'Wear an old sock over your shoe on a nature walk and see which seeds hitch a ride.'],
+                                 'ngss': '2-LS2',
+                                 'ngss_label': 'Interdependent Relationships in Ecosystems'},
+ 'Habitats Around the World': {'slug': 'animal-habitats-game-2nd-grade',
+                               'kw': 'Animal Habitats Game for 2nd Grade',
+                               'meta': 'Free 2nd grade habitats game (NGSS 2-LS4-1): nests, hives, burrows, deserts and ponds — where living things '
+                                       'live and why. No ads.',
+                               'intro': 'This game compares habitats — deserts, ponds, forests and underground burrows — and the living things that '
+                                        'call them home, matching the 2nd grade NGSS standard on diversity of life in different habitats.',
+                               'home': ['Visit a park and list the plants and animals you see in two different spots.',
+                                        'Build a shoebox habitat for a toy animal and explain what it needs.'],
+                               'ngss': '2-LS4-1',
+                               'ngss_label': 'Interdependent Relationships in Ecosystems'},
+ 'Land & Water on Earth': {'slug': 'land-and-water-game-2nd-grade',
+                           'kw': 'Land and Water Game for 2nd Grade',
+                           'meta': 'Free 2nd grade earth science game (NGSS 2-ESS1, 2-ESS2): erosion, volcanoes, maps, oceans and the Grand Canyon. '
+                                   'Picture quiz, no ads.',
+                           'intro': 'Kids explore how land changes — slowly by wind and water erosion, or quickly by volcanoes and earthquakes — and '
+                                    "where water is found on Earth. It follows the 2nd grade NGSS Earth's systems unit.",
+                           'home': ['Build a sand hill and pour water down it. Watch erosion carve a path.',
+                                    'Find your town, a river and an ocean on a map or globe.'],
+                           'ngss': '2-ESS1, 2-ESS2',
+                           'ngss_label': "Earth's Systems: Processes That Shape the Earth"},
+ 'Healthy Habits': {'slug': 'healthy-habits-game-for-kids',
+                    'kw': 'Healthy Habits Game for Kids',
+                    'meta': 'Free healthy habits game for kids: hand washing, brushing teeth, sleep, exercise and smart snacks. A health bonus '
+                            'topic. No ads.',
+                    'intro': 'A health bonus topic for early grades: why we wash our hands, brush twice a day, sleep well, cover sneezes and play '
+                             'actively every day.',
+                    'home': ['Sing “Happy Birthday” twice while washing hands — that is about 20 seconds.',
+                             'Make a morning routine chart together with pictures.'],
+                    'ngss': '',
+                    'ngss_label': 'Health bonus (not NGSS)'},
+ 'Forces & Magnets': {'slug': 'forces-and-magnets-game-3rd-grade',
+                      'kw': 'Forces and Magnets Game for 3rd Grade',
+                      'meta': 'Free 3rd grade forces game (NGSS 3-PS2): pushes and pulls, patterns of motion, magnets, poles and compasses. Quiz '
+                              'with hints. No ads.',
+                      'intro': 'This game covers the 3rd grade NGSS forces unit: pushes and pulls change motion, some motion repeats in patterns, '
+                               'and magnets attract or repel without touching.',
+                      'home': ['Test 10 objects with a fridge magnet and sort them into “sticks” and “doesn’t stick”.',
+                               'Time a swing going back and forth 10 times. Does it repeat in a pattern?'],
+                      'ngss': '3-PS2',
+                      'ngss_label': 'Forces and Interactions'},
+ 'Life Cycles & Traits': {'slug': 'life-cycles-game-3rd-grade',
+                          'kw': 'Life Cycles Game for 3rd Grade',
+                          'meta': 'Free 3rd grade life cycles and traits game (NGSS 3-LS1, 3-LS3): butterflies, frogs, seeds, inherited traits and '
+                                  'learned behaviors.',
+                          'intro': 'Kids learn the life cycles of plants, butterflies and frogs, and the difference between traits inherited from '
+                                   'parents and behaviors that are learned — the 3rd grade NGSS life cycles and traits unit.',
+                          'home': ['Plant a bean seed and draw it every two days to make a life cycle book.',
+                                   'Make a family chart of eye and hair color. Which traits do relatives share?'],
+                          'ngss': '3-LS1, 3-LS3',
+                          'ngss_label': 'Inheritance and Variation of Traits: Life Cycles and Traits'},
+ 'Survival & Fossils': {'slug': 'adaptations-and-fossils-game-3rd-grade',
+                        'kw': 'Adaptations and Fossils Game for 3rd Grade',
+                        'meta': 'Free 3rd grade game on adaptations, animal groups, habitat change and fossils (NGSS 3-LS2, 3-LS4). Picture quiz, no '
+                                'ads.',
+                        'intro': 'This game explains how animals survive: living in groups, camouflage, body features suited to their habitat, and '
+                                 'what fossils tell us about life long ago. It follows the 3rd grade NGSS ecosystems standards.',
+                        'home': ['Press a shell or leaf into play dough to make a “fossil” print.',
+                                 'Hide colored paper “bugs” on a green lawn. Which colors are hardest to find?'],
+                        'ngss': '3-LS2, 3-LS4',
+                        'ngss_label': 'Interdependent Relationships in Ecosystems'},
+ 'Weather & Climate': {'slug': 'weather-and-climate-game-3rd-grade',
+                       'kw': 'Weather and Climate Game for 3rd Grade',
+                       'meta': 'Free 3rd grade weather and climate game (NGSS 3-ESS2, 3-ESS3): thermometers, wind vanes, climates and staying safe '
+                               'in storms. No ads.',
+                       'intro': 'Kids learn the tools that measure weather, the difference between weather and climate, climates around the world, '
+                                'and how people stay safe from hazards like tornadoes and floods — the 3rd grade NGSS weather unit.',
+                       'home': ['Record the temperature at the same time every day for a week and graph it.',
+                                'Make a simple wind vane with a straw, paper arrow and pencil.'],
+                       'ngss': '3-ESS2, 3-ESS3',
+                       'ngss_label': 'Weather and Climate'},
+ 'Energy': {'slug': 'energy-game-4th-grade',
+            'kw': 'Energy Game for 4th Grade',
+            'meta': 'Free 4th grade energy game (NGSS 4-PS3): speed and energy, collisions, circuits, heat, light and renewable energy. Quiz with '
+                    'hints. No ads.',
+            'intro': 'This game covers the 4th grade NGSS energy unit: faster objects have more energy, energy moves in collisions, circuits carry '
+                     'electricity, and energy changes form into light, heat and sound.',
+            'home': ['Roll two toy cars down ramps of different heights. Which one knocks a block farther?',
+                     'Rub your hands together for 10 seconds and feel the heat from friction.'],
+            'ngss': '4-PS3, 4-ESS3-1',
+            'ngss_label': 'Energy'},
+ 'Waves & Information': {'slug': 'waves-game-4th-grade',
+                         'kw': 'Waves Game for 4th Grade',
+                         'meta': 'Free 4th grade waves game (NGSS 4-PS4): water waves, sound, how we see, echoes and sending codes. Picture quiz '
+                                 'with hints. No ads.',
+                         'intro': 'Kids explore waves — crests and troughs, sound vibrations, light reflecting into our eyes — and how patterns like '
+                                  'Morse code and phone signals carry information, matching the 4th grade NGSS waves unit.',
+                         'home': ['Float a cork in a tub and make waves. Does the cork travel or bob up and down?',
+                                  'Send a message to a friend using flashlight flashes in a simple code.'],
+                         'ngss': '4-PS4',
+                         'ngss_label': 'Waves: Waves and Information'},
+ 'Animal & Plant Structures': {'slug': 'animal-and-plant-structures-game-4th-grade',
+                               'kw': 'Animal and Plant Structures Game for 4th Grade',
+                               'meta': 'Free 4th grade structures game (NGSS 4-LS1): animal senses, shells, thorns, roots and stems, and how the '
+                                       'brain gets messages. No ads.',
+                               'intro': 'This game shows how internal and external structures help plants and animals survive — thorns and shells '
+                                        'protect, roots and stems move water, and senses send information to the brain — the 4th grade NGSS '
+                                        'standard.',
+                               'home': ['Do a blindfolded smell test with 5 kitchen spices.',
+                                        'Put a celery stick in colored water and see the stem carry it to the leaves.'],
+                               'ngss': '4-LS1',
+                               'ngss_label': 'Structure, Function, and Information Processing'},
+ 'Earth Changes': {'slug': 'earth-changes-game-4th-grade',
+                   'kw': 'Earth Changes Game for 4th Grade',
+                   'meta': 'Free 4th grade earth science game (NGSS 4-ESS1, 4-ESS2, 4-ESS3): weathering, rock layers, earthquakes, volcanoes and '
+                           'deltas. No ads.',
+                   'intro': "Kids learn how Earth's surface changes: weathering breaks rock, erosion moves it, rock layers record history, and "
+                            "earthquakes and volcanoes happen along plate edges. It follows the 4th grade NGSS Earth's systems unit.",
+                   'home': ['Shake sugar cubes in a jar for a minute to see how rocks weather.',
+                            'Stack colored play dough layers and cut them to model rock layers.'],
+                   'ngss': '4-ESS1, 4-ESS2, 4-ESS3',
+                   'ngss_label': "Earth's Systems: Processes That Shape the Earth"},
+ 'Matter & Its Properties': {'slug': 'matter-properties-game-5th-grade',
+                             'kw': 'Properties of Matter Game for 5th Grade',
+                             'meta': 'Free 5th grade matter game (NGSS 5-PS1): particles, states of water, mixtures, dissolving, conservation of '
+                                     'mass and reactions. No ads.',
+                             'intro': 'This 5th grade NGSS game covers matter made of tiny particles, states of water, separating mixtures, why '
+                                      'total weight stays the same when things dissolve, and how reactions make new substances.',
+                             'home': ['Weigh a cup of water and a spoon of salt, mix them, and weigh again.',
+                                      'With an adult, mix baking soda and vinegar in a bottle and catch the gas in a balloon.'],
+                             'ngss': '5-PS1',
+                             'ngss_label': 'Structure and Properties of Matter'},
+ 'Food Webs & Energy': {'slug': 'food-webs-game-5th-grade',
+                        'kw': 'Food Webs Game for 5th Grade',
+                        'meta': 'Free 5th grade food web game (NGSS 5-LS1-1, 5-LS2-1): producers, consumers, decomposers and how plants grow from '
+                                'air and water. No ads.',
+                        'intro': 'Kids trace energy from the Sun through producers, consumers and decomposers, and learn that plants build their '
+                                 'bodies mostly from air and water — the 5th grade NGSS matter and energy in ecosystems unit.',
+                        'home': ['Draw a food web for your backyard or a park, starting with the Sun.',
+                                 'Keep a slice of bread in a sealed bag for a week and watch decomposers (mold) at work — don’t open it.'],
+                        'ngss': '5-PS3-1, 5-LS1-1, 5-LS2-1',
+                        'ngss_label': 'Matter and Energy in Organisms and Ecosystems'},
+ 'Earth Systems & Water': {'slug': 'earth-systems-and-water-game-5th-grade',
+                           'kw': "Earth's Systems and Water Game for 5th Grade",
+                           'meta': "Free 5th grade Earth's systems game (NGSS 5-ESS2, 5-ESS3): water cycle, oceans, ice, Earth's spheres and "
+                                   'protecting resources. No ads.',
+                           'intro': "This game covers Earth's four systems — land, water, air and living things — where Earth's water is found, the "
+                                    "water cycle, and how communities protect Earth's resources, following the 5th grade NGSS standards.",
+                           'home': ['Make a water cycle in a sealed bag taped to a sunny window.',
+                                    'Do a one-week home water audit and find two ways to save water.'],
+                           'ngss': '5-ESS2, 5-ESS3',
+                           'ngss_label': "Earth's Systems"},
+ 'Sun, Stars & Gravity': {'slug': 'sun-stars-and-gravity-game-5th-grade',
+                          'kw': 'Sun, Stars and Gravity Game for 5th Grade',
+                          'meta': 'Free 5th grade space game (NGSS 5-PS2-1, 5-ESS1): gravity, why the Sun looks bright, shadows, orbits and seasonal '
+                                  'constellations. No ads.',
+                          'intro': "Kids learn why the Sun looks brighter than other stars, how gravity pulls objects down, and how Earth's spin and "
+                                   'orbit cause changing shadows and seasonal star patterns — the 5th grade NGSS space unit.',
+                          'home': ['Trace a toy’s shadow with chalk at 9 am, noon and 3 pm.',
+                                   'Find the Big Dipper in the night sky and check again in a month.'],
+                          'ngss': '5-PS2-1, 5-ESS1',
+                          'ngss_label': 'Space Systems: Stars and the Solar System'},
+ 'Healthy Eating': {'slug': 'nutrition-game-for-kids',
+                    'kw': 'Nutrition Game for Kids',
+                    'meta': 'Free nutrition game for kids: proteins, carbohydrates, vitamins, minerals, fiber, water and balanced meals. A health '
+                            'bonus topic. No ads.',
+                    'intro': 'A health bonus topic for older elementary kids: the main nutrients, what each one does, and how to build a balanced '
+                             'meal.',
+                    'home': ['Read a food label together and find the protein and fiber.', 'Plan one balanced dinner for the family.'],
+                    'ngss': '',
+                    'ngss_label': 'Health bonus (not NGSS)'},
+ 'Cells & Body Systems': {'slug': 'cells-and-body-systems-game-6th-grade',
+                          'kw': 'Cells and Body Systems Game for 6th Grade',
+                          'meta': 'Free 6th grade life science game (NGSS MS-LS1): cells, chloroplasts, digestion, heart, lungs and senses. Quiz '
+                                  'with hints. No ads.',
+                          'intro': 'This middle school NGSS game covers cells as the building blocks of life and how body systems work together — '
+                                   'digestion, circulation, breathing and the senses.',
+                          'home': ['Look at an onion skin under a magnifying glass or microscope.',
+                                   'Measure your pulse at rest and after 1 minute of jumping jacks.'],
+                          'ngss': 'MS-LS1',
+                          'ngss_label': 'Structure, Function, and Information Processing'},
+ 'Ecosystems & Interactions': {'slug': 'ecosystems-game-6th-grade',
+                               'kw': 'Ecosystems Game for 6th Grade',
+                               'meta': 'Free 6th grade ecosystems game (NGSS MS-LS2): competition, mutualism, food webs, predators and how matter '
+                                       'and energy move. No ads.',
+                               'intro': 'Kids explore how living things interact — competition, mutualism and predation — and how matter cycles '
+                                        'while energy flows through ecosystems, following the middle school NGSS standards.',
+                               'home': ['Watch a bird feeder for 15 minutes and note which birds compete for food.',
+                                        'Build a food web with string connecting cards of plants and animals.'],
+                               'ngss': 'MS-LS2',
+                               'ngss_label': 'Matter and Energy in Organisms and Ecosystems'},
+ 'Forces, Motion & Energy': {'slug': 'forces-and-motion-game-6th-grade',
+                             'kw': 'Forces and Motion Game for 6th Grade',
+                             'meta': 'Free 6th grade physics game (NGSS MS-PS2, MS-PS3): force pairs, friction, mass, potential energy and '
+                                     'electromagnets. No ads.',
+                             'intro': 'This middle school NGSS game covers equal and opposite forces, friction, how mass affects motion, potential '
+                                      'and kinetic energy, and electromagnets.',
+                             'home': ['Slide a book across carpet, wood and tile. Which surface has the most friction?',
+                                      'With an adult, wrap wire around a nail and connect a battery to make an electromagnet.'],
+                             'ngss': 'MS-PS2, MS-PS3',
+                             'ngss_label': 'Forces and Interactions; Energy'},
+ 'Weather, Water & Climate': {'slug': 'weather-and-climate-game-6th-grade',
+                              'kw': 'Weather and Climate Game for 6th Grade',
+                              'meta': 'Free 6th grade weather game (NGSS MS-ESS2): water cycle energy, fronts, air pressure, ocean effects and '
+                                      'climate vs weather. No ads.',
+                              'intro': 'Kids learn what drives the water cycle, how air masses and fronts change the weather, why oceans moderate '
+                                       'climate, and how scientists measure air pressure — the middle school NGSS weather and climate unit.',
+                              'home': ['Track air pressure from a weather app for a week and compare it with the weather.',
+                                       'Compare the yearly temperatures of a coastal city and an inland city.'],
+                              'ngss': 'MS-ESS2',
+                              'ngss_label': 'Weather and Climate'}}
 
 BRAIN = {  # id in BGAMES -> page
     "mem": dict(slug="memory-games-for-kids", name="Memory Lights", kw="Memory Games for Kids", skill="working memory",

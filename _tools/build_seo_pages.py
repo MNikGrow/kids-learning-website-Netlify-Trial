@@ -16,6 +16,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://bodhicubs.com"
 TODAY = datetime.date.today().isoformat()
 GA = "G-YG3XM6J38Q"
+# Contact email shown on Privacy, Terms and About pages. MUST be set before publishing.
+CONTACT_EMAIL = ""
+LEGAL_UPDATED = "November 29, 2026"
 E = html.escape
 PAGES = []  # (path, lastmod, priority)
 
@@ -53,9 +56,11 @@ def load_game_data():
             if m.group(1) in adv:
                 adv[m.group(1)]["facts"] = re.findall(r'"(.*?)"', m.group(2))
     classes = {}
-    for m in re.finditer(r"(\d):\{label:'Class \d',age:'[^']*',emoji:'[^']*'[^}]*?adv:(\[[^\]]*\]|CL4\.slice\(\))", s):
+    for m in re.finditer(r"(\d):\{label:'(?:Class|Grade) \d',age:'[^']*',emoji:'[^']*'[^}]*?adv:(\[[^\]]*\]|CL4\.slice\(\))", s):
         classes[int(m.group(1))] = m.group(2)
-    for m in re.finditer(r"CLASSES\[(\d)\]=\{label:'Class \d'.*?adv:(\[[^\]]*\])", s):
+    for m in re.finditer(r"CLASSES\[(\d)\]=\{label:'(?:Class|Grade) \d'.*?adv:(\[[^\]]*\])", s):
+        classes[int(m.group(1))] = m.group(2)
+    for m in re.finditer(r"CLASSES\[(\d)\]\.adv=(\[[^\]]*\])", s):  # later overrides (NGSS lists)
         classes[int(m.group(1))] = m.group(2)
     cl4 = re.findall(r'^"([^"]+)":\{accent:', s, re.M)
     grade_topics = {g: (cl4 if v.startswith("CL4") else re.findall(r'"(.*?)"', v)) for g, v in classes.items()}
@@ -80,6 +85,18 @@ def us(text):
 
 def grade_name(g):
     return "%s Grade" % GRADES[g]["ord"]
+
+
+def ngss_note(T, g):
+    if T.get("ngss"):
+        return "Grade guide: %s (ages %s). Matches NGSS %s — %s." % (grade_name(g), GRADES[g]["age"], E(T["ngss"]), E(T["ngss_label"]))
+    return "Grade guide: %s (ages %s). Health bonus topic (not part of NGSS science standards)." % (grade_name(g), GRADES[g]["age"])
+
+
+def contact_html():
+    if CONTACT_EMAIL:
+        return '<a href="mailto:%s">%s</a>' % (E(CONTACT_EMAIL), E(CONTACT_EMAIL))
+    return '<mark>[contact email to be added before publishing]</mark>'
 
 
 def topic_url(t):
@@ -130,7 +147,7 @@ def page(path, title, meta, h1, body, crumbs, lead="", cta=None, ld=(), priority
 <link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="theme-color" content="#684bff">
 <link rel="stylesheet" href="/assets/site.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}',{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>
 {"".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in lds)}
 </head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/">Bodhi<span>Cubs</span> <b aria-hidden="true">🐘</b></a><nav aria-label="Main">{nav}</nav></div></header>
@@ -143,7 +160,7 @@ def page(path, title, meta, h1, body, crumbs, lead="", cta=None, ld=(), priority
 </main>
 <footer class="foot"><div class="wrap">
 <p><b>BodhiCubs</b> — free, ad-free science games, brain games and mindful breathing for kids ages 6–12. No sign-up, no ads, no chat. Progress stays on your own device.</p>
-<p><a href="/science-games/">Science games</a> · <a href="/brain-games/">Brain games</a> · <a href="/learning-games/">Learning games</a> · <a href="/calm-minute/">Calm Minute</a> · <a href="/printables/">Free printables</a> · <a href="/blog/">Blog</a> · <a href="/parents-and-teachers/">Parents &amp; teachers</a> · <a href="/about/">About</a></p>
+<p><a href="/science-games/">Science games</a> · <a href="/brain-games/">Brain games</a> · <a href="/learning-games/">Learning games</a> · <a href="/calm-minute/">Calm Minute</a> · <a href="/printables/">Free printables</a> · <a href="/blog/">Blog</a> · <a href="/parents-and-teachers/">Parents &amp; teachers</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></p>
 <p class="small">© 2026 BodhiCubs</p></div></footer>
 </body></html>
 """
@@ -186,12 +203,15 @@ def topic_pages():
 <section><h2>Try it at home</h2><ul>{''.join('<li>%s</li>' % E(h) for h in T['home'])}</ul></section>
 <section><h2>More {grade_name(g).lower()} science games</h2>{cards([(topic_url(x), ADV[x]['card'] or '🔬', TOPICS[x]['kw'], us(ADV[x]['desc'])) for x in sibs])}
 <p><a href="{grade_url(g)}">See all {grade_name(g).lower()} science games →</a> · <a href="/brain-games/">Brain games</a> · <a href="/printables/">Free printables</a></p></section>
-<p class="small">Grade guide: {grade_name(g)} (ages {G['age']}). Based on science topics commonly taught in US elementary schools.</p>"""
+<p class="small">{ngss_note(T, g)}</p>"""
         ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": T["kw"], "description": T["meta"],
               "url": SITE + topic_url(t), "learningResourceType": ["Game", "Quiz"], "educationalLevel": "%s (ages %s)" % (grade_name(g), G["age"]),
               "isAccessibleForFree": True, "inLanguage": "en", "teaches": us(A["desc"]) or T["kw"],
               "audience": {"@type": "EducationalAudience", "educationalRole": "student"},
               "provider": {"@type": "Organization", "name": "BodhiCubs", "url": SITE + "/"}}
+        if T.get("ngss"):
+            ld["educationalAlignment"] = [{"@type": "AlignmentObject", "alignmentType": "teaches", "educationalFramework": "Next Generation Science Standards",
+                                           "targetName": c.strip(), "targetDescription": T["ngss_label"]} for c in T["ngss"].split(",")]
         page(topic_url(t), "%s (Free) | BodhiCubs" % T["kw"] if len(T["kw"]) < 44 else "%s | BodhiCubs" % T["kw"], T["meta"], T["kw"], body,
              [("/", "Home"), ("/science-games/", "Science Games"), (grade_url(g), grade_name(g)), (topic_url(t), T["kw"])],
              lead="Free · %s (ages %s) · %d questions · No ads, no sign-up" % (grade_name(g), G["age"], len(qs)),
@@ -210,7 +230,7 @@ def grade_pages():
 <p>Every grade turns its science questions into arcade games: Answer Catch, Memory Match, True or False and Balloon Pop{(', plus a special game — <a href="/learning-games/%s/">%s</a>' % (special[0]['slug'], E(special[0]['name']))) if special else ''}.</p>
 <h2>Other grades</h2>
 <p>{' · '.join('<a href="%s">%s science games</a>' % (grade_url(x), grade_name(x)) for x in GRADES if x != g)}</p>
-<p class="small">Topics are based on science units commonly taught in US {grade_name(g).lower()} classrooms.</p>"""
+<p class="small">Topics follow the {grade_name(g).lower()} units of the Next Generation Science Standards (NGSS) used by most US states{', plus a health bonus topic' if any(not TOPICS[t].get('ngss') for t in ts) else ''}.</p>"""
         title = "%s Science Games (Ages %s) – Free | BodhiCubs" % (grade_name(g), G["age"])
         meta = "Free %s science games for kids ages %s: %s. Picture quizzes with hints. No ads, no sign-up." % (
             grade_name(g).lower(), G["age"], ", ".join(us(t).lower() for t in ts[:4]))
@@ -324,7 +344,7 @@ def about_page():
     body = """<p><b>BodhiCubs</b> is a free, ad-free learning website for children aged 6–12. Kids learn science through picture quizzes and arcade games, train their thinking in the Brain Gym and take a one-minute breathing break in the Calm Minute.</p>
 <h2>Our promise</h2><ul class="ticks"><li>Free to play, with no ads.</li><li>No accounts, no chat and no personal data collected from children. Progress stays on your device.</li><li>Short sessions and gentle screen-time limits — we want kids learning, not hooked.</li><li>Mistakes become hints, so children learn by trying again.</li></ul>
 <h2>Why “Bodhi”?</h2><p><i>Bodhi</i> means “awakening” — a mind that is curious, calm and kind. Our guide, Bodhi, is a friendly baby elephant who shares a short thought about kindness, patience or noticing the world each day.</p>
-<h2>Contact</h2><p>Questions or ideas from parents and teachers are always welcome — use the feedback option inside the Parent &amp; Teacher Corner.</p>"""
+<h2>Contact</h2><p>Questions or ideas from parents and teachers are always welcome: """ + contact_html() + """. See our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms of Use</a>.</p>"""
     org = {"@context": "https://schema.org", "@type": "Organization", "name": "BodhiCubs", "url": SITE + "/", "logo": SITE + "/icon-512.png"}
     page("/about/", "About BodhiCubs – Free, Ad-Free Learning for Kids", "BodhiCubs is a free, ad-free learning website for kids ages 6–12: science games, brain games and mindful breathing. No accounts, no chat, no ads.",
          "About BodhiCubs", body, [("/", "Home"), ("/about/", "About")], ld=[org], priority="0.4")
@@ -345,6 +365,39 @@ def blog_pages():
     page("/blog/", "BodhiCubs Blog: Science, Brain Games & Calm for Kids",
          "Practical ideas for parents and teachers: easy science experiments, brain games, breathing exercises and screen-time tips for kids ages 6–12.",
          "The BodhiCubs Blog", body, [("/", "Home"), ("/blog/", "Blog")], lead="Short, practical ideas for parents and teachers of kids ages 6–12.", priority="0.7")
+
+
+def legal_pages():
+    c = contact_html()
+    priv = f"""<p class="small">Last updated: {LEGAL_UPDATED}</p>
+<p><b>The short version:</b> BodhiCubs is a free learning website for children. We do not show ads, we do not have accounts, and we do not ask children for personal information. Game progress stays in your own browser. We use Google Analytics only to count visits and improve the site, with advertising features turned off.</p>
+<h2>Who we are</h2><p>BodhiCubs (“we”, “us”) runs the website bodhicubs.com. Questions about this policy: {c}.</p>
+<h2>Information stored only on your device</h2><p>To make the games work, your browser saves a few things in its own local storage: a first name or nickname that your child may type, a buddy picture, stars, stickers, levels, streaks and settings such as sound and screen-time limits. <b>This information never leaves your device and is not sent to us.</b> You can delete it at any time with the Reset option in the Parent &amp; Teacher Corner or by clearing your browser data for bodhicubs.com.</p>
+<h2>Homework links and result codes</h2><p>Teachers and parents can create homework links, and children can create a short result code (which contains the nickname and score). These are made on your device and are shared only if you choose to share them, for example by copying or sending them in a message app. We do not receive them.</p>
+<h2>Website analytics</h2><p>We use Google Analytics 4 to understand how many people visit, which pages are used and what kind of device and browser they use, so we can improve the site. Google Analytics uses cookies and processes information such as your IP address, approximate location (country or city), pages viewed and the website that referred you. We have turned off Google signals and advertising personalization, we do not use the data for advertising, and we do not try to identify individual visitors. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>. Learn more in <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</p>
+<h2>Hosting and other services</h2><p>The site is hosted by Netlify, which processes technical information such as IP addresses in server logs to deliver and protect the website. Some printable pages load fonts from Google Fonts, which receives your IP address when the font is downloaded. If you share a result using your device’s share menu or a message app, that app’s own privacy policy applies.</p>
+<h2>Children’s privacy</h2><p>BodhiCubs is made for children ages 6–12 and their parents and teachers. We do not knowingly collect personal information from children: there are no accounts, no chat, no forms and no ads. If you believe a child has sent us personal information, contact us at {c} and we will delete it.</p>
+<h2>Your choices</h2><ul><li>Clear your browser data or use Reset to delete all game progress.</li><li>Block cookies or use the Google Analytics opt-out add-on to stop analytics.</li><li>We do not track visitors across other websites and we do not sell or share personal information. Our site does not respond differently to “Do Not Track” browser signals.</li></ul>
+<h2>Security</h2><p>The site uses HTTPS. Because we keep game data only on your device, the safety of that data also depends on the security of your device.</p>
+<h2>Changes</h2><p>If we change this policy, we will update the date at the top of this page. Important changes will be noted on the home page.</p>
+<h2>Contact</h2><p>{c}</p>"""
+    page("/privacy/", "Privacy Policy | BodhiCubs", "How BodhiCubs protects privacy: no ads, no accounts, no personal information from children. Game progress stays on your device.",
+         "Privacy Policy", priv, [("/", "Home"), ("/privacy/", "Privacy Policy")], priority="0.3")
+    terms = f"""<p class="small">Last updated: {LEGAL_UPDATED}</p>
+<p>Welcome to BodhiCubs. By using bodhicubs.com you agree to these Terms of Use. If you are a child, please use BodhiCubs with the permission of a parent, guardian or teacher.</p>
+<h2>1. Free educational service</h2><p>BodhiCubs provides free science games, brain games, a breathing exercise, articles and printables for learning at home and in classrooms. We may add, change or remove features at any time.</p>
+<h2>2. Personal and classroom use</h2><p>You may use the games and printables for personal, family, homeschool and classroom use, including printing copies for your students. You may not sell, resell, re-publish or redistribute our content, printables, images or code, or present them as your own, without our written permission. Linking to our pages is welcome.</p>
+<h2>3. Ownership</h2><p>The BodhiCubs name, the Bodhi character, the games, text, images and printables are owned by BodhiCubs and protected by copyright and other laws.</p>
+<h2>4. Acceptable use</h2><p>Please do not try to disrupt the website, copy it in bulk, break its security, or use it for any unlawful purpose.</p>
+<h2>5. Educational information and safety</h2><p>Our content is for general education and is written for children ages 6–12. We work to keep it accurate, but we cannot promise it is complete or error-free. Home activities and science experiments should always be done with adult supervision. Our breathing exercise and articles are not medical or professional advice; talk to a doctor or school counselor about health concerns.</p>
+<h2>6. Links to other websites</h2><p>We may link to other websites. We are not responsible for their content or privacy practices.</p>
+<h2>7. No warranty</h2><p>BodhiCubs is provided “as is” and “as available”, without warranties of any kind. We do not guarantee the site will always be available or free of errors.</p>
+<h2>8. Limitation of liability</h2><p>To the fullest extent permitted by law, BodhiCubs is not liable for any indirect, incidental or consequential damages arising from your use of the website. Some places do not allow these limits, so they may not apply to you.</p>
+<h2>9. Privacy</h2><p>Please read our <a href="/privacy/">Privacy Policy</a> to learn how we handle information.</p>
+<h2>10. Changes</h2><p>We may update these Terms. The date at the top shows the latest version. Continuing to use the site means you accept the updated Terms.</p>
+<h2>11. Contact</h2><p>{c}</p>"""
+    page("/terms/", "Terms of Use | BodhiCubs", "Terms of Use for BodhiCubs, the free learning website for kids: personal and classroom use, printables, safety and contact.",
+         "Terms of Use", terms, [("/", "Home"), ("/terms/", "Terms of Use")], priority="0.3")
 
 
 def not_found():
@@ -406,7 +459,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--accent)}.hint{color:#
 def main():
     os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
     open(os.path.join(ROOT, "assets", "site.css"), "w", encoding="utf-8").write(CSS)
-    topic_pages(); grade_pages(); science_hub(); brain_pages(); arcade_pages(); calm_page(); parents_page(); about_page(); blog_pages(); not_found()
+    topic_pages(); grade_pages(); science_hub(); brain_pages(); arcade_pages(); calm_page(); parents_page(); about_page(); legal_pages(); blog_pages(); not_found()
     n = sitemap()
     print("pages built:", len(PAGES), "| sitemap URLs:", n)
 

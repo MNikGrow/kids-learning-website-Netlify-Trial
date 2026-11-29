@@ -104,34 +104,34 @@ body="""
 <p><i>Safety first: an adult should help with anything hot, sharp or breakable. Don't eat or drink experiment materials.</i></p>
 
 <h2>1. Make a rainbow (ages 6+)</h2>
-<p>Place a glass of water on a sunny windowsill with white paper on the floor. Sunlight bends as it passes through the water and splits into colors. <a href="/science-games/light-and-shadows-game-for-kids/">Play the light and shadows game</a>.</p>
+<p>Place a glass of water on a sunny windowsill with white paper on the floor. Sunlight bends as it passes through the water and splits into colors. <a href="/science-games/light-and-sound-game-1st-grade/">Play the light and sound game</a>.</p>
 
 <h2>2. Colored celery (ages 6+)</h2>
-<p>Stand a celery stick in water with food coloring. After a day, the color climbs into the leaves — showing how a stem carries water. <a href="/science-games/parts-of-a-plant-game-for-kids/">Play the parts of a plant game</a>.</p>
+<p>Stand a celery stick in water with food coloring. After a day, the color climbs into the leaves — showing how a stem carries water. <a href="/science-games/animal-and-plant-structures-game-4th-grade/">Play the plant and animal structures game</a>.</p>
 
 <h2>3. Magnet hunt (ages 6+)</h2>
-<p>Give your child a fridge magnet and ten objects. Predict first, then test which ones stick. Most metals that stick contain iron. <a href="/science-games/magnets-game-for-kids/">Play the magnets game</a>.</p>
+<p>Give your child a fridge magnet and ten objects. Predict first, then test which ones stick. Most metals that stick contain iron. <a href="/science-games/forces-and-magnets-game-3rd-grade/">Play the forces and magnets game</a>.</p>
 
 <h2>4. Sink or float (ages 6+)</h2>
 <p>Fill a bowl with water and test a coin, a cork, a spoon, an apple and a leaf. Then try making a sinking ball of foil float by reshaping it into a boat.</p>
 
 <h2>5. Shadow tracing (ages 7+)</h2>
-<p>Trace a toy's shadow with chalk in the morning and again at lunchtime. The shadow changes length and direction as the Sun moves across the sky. <a href="/science-games/sun-moon-and-stars-game-for-kids/">Play the Sun, Moon and stars game</a>.</p>
+<p>Trace a toy's shadow with chalk in the morning and again at lunchtime. The shadow changes length and direction as the Sun moves across the sky. <a href="/science-games/sun-stars-and-gravity-game-5th-grade/">Play the Sun, stars and gravity game</a>.</p>
 
 <h2>6. Bean in a jar (ages 6+)</h2>
-<p>Put a dry bean between a wet paper towel and the side of a clear jar. Within days, a root grows down and a shoot grows up. <a href="/science-games/how-plants-grow-game-for-kids/">Play the how plants grow game</a>.</p>
+<p>Put a dry bean between a wet paper towel and the side of a clear jar. Within days, a root grows down and a shoot grows up. <a href="/science-games/life-cycles-game-3rd-grade/">Play the life cycles game</a>.</p>
 
 <h2>7. Water cycle in a bag (ages 8+)</h2>
-<p>Put a little water in a zip-top bag, seal it and tape it to a sunny window. Water evaporates, condenses on the plastic and “rains” back down. <a href="/science-games/water-cycle-game-for-kids/">Play the water cycle game</a>.</p>
+<p>Put a little water in a zip-top bag, seal it and tape it to a sunny window. Water evaporates, condenses on the plastic and “rains” back down. <a href="/science-games/earth-systems-and-water-game-5th-grade/">Play the Earth’s systems and water game</a>.</p>
 
 <h2>8. Soil layers in a jar (ages 8+)</h2>
-<p>Shake garden soil in a jar of water and leave it overnight. Heavy sand settles first, then silt, then clay — with bits of plants floating on top. <a href="/science-games/rocks-and-soil-game-for-kids/">Play the rocks and soil game</a>.</p>
+<p>Shake garden soil in a jar of water and leave it overnight. Heavy sand settles first, then silt, then clay — with bits of plants floating on top. <a href="/science-games/land-and-water-game-2nd-grade/">Play the land and water game</a>.</p>
 
 <h2>9. Salt and sand separation (ages 10+)</h2>
-<p>Mix sand and salt into water. Filter through a coffee filter to catch the sand, then let the salty water dry in a dish to get the salt back. <a href="/science-games/states-of-matter-game-for-kids/">Play the states of matter game</a>.</p>
+<p>Mix sand and salt into water. Filter through a coffee filter to catch the sand, then let the salty water dry in a dish to get the salt back. <a href="/science-games/matter-properties-game-5th-grade/">Play the properties of matter game</a>.</p>
 
 <h2>10. Make a compass (ages 10+)</h2>
-<p>With an adult, stroke a sewing needle about 30 times in one direction with a magnet. Float it on a leaf in a bowl of water — it turns to point north–south. <a href="/science-games/magnets-and-motion-game-for-kids/">Play the magnets and motion game</a>.</p>
+<p>With an adult, stroke a sewing needle about 30 times in one direction with a magnet. Float it on a leaf in a bowl of water — it turns to point north–south. <a href="/science-games/forces-and-motion-game-6th-grade/">Play the forces and motion game</a>.</p>
 
 <h2>Turn it into real science</h2>
 <ul>
