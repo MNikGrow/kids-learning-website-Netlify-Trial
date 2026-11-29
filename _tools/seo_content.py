@@ -37,7 +37,7 @@ TOPICS = {
         meta="Free fruits and vegetables game for kids: name them, sort them and learn why they keep us healthy. Ages 6–7, picture-based, ad-free.",
         intro="In this picture quiz, children spot fruits and vegetables, learn which part of a plant we eat, and discover why a colorful plate gives us energy. It pairs well with a trip to the grocery store or farmers market.",
         home=["At the store, let your child find one fruit for every color of the rainbow.", "Cut an apple across the middle and count the seeds in the star shape."]),
-    "Colours & Shapes": dict(slug="colors-and-shapes-game-for-kids", kw="Colors and Shapes Game for Kids",
+    "Colors & Shapes": dict(slug="colors-and-shapes-game-for-kids", kw="Colors and Shapes Game for Kids",
         meta="Free colors and shapes game for kids ages 6–7: mix paint colors, spot circles, squares and triangles. Picture quiz, no ads, no sign-up.",
         intro="Kids find out what happens when colors mix, spot shapes in everyday objects and practice the names of colors. It is early science and early math at the same time.",
         home=["Mix two paint colors on a paper plate and predict the new color first.", "Go on a shape hunt: find three circles and three rectangles at home."]),

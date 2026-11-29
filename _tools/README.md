@@ -16,6 +16,6 @@ and is linked from `/printables/index.html` and listed in `/sitemap.xml`.
   from `index.html`, so new adventures appear automatically once their text is added to `seo_content.py`.
 - Run `python3 _tools/build_seo_pages.py` after any change, check the pages, then open a pull request.
 - Deep links into the app: `/?grade=3`, `/?adv=<slug>`, `/?brain=<id>`, `/?game=<id>&grade=<n>`, `/?calm=1`, `/?teacher=1`.
-- Target audience for SEO: USA first (grades + ages, US spelling), worldwide-friendly. CBSE/NCERT only as a secondary note.
+- Target audience: USA schools and families (US grades + ages, US spelling, US examples). No Indian curricula (CBSE/NCERT/ICSE).
 - `netlify.toml` skips deploys when a push only touches `_tools/` (saves Netlify credits).
 - Log every SEO change in `_tools/seo_log.md`.

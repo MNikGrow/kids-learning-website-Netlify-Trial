@@ -186,7 +186,7 @@ def topic_pages():
 <section><h2>Try it at home</h2><ul>{''.join('<li>%s</li>' % E(h) for h in T['home'])}</ul></section>
 <section><h2>More {grade_name(g).lower()} science games</h2>{cards([(topic_url(x), ADV[x]['card'] or '🔬', TOPICS[x]['kw'], us(ADV[x]['desc'])) for x in sibs])}
 <p><a href="{grade_url(g)}">See all {grade_name(g).lower()} science games →</a> · <a href="/brain-games/">Brain games</a> · <a href="/printables/">Free printables</a></p></section>
-<p class="small">Grade guide: {grade_name(g)} (ages {G['age']}). Also matches Class {g} primary science (CBSE/NCERT EVS themes).</p>"""
+<p class="small">Grade guide: {grade_name(g)} (ages {G['age']}). Based on science topics commonly taught in US elementary schools.</p>"""
         ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": T["kw"], "description": T["meta"],
               "url": SITE + topic_url(t), "learningResourceType": ["Game", "Quiz"], "educationalLevel": "%s (ages %s)" % (grade_name(g), G["age"]),
               "isAccessibleForFree": True, "inLanguage": "en", "teaches": us(A["desc"]) or T["kw"],
@@ -210,7 +210,7 @@ def grade_pages():
 <p>Every grade turns its science questions into arcade games: Answer Catch, Memory Match, True or False and Balloon Pop{(', plus a special game — <a href="/learning-games/%s/">%s</a>' % (special[0]['slug'], E(special[0]['name']))) if special else ''}.</p>
 <h2>Other grades</h2>
 <p>{' · '.join('<a href="%s">%s science games</a>' % (grade_url(x), grade_name(x)) for x in GRADES if x != g)}</p>
-<p class="small">Also matches Class {g} primary science (CBSE/NCERT EVS themes).</p>"""
+<p class="small">Topics are based on science units commonly taught in US {grade_name(g).lower()} classrooms.</p>"""
         title = "%s Science Games (Ages %s) – Free | BodhiCubs" % (grade_name(g), G["age"])
         meta = "Free %s science games for kids ages %s: %s. Picture quizzes with hints. No ads, no sign-up." % (
             grade_name(g).lower(), G["age"], ", ".join(us(t).lower() for t in ts[:4]))
