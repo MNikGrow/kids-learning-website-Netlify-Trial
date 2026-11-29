@@ -17,7 +17,7 @@ SITE = "https://bodhicubs.com"
 TODAY = datetime.date.today().isoformat()
 GA = "G-YG3XM6J38Q"
 # Contact email shown on Privacy, Terms and About pages. MUST be set before publishing.
-CONTACT_EMAIL = ""
+CONTACT_EMAIL = "bodhicubs@gmail.com"
 LEGAL_UPDATED = "November 29, 2026"
 E = html.escape
 PAGES = []  # (path, lastmod, priority)
