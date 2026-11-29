@@ -695,19 +695,24 @@ function sceneSVG(key){
 const EXTRA={
 "Plant Power":[
  {q:"Which part holds a plant upright and carries water up to the leaves?",a:["Stem","Petal","Seed","Pebble"],c:0,i:["🌿","🌸","🌰","🪨"],tip:"Look at the long green part between the roots and the flower.",ok:"The stem supports the plant and carries water upwards!",icon:"🌿"},
- {q:"What do we call a tiny new plant that grows out of a seed?",a:["Seedling","Pebble","Egg","Cub"],c:0,i:["🌱","🪨","🥚","🐻"],tip:"It is small, green and just beginning to grow.",ok:"A baby plant is called a seedling!",icon:"🌱"}],
+ {q:"What do we call a tiny new plant that grows out of a seed?",a:["Seedling","Pebble","Egg","Cub"],c:0,i:["🌱","🪨","🥚","🐻"],tip:"It is small, green and just beginning to grow.",ok:"A baby plant is called a seedling!",icon:"🌱"},
+ {q:"What gas do plants take in from the air to make food?",a:["Carbon dioxide","Smoke","Helium","Steam"],c:0,i:["🌬️","💨","🎈","♨️"],tip:"We breathe this gas out!",ok:"Plants take in carbon dioxide and give out oxygen.",icon:"🍃"}],
 "Bee & Flower Lab":[
  {q:"What sweet liquid inside flowers do bees collect?",a:["Nectar","Soap","Sand","Ink"],c:0,i:["🍯","🧼","🏖️","🖋️"],tip:"Bees turn it into honey!",ok:"Bees collect nectar and turn it into honey.",icon:"🍯"},
- {q:"Which part of a flower has bright colours that attract insects?",a:["Petals","Roots","Bark","Pebbles"],c:0,i:["🌷","🌱","🌳","🪨"],tip:"Look at the colourful parts around the middle.",ok:"Colourful petals invite insects to visit!",icon:"🌷"}],
+ {q:"Which part of a flower has bright colours that attract insects?",a:["Petals","Roots","Bark","Pebbles"],c:0,i:["🌷","🌱","🌳","🪨"],tip:"Look at the colourful parts around the middle.",ok:"Colourful petals invite insects to visit!",icon:"🌷"},
+ {q:"After pollination, what can a flower grow into?",a:["A fruit with seeds","A rock","A cloud","A leaf only"],c:0,i:["🍎","🪨","☁️","🍃"],tip:"Think of an apple blossom.",ok:"Pollinated flowers can grow into fruits that hold seeds.",icon:"🍎"}],
 "Water Detective":[
  {q:"What do we call water that falls from clouds?",a:["Rain","Dust","Smoke","Sand"],c:0,i:["🌧️","💨","🌫️","🏖️"],tip:"Clouds hold tiny drops of water.",ok:"Rain falls from clouds and fills rivers and ponds.",icon:"🌧️"},
- {q:"What happens to water when it gets very, very cold?",a:["It freezes into ice","It turns into steam","It disappears forever","It turns into sand"],c:0,i:["🧊","♨️","💨","🏖️"],tip:"Think about water in a freezer.",ok:"Cold turns water into solid ice!",icon:"🧊"}],
+ {q:"What happens to water when it gets very, very cold?",a:["It freezes into ice","It turns into steam","It disappears forever","It turns into sand"],c:0,i:["🧊","♨️","💨","🏖️"],tip:"Think about water in a freezer.",ok:"Cold turns water into solid ice!",icon:"🧊"},
+ {q:"Which of these is a way water returns to the air from plants?",a:["Leaves give off water vapor","Roots shout","Flowers freeze","Stems melt"],c:0,i:["🍃","📢","❄️","🫠"],tip:"Tiny holes in leaves let water out.",ok:"Plants give off water vapor through their leaves.",icon:"💨"}],
 "Food Explorer":[
  {q:"Milk comes from which source?",a:["An animal","A rock","A machine","A tree"],c:0,i:["🐄","🪨","⚙️","🌳"],tip:"Look at who is standing in the field.",ok:"Milk comes from animals like cows, goats and buffaloes.",icon:"🥛"},
- {q:"Which of these grows on a tree?",a:["Mango","Potato","Carrot","Onion"],c:0,i:["🥭","🥔","🥕","🧅"],tip:"The others grow under the soil.",ok:"Mangoes grow on trees. Potatoes, carrots and onions grow underground.",icon:"🥭"}],
+ {q:"Which of these grows on a tree?",a:["Mango","Potato","Carrot","Onion"],c:0,i:["🥭","🥔","🥕","🧅"],tip:"The others grow under the soil.",ok:"Mangoes grow on trees. Potatoes, carrots and onions grow underground.",icon:"🥭"},
+ {q:"Which of these foods comes from an animal?",a:["Honey","Rice","Apple","Spinach"],c:0,i:["🍯","🍚","🍎","🥬"],tip:"Bees make it.",ok:"Honey is made by bees from flower nectar.",icon:"🐝"}],
 "Animal Detectives":[
  {q:"Which animal lives in water and breathes with gills?",a:["Fish","Cow","Parrot","Dog"],c:0,i:["🐟","🐄","🦜","🐕"],tip:"It swims all day long!",ok:"Fish use gills to take in air from the water.",icon:"🐟"},
- {q:"Which body part helps a bird to fly?",a:["Wings","Horns","Whiskers","Hooves"],c:0,i:["🪽","🐂","🐈","🐎"],tip:"Birds flap these in the sky.",ok:"Wings and light feathers help birds fly!",icon:"🦅"}]
+ {q:"Which body part helps a bird to fly?",a:["Wings","Horns","Whiskers","Hooves"],c:0,i:["🪽","🐂","🐈","🐎"],tip:"Birds flap these in the sky.",ok:"Wings and light feathers help birds fly!",icon:"🦅"},
+ {q:"Why do polar bears have thick fur and fat?",a:["To stay warm in the cold","To swim faster in hot water","To climb trees","To hide in deserts"],c:0,i:["❄️","🌊","🌳","🏜️"],tip:"They live where it is icy.",ok:"Thick fur and fat keep polar bears warm in the Arctic.",icon:"🐻‍❄️"}]
 };
 const FACTS={
 "Plant Power":["Some roots, like carrots, store food for the plant.","Sunflowers turn their faces to follow the sun!","Some seeds can sleep for years and wake up when it rains.","Tall trees can lift water many metres up!","A bean seedling can pop up in just a few days."],
@@ -754,79 +759,109 @@ mkAdv("My Body",M("🧍 Body Lab","💪 Body Boss","🧍","Eyes, ears, nose and 
 "Which part do we use to see?|👁️ Eyes|👂 Ears|👃 Nose|👅 Tongue|Close your eyes. What stops working?|Your eyes help you see colours, shapes and friends!|sky|👁️ 🌈 🧒",
 "Which part helps us hear music?|👂 Ears|👁️ Eyes|🦶 Feet|🖐️ Hands|Music is a sound.|Your ears catch sounds all around you.|sky|👂 🎵 🎶",
 "We smell flowers with our…|👃 Nose|👅 Tongue|🦵 Knee|👂 Ears|Sniff, sniff!|Your nose can smell yummy food and flowers.|sky|👃 🌸 🍰",
-"Which body part helps us walk and run?|🦵 Legs|🖐️ Hands|👂 Ears|👃 Nose|Think of football!|Strong legs help us walk, run and jump.|sky|🏃 👟 ⚽"]);
+"Which body part helps us walk and run?|🦵 Legs|🖐️ Hands|👂 Ears|👃 Nose|Think of football!|Strong legs help us walk, run and jump.|sky|🏃 👟 ⚽",
+"Which part do we use to taste food?|👅 Tongue|👁️ Eyes|👂 Ears|🦵 Knees|It is inside your mouth.|Your tongue tastes sweet, salty, sour and bitter food.|kitchen|👅 🍋 🍭",
+"Which part of the body helps us feel hot and cold?|🖐️ Skin|🦷 Teeth|💇 Hair|👃 Nose|It covers your whole body.|Your skin can feel hot, cold, soft and rough.|sky|🖐️ 🧊 ☀️"]);
 mkAdv("Animal Friends",M("🐮 Zoo Lab","🐮 Zoo Pal","🐮","Sounds, wings and homes","#f2a11f","#ffd550","#fff9df","yellow","Bee & Flower Lab"),[
 "Which animal says “Moo”?|🐄 Cow|🐶 Dog|🐱 Cat|🐑 Sheep|It gives us milk.|Cows give us milk.|forest|🐄 🥛 🌾",
 "Which animal says “Meow”?|🐱 Cat|🐄 Cow|🐸 Frog|🐘 Elephant|It loves to drink milk.|Cats purr when they are happy.|sky|🐱 🐟 🧶",
 "Which animal can fly?|🐦 Bird|🐟 Fish|🐄 Cow|🐢 Turtle|Look at the wings!|Birds have wings and feathers.|sky|🐦 ☁️ 🪶",
-"Which animal lives in water?|🐟 Fish|🐕 Dog|🐓 Hen|🐐 Goat|It swims all day.|Fish live in water and swim with fins.|water|🐟 🐠 🫧"]);
+"Which animal lives in water?|🐟 Fish|🐕 Dog|🐓 Hen|🐐 Goat|It swims all day.|Fish live in water and swim with fins.|water|🐟 🐠 🫧",
+"Which animal hops and says “Ribbit”?|🐸 Frog|🐄 Cow|🐱 Cat|🐘 Elephant|It lives near ponds.|Frogs hop on strong back legs and live near water.|water|🐸 🪷 💧",
+"Which animal has a long trunk?|🐘 Elephant|🐶 Dog|🐔 Hen|🐟 Fish|It is very big and gray.|An elephant uses its trunk to drink, smell and pick things up.|forest|🐘 🌳 💧"]);
 mkAdv("Yummy Garden",M("🍎 Fruit Lab","🍎 Fruit Hero","🍎","Fruits and vegetables","#31ad62","#9ee85c","#efffe9","green","Plant Power"),[
 "Which one is a fruit?|🍎 Apple|🥔 Potato|🧅 Onion|🥬 Spinach|It is sweet and grows on a tree.|Apples grow on trees.|sky|🍎 🌳 ☀️",
 "Which fruit is yellow and curved?|🍌 Banana|🍎 Apple|🍇 Grapes|🍉 Watermelon|Monkeys love it!|Bananas grow in big bunches.|sky|🍌 🐒 🌴",
 "Which vegetable is orange and crunchy?|🥕 Carrot|🍅 Tomato|🥦 Broccoli|🍆 Brinjal|Bunnies love it!|Carrots grow under the soil.|soil|🥕 🐇 🌱",
-"Which fruit is green outside and red inside?|🍉 Watermelon|🍌 Banana|🍋 Lemon|🍊 Orange|It is juicy in summer.|Watermelon is mostly water!|sky|🍉 ☀️ 💧"]);
+"Which fruit is green outside and red inside?|🍉 Watermelon|🍌 Banana|🍋 Lemon|🍊 Orange|It is juicy in summer.|Watermelon is mostly water!|sky|🍉 ☀️ 💧",
+"Which vegetable makes your eyes water when you cut it?|🧅 Onion|🥕 Carrot|🥒 Cucumber|🌽 Corn|It has many thin layers.|Cutting an onion lets out a gas that makes eyes water.|kitchen|🧅 🔪 💧",
+"Which fruit has its tiny seeds on the outside?|🍓 Strawberry|🍌 Banana|🍊 Orange|🍉 Watermelon|Look closely at a red, juicy fruit.|Strawberries wear their tiny seeds on the outside — about 200 on each berry!|sky|🍓 🔍 ✨"]);
 mkAdv("Colours & Shapes",M("🎨 Art Lab","🎨 Colour Champ","🎨","Paint, mix and spot shapes","#7049df","#9f88ff","#f2edff","purple","Animal Detectives"),[
 "What colour is the sun in a picture?|🟡 Yellow|🔵 Blue|🟢 Green|🟣 Purple|Look up in the sky!|The sun looks yellow in our drawings.|sky|☀️ 🌻 🖍️",
 "Which shape is round like a ball?|⚪ Circle|🔺 Triangle|⬜ Square|⭐ Star|A ball rolls well.|A circle has no corners.|sky|⚽ 🏀 🎾",
 "Mix blue and yellow. What colour do you get?|🟢 Green|🔴 Red|⚫ Black|🟣 Purple|Think of grass!|Blue + yellow makes green.|sky|🎨 🖌️ 💧",
-"Which shape has 3 sides?|🔺 Triangle|⬜ Square|⚪ Circle|⭐ Star|Think of a slice of pizza.|A triangle has 3 sides and 3 corners.|kitchen|🍕 🔺 📐"]);
+"Which shape has 3 sides?|🔺 Triangle|⬜ Square|⚪ Circle|⭐ Star|Think of a slice of pizza.|A triangle has 3 sides and 3 corners.|kitchen|🍕 🔺 📐",
+"Which shape has 4 equal sides?|⬜ Square|🔺 Triangle|⚪ Circle|🥚 Oval|Think of a window pane.|A square has 4 equal sides and 4 corners.|kitchen|⬜ 🪟 📐",
+"Mix red and white. What color do you get?|🩷 Pink|🟢 Green|🔵 Blue|🟤 Brown|Think of a flamingo!|Red mixed with white makes pink.|sky|🎨 🩷 🦩"]);
 mkAdv("Weather Fun",M("🌦️ Sky Lab","🌦️ Weather Wiz","🌦️","Rain, sun and rainbows","#1599e9","#67dcff","#eaf9ff","blue","Water Detective"),[
 "What do we use when it rains?|☂️ Umbrella|🧤 Gloves|🕶️ Sunglasses|👒 Sun hat|It keeps you dry.|An umbrella keeps rain off you.|water|🌧️ ☂️ 💧",
 "When do we wear a woolly sweater?|❄️ Cold day|☀️ Hot day|🏖️ Beach day|🍦 Ice-cream day|Brrr!|Wool keeps our body warm.|sky|🧶 ❄️ ☃️",
 "What shines in the sky in the day?|☀️ Sun|🌙 Moon|⭐ Stars|🔦 Torch|It is hot and bright.|The Sun gives us light and warmth.|sky|☀️ 🌤️ 🐦",
-"What can we see after rain and sunshine together?|🌈 Rainbow|❄️ Snow|🌪️ Tornado|🌋 Volcano|Look for many colours!|A rainbow has 7 colours.|sky|🌈 🌧️ ☀️"]);
+"What can we see after rain and sunshine together?|🌈 Rainbow|❄️ Snow|🌪️ Tornado|🌋 Volcano|Look for many colours!|A rainbow has 7 colours.|sky|🌈 🌧️ ☀️",
+"What do we call white flakes that fall on very cold days?|❄️ Snow|🌧️ Rain|☀️ Sunshine|🌈 Rainbow|You can build a snowman with it.|Snow is frozen water that falls as soft flakes.|sky|❄️ ⛄ 🧣",
+"What do we wear on a sunny day to protect our eyes?|🕶️ Sunglasses|🧤 Gloves|🧣 Scarf|🥾 Boots|They have dark lenses.|Sunglasses protect our eyes from bright sunlight.|sky|🕶️ ☀️ 🏖️"]);
 /* Class 2 */
 mkAdv("Sky Watchers",M("🌙 Sky Lab","🌙 Star Gazer","🌙","Sun, Moon and stars","#4a5ad8","#9aa6ff","#eef0ff","blue","Water Detective"),[
 "Which star gives us light and heat in the day?|☀️ Sun|🌙 Moon|🪐 Saturn|☄️ Comet|It is very bright and hot.|The Sun is a star. It gives us light and heat.|sky|☀️ ⭐ 🌤️",
 "What shines at night and changes shape?|🌙 Moon|☀️ Sun|🌈 Rainbow|☁️ Cloud|Look up after dark.|The Moon seems to change shape in a month.|forest|🌙 ⭐ 🦉",
 "What is the name of our home planet?|🌍 Earth|🔴 Mars|🪐 Saturn|☀️ Sun|We all live on it.|Earth is the only planet we know with life.|sky|🌍 🛰️ ✨",
-"When can we see stars most clearly?|🌌 On a clear night|☀️ At bright noon|🍽️ At lunch|☔ In heavy rain|Stars shine all the time.|Stars are always there, but sunlight hides them in the day.|forest|🌌 ⭐ 🔭"]);
+"When can we see stars most clearly?|🌌 On a clear night|☀️ At bright noon|🍽️ At lunch|☔ In heavy rain|Stars shine all the time.|Stars are always there, but sunlight hides them in the day.|forest|🌌 ⭐ 🔭",
+"How long does Earth take to spin around once?|🕐 One day|📅 One week|🗓️ One year|⏱️ One minute|Think of day and night.|Earth spins once every day, which gives us day and night.|sky|🌍 🔄 🌙",
+"Which planet is called the Red Planet?|🔴 Mars|🌍 Earth|🪐 Saturn|🔵 Neptune|Its dust is reddish.|Mars looks red because of rusty dust on its ground.|forest|🔴 🚀 ✨"]);
 mkAdv("Healthy Habits",M("🦷 Health Lab","🦷 Health Hero","🦷","Clean, strong and happy","#e94f61","#ffb04d","#fff2df","red","Food Explorer"),[
 "How often should we brush our teeth?|🦷 Twice a day|🚫 Never|📅 Only on Sunday|🍬 Only after sweets|Morning and night.|Brushing twice a day keeps teeth strong.|kitchen|🦷 🪥 ✨",
 "What should we do before eating?|🧼 Wash hands|🏃 Run around|📺 Watch TV|🎮 Play games|Germs hide on hands.|Washing hands removes germs.|kitchen|🧼 🙌 💧",
 "Which drink is good for strong bones?|🥛 Milk|🥤 Fizzy drink|🍬 Sweet syrup|🧃 Packed juice|Cows give it to us.|Milk has calcium for strong bones.|kitchen|🥛 🐄 🦴",
-"Why do we need sleep?|😴 To rest and grow|🍬 To get sweets|🌧️ To make rain|🚗 To drive|Our body is tired at night.|Sleep helps our body and brain rest and grow.|forest|😴 🌙 🛏️"]);
+"Why do we need sleep?|😴 To rest and grow|🍬 To get sweets|🌧️ To make rain|🚗 To drive|Our body is tired at night.|Sleep helps our body and brain rest and grow.|forest|😴 🌙 🛏️",
+"What should we cover when we sneeze?|🤧 Our nose and mouth|👟 Our shoes|🎒 Our bag|👂 Our ears|Use your elbow or a tissue.|Covering sneezes stops germs from spreading.|sky|🤧 🧻 💪",
+"Which is a healthy way to play?|🏃 Running outside|🛋️ Sitting all day|🍬 Eating candy|📺 Watching TV all day|Move your body!|Active play makes our heart and muscles strong.|sky|🏃 ⚽ 🌳"]);
 mkAdv("Animal Homes",M("🏠 Home Lab","🏠 Home Hero","🏠","Nests, hives and burrows","#f2a11f","#ffd550","#fff9df","yellow","Bee & Flower Lab"),[
 "Where does a bird live?|🪺 Nest|🐝 Hive|🕸️ Web|🏠 Stable|Birds build it in trees.|Birds build nests for eggs and chicks.|forest|🪺 🐦 🌳",
 "Where do bees live?|🍯 Hive|🪺 Nest|🕸️ Web|🏠 Stable|Honey is made there!|Bees live in hives and make honey.|forest|🐝 🍯 🌸",
 "Where does a spider live?|🕸️ Web|🍯 Hive|🪺 Nest|🏠 Stable|It spins it from silk.|Spiders spin webs to catch food.|forest|🕷️ 🕸️ 🪰",
-"A rabbit digs a home under the ground. What is it called?|🕳️ Burrow|🍯 Hive|🪺 Nest|🕸️ Web|It is a hole in the soil.|Rabbits live in burrows.|soil|🐇 🕳️ 🥕"]);
+"A rabbit digs a home under the ground. What is it called?|🕳️ Burrow|🍯 Hive|🪺 Nest|🕸️ Web|It is a hole in the soil.|Rabbits live in burrows.|soil|🐇 🕳️ 🥕",
+"Which animal lives in a den?|🦊 Fox|🐟 Fish|🐝 Bee|🐦 Sparrow|It is a cozy hole or cave.|Foxes, bears and wolves can live in dens.|forest|🦊 🕳️ 🌲",
+"Which animal carries its home on its back?|🐌 Snail|🐶 Dog|🐦 Bird|🐇 Rabbit|Its home is a shell.|A snail can hide inside its shell to stay safe.|forest|🐌 🍃 💧"]);
 mkAdv("Green Friends",M("🌻 Garden Lab","🌻 Green Star","🌻","Roots, leaves and fruits","#31ad62","#9ee85c","#efffe9","green","Plant Power"),[
 "Which part of a plant grows under the soil?|🌱 Root|🌸 Flower|🍃 Leaf|🍎 Fruit|You cannot see it easily.|Roots hold the plant and drink water.|soil|🌱 🪱 💧",
 "Which plant part is green and makes food?|🍃 Leaf|🌱 Root|🪨 Stone|🌰 Seed|It uses sunlight.|Leaves use sunlight to make food.|sky|🍃 ☀️ 🌿",
 "Which tree gives us mangoes?|🌳 Mango tree|🌵 Cactus|🌹 Rose bush|🌾 Wheat|It is a big tree.|Mango trees give us sweet fruits in summer.|sky|🥭 🌳 ☀️",
-"Plants need ___ to grow.|💧 Water and sunlight|🍫 Chocolate|🧸 Toys|📱 Phones|Think of what you give a plant.|Plants need water, air and sunlight.|sky|🪴 💧 ☀️"]);
+"Plants need ___ to grow.|💧 Water and sunlight|🍫 Chocolate|🧸 Toys|📱 Phones|Think of what you give a plant.|Plants need water, air and sunlight.|sky|🪴 💧 ☀️",
+"Which part of a plant holds it up and carries water?|🌿 Stem|🌸 Flower|🌰 Seed|🌱 Root hair|It is like a straw.|The stem holds the plant up and carries water to the leaves.|sky|🌿 💧 ⬆️",
+"Where do new plants usually grow from?|🌰 Seeds|🪨 Rocks|🧊 Ice|🧸 Toys|They are inside fruits.|A seed has a baby plant inside it.|soil|🌰 🌱 💧"]);
 mkAdv("Things That Move",M("🚗 Move Lab","🚗 Speedy Star","🚗","Planes, trains and ships","#7049df","#9f88ff","#f2edff","purple","Animal Detectives"),[
 "Which vehicle flies in the sky?|✈️ Aeroplane|🚂 Train|🚢 Ship|🚲 Bicycle|Look up high!|Aeroplanes fly high in the sky.|sky|✈️ ☁️ 🌤️",
 "Which vehicle sails on water?|🚢 Ship|🚌 Bus|🚂 Train|🚲 Bicycle|It floats!|Ships float and sail on seas.|water|🚢 🌊 ⚓",
 "Which vehicle runs on railway tracks?|🚂 Train|🚢 Ship|✈️ Aeroplane|🚲 Bicycle|Choo choo!|Trains run on tracks.|sky|🚂 🛤️ 🌳",
-"What makes a ball move when you kick it?|🦵 A push|😴 Sleeping|🌙 Moonlight|🎨 Colours|Use your foot!|A push or a pull makes things move.|sky|⚽ 🦵 💨"]);
+"What makes a ball move when you kick it?|🦵 A push|😴 Sleeping|🌙 Moonlight|🎨 Colours|Use your foot!|A push or a pull makes things move.|sky|⚽ 🦵 💨",
+"What makes a sailboat move?|💨 Wind|🔋 Batteries|🦵 Legs|🌙 Moonlight|It fills the sail.|Wind pushes on the sail and moves the boat.|water|⛵ 💨 🌊",
+"Which vehicle has two wheels and pedals?|🚲 Bicycle|🚗 Car|🚌 Bus|🚂 Train|You ride it with your feet.|You push the pedals to make a bicycle move.|sky|🚲 🦵 🛣️"]);
 /* Class 3 */
 mkAdv("Light & Shadows",M("🔦 Light Lab","🔦 Light Hero","🔦","Torches, mirrors and shadows","#f2a11f","#ffd550","#fff9df","yellow","Bee & Flower Lab"),[
 "Which one makes its own light?|☀️ Sun|🌙 Moon|🪞 Mirror|🪨 Stone|Moon only reflects.|The Sun makes its own light. The Moon only reflects it.|sky|☀️ 🌙 🔦",
 "When is a shadow made?|🧱 Light is blocked|🔊 Sound is loud|🌧️ It rains|❄️ It is cold|Something stands in the light.|A shadow forms when an object blocks light.|sky|🧒 ☀️ 🌑",
 "When is your shadow the shortest?|☀️ At noon|🌅 At sunrise|🌇 At sunset|🌙 At night|Sun is right overhead.|The Sun is highest at noon, so shadows are shortest.|sky|☀️ 🧍 🌑",
-"Which material lets light pass through easily?|🪟 Clear glass|🧱 Brick|📚 Book|🪵 Wood|You can see through it.|Clear glass is transparent. Light passes through it.|kitchen|🪟 🔦 ✨"]);
+"Which material lets light pass through easily?|🪟 Clear glass|🧱 Brick|📚 Book|🪵 Wood|You can see through it.|Clear glass is transparent. Light passes through it.|kitchen|🪟 🔦 ✨",
+"What does a mirror do to light?|🪞 It reflects light|🌑 It eats light|🔥 It makes fire|🌧️ It makes rain|You can see yourself in it.|A mirror bounces light back. This is called reflection.|kitchen|🪞 🔦 ✨",
+"Which of these is a source of light?|🔦 A flashlight|🪨 A rock|📘 A book|🥄 A spoon|It shines by itself.|A flashlight makes its own light using a battery.|forest|🔦 🌙 ✨"]);
 mkAdv("Magnet Magic",M("🧲 Magnet Lab","🧲 Magnet Master","🧲","Push, pull and stick","#e94f61","#ffb04d","#fff2df","red","Food Explorer"),[
 "A magnet attracts…|🔩 An iron nail|🧸 A plastic toy|🪵 A wood block|📄 Paper|Think of metal.|Magnets attract things made of iron.|kitchen|🧲 🔩 📎",
 "Which part of a magnet is strongest?|🧲 Its poles (ends)|🎯 The middle|🎨 The paint|📏 The length|Look at the two ends.|The pulling power is strongest at the poles.|kitchen|🧲 🔩 ✨",
 "Two like poles of magnets will…|↔️ Push apart|🧲 Pull together|🔥 Melt|💡 Glow|Try it: North with North.|Like poles repel (push away). Unlike poles attract.|kitchen|🧲 🧲 ↔️",
-"Which tool uses a magnet to show direction?|🧭 Compass|⏰ Clock|🔦 Torch|🌡️ Thermometer|Sailors and hikers use it.|A compass needle is a tiny magnet that points north.|sky|🧭 🗺️ ⛰️"]);
+"Which tool uses a magnet to show direction?|🧭 Compass|⏰ Clock|🔦 Torch|🌡️ Thermometer|Sailors and hikers use it.|A compass needle is a tiny magnet that points north.|sky|🧭 🗺️ ⛰️",
+"Can a magnet pull a paper clip through a sheet of paper?|✅ Yes|❌ No, never|🔥 Only when hot|💧 Only when wet|Try it with a fridge magnet!|Magnetic force can pass through thin paper.|kitchen|🧲 📎 📄",
+"Which coin-sized object is NOT attracted to a magnet?|🪵 A wooden button|🔩 A steel screw|📎 A steel paper clip|🪡 An iron needle|Wood is not magnetic.|Magnets attract iron and steel, but not wood, plastic or paper.|kitchen|🧲 🪵 🔩"]);
 mkAdv("Rocks & Soil",M("🪨 Earth Lab","🪨 Rock Star","🪨","Clay, sand and rocks","#a76a3b","#e0b07a","#fff2df","red","Plant Power"),[
 "Which soil holds the most water?|🟤 Clay|🏖️ Sand|🪨 Gravel|🧂 Salt|It is sticky when wet.|Clay soil has tiny grains and holds water well.|soil|🟤 💧 🌱",
 "Where do plants get minerals from?|🌱 Soil|🧪 Plastic|🔩 Metal|🪟 Glass|Roots go into it.|Roots take water and minerals from soil.|soil|🌱 🟤 💧",
 "What are big buildings often made with?|🧱 Stone, brick and cement|🧊 Ice|🍬 Sugar|☁️ Clouds|Think of strong things.|Rocks, bricks and cement make strong buildings.|kitchen|🏗️ 🧱 🪨",
-"Why are earthworms farmers’ friends?|🪱 They loosen the soil|🌾 They eat crops|🪨 They make rocks|🌧️ They make rain|They dig tunnels.|Earthworms mix and loosen soil so plants grow well.|soil|🪱 🟤 🌱"]);
+"Why are earthworms farmers’ friends?|🪱 They loosen the soil|🌾 They eat crops|🪨 They make rocks|🌧️ They make rain|They dig tunnels.|Earthworms mix and loosen soil so plants grow well.|soil|🪱 🟤 🌱",
+"Which soft rock can you use to write on a board?|🧱 Chalk|💎 Diamond|🪨 Granite|🔩 Iron|Teachers and sidewalk artists use it.|Chalk is a soft rock. Diamond is the hardest natural material.|soil|🧱 ✍️ 🪨",
+"Sand on a beach is made of…|🪨 Tiny bits of rock and shell|🍬 Sugar|🧊 Ice|☁️ Clouds|Waves break rocks over a long time.|Waves and wind break rocks and shells into tiny grains of sand.|water|🏖️ 🌊 🐚"]);
 mkAdv("Food & Teeth",M("🦷 Teeth Lab","🦷 Smile Star","🦷","Strong teeth, good food","#31ad62","#9ee85c","#efffe9","green","Plant Power"),[
 "Which teeth are sharp for tearing food?|🦷 Canines|🦷 Molars|👅 Tongue|🫦 Lips|Think of biting an apple.|Canines are pointed. Incisors cut. Molars grind.|kitchen|🦷 🍎 😁",
 "Which foods give us energy?|🍚 Rice and roti|🧂 Salt|🍃 Tea leaves|🪨 Pebbles|We eat them every day.|Rice, roti and potatoes give our body energy.|kitchen|🍚 🫓 🥔",
 "How do we keep teeth healthy?|🪥 Brush twice a day|🍬 Eat lots of sweets|🚫 Skip brushing|✏️ Chew pencils|Do it morning and night.|Brushing twice a day removes germs.|kitchen|🪥 🦷 ✨",
-"Which food is rich in protein?|🥚 Egg|🍬 Candy|🥤 Soda|🍟 Chips|It helps our body grow.|Eggs, dal, milk and paneer have protein.|kitchen|🥚 🥛 🫘"]);
+"Which food is rich in protein?|🥚 Egg|🍬 Candy|🥤 Soda|🍟 Chips|It helps our body grow.|Eggs, dal, milk and paneer have protein.|kitchen|🥚 🥛 🫘",
+"Which teeth grind food at the back of your mouth?|🦷 Molars|🦷 Canines|🦷 Incisors|👅 Tongue|They are wide and flat.|Molars grind food into small pieces.|kitchen|🦷 🥕 😁",
+"Why should we eat fewer sweets?|🍬 They can cause tooth decay|💪 They make teeth harder|🦷 They clean teeth|🦴 They grow bones|Germs love sugar.|Germs feed on sugar and make acids that harm teeth.|kitchen|🍬 🦷 ⚠️"]);
 mkAdv("Birds & Insects",M("🐦 Wing Lab","🐦 Wing Wizard","🐦","Wings, legs and feelers","#1599e9","#67dcff","#eaf9ff","blue","Water Detective"),[
 "How many legs does an insect have?|🐜 Six|🐕 Four|🕷️ Eight|🦀 Ten|Count an ant’s legs.|All insects have six legs.|forest|🐜 🍃 🔍",
 "Which one is an insect?|🦋 Butterfly|🕷️ Spider|🐌 Snail|🦀 Crab|It has wings and six legs.|Butterflies are insects. Spiders have eight legs.|sky|🦋 🌸 ☀️",
 "Which bird cannot fly?|🐧 Penguin|🦅 Eagle|🦜 Parrot|🐦 Sparrow|It swims instead.|Penguins swim using their strong flippers.|water|🐧 ❄️ 🐟",
-"Why do birds have feathers?|🪶 To fly and stay warm|🏊 To swim like fish|⛏️ To dig soil|🍯 To make honey|Light and soft.|Feathers help birds fly and keep warm.|sky|🪶 🐦 ☁️"]);
+"Why do birds have feathers?|🪶 To fly and stay warm|🏊 To swim like fish|⛏️ To dig soil|🍯 To make honey|Light and soft.|Feathers help birds fly and keep warm.|sky|🪶 🐦 ☁️",
+"What do insects use their feelers (antennae) for?|📡 To touch and smell|🍽️ To eat|🦵 To walk|🏊 To swim|They are on the head.|Antennae help insects feel and smell the world around them.|forest|🐜 📡 🌸",
+"What is a baby butterfly called before it changes?|🐛 Caterpillar|🐣 Chick|🐸 Tadpole|🐶 Puppy|It is long and munches leaves.|A caterpillar turns into a butterfly inside a chrysalis.|forest|🐛 🦋 🍃"]);
 /* auto picture clue for the compact questions */
 function autoSVG(q){
  const [bg,em]=q.scn,pos=[[150,170],[650,170],[140,450],[660,450],[400,110],[400,520]];
@@ -842,42 +877,58 @@ mkAdv("Super Senses",M("🐕 Senses Lab","🐕 Sense Master","🐕","How animals
 "Which animal’s strong sense of smell helps police find things?|🐕 Dog|🐄 Cow|🦜 Parrot|🐟 Fish|Think of a sniffer helper.|A dog’s sense of smell is much stronger than ours.|forest|🐕 👃 🔍",
 "Which bird can see well at night?|🦉 Owl|🐓 Hen|🕊️ Pigeon|🐦 Sparrow|Its big eyes help in the dark.|Owls have big eyes that help them see at night.|forest|🦉 🌙 ⭐",
 "Which animal uses echoes of sound to find its way?|🦇 Bat|🦅 Eagle|🐇 Rabbit|🐪 Camel|It flies at night.|Bats make high sounds and listen to the echoes.|forest|🦇 🔊 🌙",
-"A snake flicks out its tongue mainly to…|👅 Smell the air|🎵 Sing a song|🧹 Clean its tail|🎨 Change colour|Tongues can do more than taste.|Snakes use their tongues to pick up smells.|forest|🐍 👅 🌿"]);
+"A snake flicks out its tongue mainly to…|👅 Smell the air|🎵 Sing a song|🧹 Clean its tail|🎨 Change colour|Tongues can do more than taste.|Snakes use their tongues to pick up smells.|forest|🐍 👅 🌿",
+"Which animal has eyes on the sides of its head to watch for danger?|🐇 Rabbit|🦉 Owl|🧒 Child|🦅 Eagle|It needs to see all around.|Side eyes help rabbits spot danger from almost every direction.|forest|🐇 👀 🌿",
+"How do dolphins find food in dark water?|🔊 Echolocation (sound echoes)|🔦 Flashlights|👃 Only smell|✋ Touching rocks|Like bats!|Dolphins send out clicks and listen to the echoes.|water|🐬 🔊 🐟"]);
 mkAdv("Seed Stories",M("🌰 Seed Lab","🌰 Seed Hero","🌰","How seeds travel and grow","#31ad62","#9ee85c","#efffe9","green","Plant Power"),[
 "A dandelion seed has soft fluff. How does it travel?|💨 By wind|🏊 By swimming|⚡ By lightning|🚶 By walking|Light seeds float in the air.|Fluffy seeds are carried far away by the wind.|sky|🌼 💨 ☁️",
 "Which seed can float across water?|🥥 Coconut|🌽 Maize|🫘 Bean|🌻 Sunflower|It has a thick, floating shell.|A coconut can float on the sea for a long way.|water|🥥 🌊 🌴",
 "What do seeds do when they get water, air and warmth?|🌱 Sprout|🧊 Melt|✨ Shine|🕊️ Fly|A tiny shoot appears.|Germination is when a seed starts to grow into a plant.|soil|🌰 💧 🌱",
-"Which drink is made from raw mangoes?|🥭 Aam panna|🥥 Coconut water|🧃 Sugarcane juice|🥛 Buttermilk|It is tangy and cool in summer.|Aam panna is a tangy summer drink made from raw mangoes.|sky|🥭 🍹 ☀️"]);
+"Which drink is made from raw mangoes?|🥭 Aam panna|🥥 Coconut water|🧃 Sugarcane juice|🥛 Buttermilk|It is tangy and cool in summer.|Aam panna is a tangy summer drink made from raw mangoes.|sky|🥭 🍹 ☀️",
+"How do burrs and sticky seeds travel?|🐕 They stick to animal fur|💧 They melt in water|🔥 They burn|🧲 By magnets|Ever found one on your socks?|Hooked seeds catch on fur and clothes and drop off far away.|forest|🌰 🐕 🧦",
+"How do birds help spread seeds?|🐦 They eat fruits and drop the seeds|🪺 They build seeds|🎶 They sing to seeds|🧊 They freeze seeds|Think of a bird eating berries.|Birds eat fruit and drop the seeds in new places.|forest|🐦 🍒 🌱"]);
 mkAdv("Water Wonders",M("💧 Water Lab","💧 Water Champ","💧","Evaporation, clouds and saving water","#1599e9","#67dcff","#eaf9ff","blue","Water Detective"),[
 "Water changing into vapour is called…|♨️ Evaporation|🧊 Freezing|🫠 Melting|⛏️ Digging|Think of wet clothes drying.|Heat from the Sun makes water evaporate.|sky|☀️ ♨️ 👕",
 "What happens when water vapour cools high in the sky?|☁️ Clouds form|🏖️ Sand forms|💨 It vanishes|🟤 Soil forms|Tiny droplets gather together.|Clouds are made of tiny water droplets.|sky|☁️ 💧 ⬆️",
 "Which habit helps save water?|🔧 Fixing a leaking tap|🚿 Leaving taps running|🗑️ Wasting water|🛣️ Watering the road|Small leaks add up.|A dripping tap can waste lots of water every day.|kitchen|🚰 🔧 💧",
-"Which water is too salty to drink?|🌊 Sea water|🏞️ River water|🌧️ Rain water|⛲ Well water|Think of the ocean.|Most of Earth’s water is salty sea water.|water|🌊 🧂 🐚"]);
+"Which water is too salty to drink?|🌊 Sea water|🏞️ River water|🌧️ Rain water|⛲ Well water|Think of the ocean.|Most of Earth’s water is salty sea water.|water|🌊 🧂 🐚",
+"Water that falls from clouds is called…|🌧️ Precipitation|♨️ Evaporation|🧊 Freezing|🌫️ Condensation|Rain, snow and hail.|Rain, snow, sleet and hail are all precipitation.|sky|🌧️ ❄️ ☁️",
+"Water droplets forming on a cold glass is called…|💧 Condensation|♨️ Evaporation|🔥 Burning|🧊 Melting|Vapor turns back to liquid.|Water vapor cools on the glass and turns into droplets.|kitchen|🥤 💧 ❄️"]);
 mkAdv("Food & Digestion",M("🍽️ Tummy Lab","🍽️ Tummy Hero","🍽️","From mouth to tummy","#e94f61","#ffb04d","#fff2df","red","Food Explorer"),[
 "Where does digestion of food begin?|👄 In the mouth|🦶 In the foot|👃 In the nose|👂 In the ear|We chew our food there.|Chewing breaks food into small pieces.|kitchen|👄 🍎 🦷",
 "What in our mouth mixes with food to help break it down?|💦 Saliva|🩸 Blood|💨 Air|😓 Sweat|It makes your mouth water!|Saliva begins to break down food as we chew.|kitchen|💦 👄 🍚",
 "Which foods give fibre to help digestion?|🥦 Fruits and vegetables|🍬 Sweets|🥤 Cold drinks|🍟 Chips|Think of colourful plates.|Fibre helps food move smoothly through the body.|kitchen|🥦 🍎 🥕",
-"Chewed food goes down which tube?|➡️ Food pipe|🌬️ Windpipe|🥤 Straw|👃 Nose|It leads to the stomach.|The food pipe carries food from the mouth to the stomach.|kitchen|🍽️ ➡️ 🫃"]);
+"Chewed food goes down which tube?|➡️ Food pipe|🌬️ Windpipe|🥤 Straw|👃 Nose|It leads to the stomach.|The food pipe carries food from the mouth to the stomach.|kitchen|🍽️ ➡️ 🫃",
+"Where does food go right after the food pipe?|🫃 Stomach|🧠 Brain|🫁 Lungs|❤️ Heart|It churns food like a mixer.|The stomach mixes food with juices to break it down.|kitchen|🫃 🍲 🔄",
+"Where is most of our food's goodness absorbed into the blood?|🌀 Small intestine|👃 Nose|🦶 Foot|👂 Ear|It is a long, coiled tube.|The small intestine absorbs nutrients into the blood.|kitchen|🌀 🩸 🍎"]);
 mkAdv("Living World",M("🌿 Life Lab","🌿 Life Explorer","🌿","Habitats, plants and animals","#31ad62","#9ee85c","#efffe9","green","Plant Power"),[
 "Which is true for all living things?|🌱 They grow and respond|🪨 They turn into stones|⏸️ They never change|⚡ They make electricity|Think about a puppy and a plant.|Living things grow, need energy and respond to their surroundings.|forest|🌱 🐕 🦋",
 "A camel’s wide feet help it walk in…|🏜️ Desert sand|🌊 Deep ocean|🏔️ Ice mountains|🌳 Thick forest|Think of soft, deep sand.|Camels are adapted to hot, dry deserts.|sky|🐪 🏜️ ☀️",
 "Plants that grow in water, like lotus, are called…|🪷 Aquatic plants|🌵 Desert plants|🌿 Climbers|🌳 Trees|Look at the pond.|Aquatic plants have special parts that help them live in water.|water|🪷 🐸 💧",
-"The place where a living thing lives is its…|🏡 Habitat|🎮 Hobby|🏨 Hotel|🛣️ Highway|It is its natural home.|A habitat gives food, water and shelter.|forest|🏡 🐾 🌳"]);
+"The place where a living thing lives is its…|🏡 Habitat|🎮 Hobby|🏨 Hotel|🛣️ Highway|It is its natural home.|A habitat gives food, water and shelter.|forest|🏡 🐾 🌳",
+"In a food chain, where does almost all energy first come from?|☀️ The Sun|🌙 The Moon|🪨 Rocks|🧊 Ice|Plants need it to make food.|Plants capture the Sun's energy, and animals eat plants.|forest|☀️ 🌿 🐇",
+"An animal that eats only plants is called a…|🌿 Herbivore|🥩 Carnivore|🍽️ Omnivore|🦠 Decomposer|Think of a cow or a deer.|Herbivores, like cows and deer, eat only plants.|forest|🐄 🌿 🦌"]);
 mkAdv("Healthy Eating",M("🥗 Nutri Lab","🥗 Nutri Star","🥗","Nutrients and balanced meals","#e94f61","#ffb04d","#fff2df","red","Food Explorer"),[
 "Which nutrient builds and repairs our body?|🥚 Proteins|🧂 Salt|🍬 Sugar|🛍️ Plastic|Dal, eggs and paneer have it.|Proteins help muscles grow and repair.|kitchen|🥚 🫘 🧀",
 "Lemon and amla are rich in…|🍋 Vitamin C|🦴 Calcium|🩸 Iron|🌾 Fibre|They are sour.|Vitamin C helps the body fight illness.|kitchen|🍋 🍊 🥗",
 "A balanced diet means eating…|🍽️ A variety of foods|🍬 Only sweets|🍟 Only fried food|🍎 Only one fruit|Think of a colourful plate.|A balanced diet has all nutrients in the right amounts.|kitchen|🍽️ 🥗 🍚",
-"Which mineral builds strong bones and teeth?|🥛 Calcium|🍬 Sugar|🛢️ Oil|🧈 Fat|Milk is a good source.|Milk, curd and ragi have calcium.|kitchen|🥛 🦴 🦷"]);
+"Which mineral builds strong bones and teeth?|🥛 Calcium|🍬 Sugar|🛢️ Oil|🧈 Fat|Milk is a good source.|Milk, curd and ragi have calcium.|kitchen|🥛 🦴 🦷",
+"Which foods are a main source of carbohydrates for energy?|🍞 Bread, rice and potatoes|🥚 Eggs only|🧂 Salt|💧 Water|They fill you up.|Carbohydrates give our body energy to move and think.|kitchen|🍞 🍚 🥔",
+"Why do we need to drink water every day?|💧 It helps every part of the body work|🍬 It adds sugar|🦴 It makes bones soft|😴 It makes us sleepy|More than half of your body is water!|Water helps carry nutrients, control temperature and remove waste.|kitchen|💧 🧒 ☀️"]);
 mkAdv("Magnets & Motion",M("🧲 Force Lab","🧲 Force Hero","🧲","Magnets, measuring and moving","#f2a11f","#ffd550","#fff9df","yellow","Bee & Flower Lab"),[
 "Which of these will a magnet attract?|🔩 An iron nail|🥄 A wooden spoon|🔮 A glass marble|🎈 A rubber band|Think of metals.|Magnets attract magnetic materials like iron.|kitchen|🧲 🔩 📎",
 "The two ends of a magnet are called…|🧲 Poles|🔷 Corners|🔗 Chains|🧵 Threads|They are the strongest parts.|Every magnet has a north pole and a south pole.|kitchen|🧲 ⬆️ ⬇️",
 "Which unit is best to measure a pencil’s length?|📏 Centimetre|⚖️ Kilogram|🥛 Litre|⏱️ Second|Look at a ruler.|Length is measured in centimetres, metres and kilometres.|kitchen|✏️ 📏 🔍",
-"A child on a swing moves back and forth. This is…|🔁 Periodic motion|➡️ Straight-line motion|⭕ Circular motion|⏸️ No motion|It repeats again and again.|Motion that repeats after equal times is called periodic.|sky|🧒 🔁 🌳"]);
+"A child on a swing moves back and forth. This is…|🔁 Periodic motion|➡️ Straight-line motion|⭕ Circular motion|⏸️ No motion|It repeats again and again.|Motion that repeats after equal times is called periodic.|sky|🧒 🔁 🌳",
+"A spinning top or a merry-go-round shows…|⭕ Circular motion|➡️ Straight-line motion|⏸️ No motion|🔁 Only up-down motion|It goes round and round.|Objects moving around a center show circular motion.|sky|🎠 ⭕ 🌀",
+"What happens when you bring the north pole of a magnet near another magnet's south pole?|🧲 They attract|↔️ They repel|🔥 They melt|💤 Nothing ever|Opposites…|Unlike poles attract each other.|kitchen|🧲 ❤️ 🧲"]);
 mkAdv("Water & Materials",M("🔬 Matter Lab","🔬 Matter Master","🔬","States of water and separation","#1599e9","#67dcff","#eaf9ff","blue","Water Detective"),[
 "Water can be ice, liquid or…|♨️ Water vapour|🏖️ Sand|🌫️ Smoke|🌪️ Dust|Think of steam.|Water exists as solid, liquid and gas.|water|🧊 💧 ♨️",
 "How can we separate sand from water?|🧴 Filtration|🧲 Using a magnet|🌬️ Winnowing|✋ Handpicking|Pour it through a cloth.|Filtration separates solid bits from a liquid.|water|🏖️ 💧 🧴",
 "Which material is transparent?|🪟 Clear glass|🪵 Wood|🔩 Metal|📦 Cardboard|You can see through it.|Transparent materials let light pass through fully.|kitchen|🪟 👀 ✨",
-"What is left when salt water is heated and the water evaporates?|🧂 Salt|🍬 Sugar|🏖️ Sand|🫙 Nothing|Taste the dried patch.|Salt is made at salt pans by evaporating sea water.|kitchen|🧂 ♨️ 🌊"]);
+"What is left when salt water is heated and the water evaporates?|🧂 Salt|🍬 Sugar|🏖️ Sand|🫙 Nothing|Taste the dried patch.|Salt is made at salt pans by evaporating sea water.|kitchen|🧂 ♨️ 🌊",
+"Ice melting into water is a change from…|🧊 Solid to liquid|💧 Liquid to gas|♨️ Gas to solid|🪨 Liquid to rock|Think of an ice cube on a warm day.|Melting changes a solid into a liquid.|water|🧊 ➡️ 💧",
+"Which material is a good conductor of heat?|🍳 Metal|🧤 Wool|🪵 Wood|🧽 Foam|Pots and pans are made of it.|Metals let heat pass through quickly, so they are used for pans.|kitchen|🍳 🔥 🥘"]);
 CLASSES[5]={label:'Class 5',age:'10–11',emoji:'🔭',c:['#7209b7','#b388ff'],h:['#e9dcff','#d7f0ff'],adv:["Super Senses","Seed Stories","Water Wonders","Food & Digestion"]};
 CLASSES[6]={label:'Class 6',age:'11–12',emoji:'🧪',c:['#e63946','#ff8fa3'],h:['#ffdce0','#fff1c9'],adv:["Living World","Healthy Eating","Magnets & Motion","Water & Materials"]};
 const CCOL={1:['#ff6b9d','#ffb199'],2:['#ff9f1c','#ffd166'],3:['#12b5a6','#7bdff2'],4:['#4361ee','#8fa8ff']};
@@ -1646,7 +1697,7 @@ const _render=render;render=function(){_render();try{if(RUN)speak(QX(curQ()).q)}
 SAVE.days=SAVE.days||[];SAVE.chest=SAVE.chest||'';SAVE.acc=SAVE.acc||{};SAVE.lastCls=SAVE.lastCls||4;
 const P18={
 en:{giftChip:'🎁 Daily Gift',giftDone:'🎁 Gift opened',giftT:'Your Daily Gift!',giftDay:'🔥 Day {n} streak!',giftTap:'Tap the gift to open it!',giftGot:'You got {r}!',giftBack:'Come back tomorrow for a new gift!',coins:'🪙 {n} coins',xpR:'⭐ {n} XP',hatR:'{h} a new hat!',bonus:'Streak bonus: +{n} coins!',week:'This week',
- mHi:'Hi {n}! Catch healthy food and win stars! 🍎',mGift:'Your daily gift is ready! Tap me 🎁',mStreak:'🔥 {s}-day streak! Play today to keep it going!',mDaily:'New today: the Daily Challenge! Pick your class 📅',mTip1:'Healthy food gives you energy! 🥕',mTip2:'Try a new game today! 🎮',mTip3:'Answer fast and in a row to get a combo! 🔥',mTip4:'Collect hats in your profile! 🎩',
+ mHi:'Hi {n}! Catch healthy food and win stars! 🍎',mGift:'Your daily gift is ready! Tap me 🎁',mStreak:'🔥 {s}-day streak! Play today to keep it going!',mDaily:'New today: the Daily Challenge! Pick your grade 📅',mTip1:'Healthy food gives you energy! 🥕',mTip2:'Try a new game today! 🎮',mTip3:'Answer fast and in a row to get a combo! 🔥',mTip4:'Collect hats in your profile! 🎩',
  good:['Yes!','Super!','Great!','Wow!'],bad:['Try again!','Almost!','You can do it!'],think:'Think…',
  teach:'👩‍🏫 Teachers & Parents',tcT:'Teachers & Parents',tcMk:'📚 Create homework link',tcRes:'📊 Check results',tcRep:'📈 My child’s report',
  hwT:'Create homework',fCls:'Class',fTopic:'Topic',fAll:'🔀 Mixed questions',fN:'Questions',fTitle:'Title',fTitleD:'Homework',fBy:'Your name (teacher / parent)',fNote:'Message to the kids (optional)',mk:'Make link',cp:'📋 Copy link',wa:'WhatsApp',lnkNote:'Send this link to the kids. It works once the website is online.',copied:'Link copied!',
@@ -1955,7 +2006,7 @@ const _go4=go;go=function(s){const f=$('fx');if(f)f.innerHTML='';_go4(s)};
 
 /* ===================== LEARNING PATH + SPACED REVIEW ===================== */
 SAVE.rev=SAVE.rev||{};
-Object.assign(P18.en,{start:'Start!',revB:'🔁 Review ({n})',revT:'Brain Boost Review',revDone:'Review done! Your memory is stronger 💪',mRev:'🔁 {n} tricky questions are back for a quick review. Tap me!',trophy:'Class trophy',finishAll:'Finish every adventure to win the class trophy!',pathT:'🗺️ Adventure path'});
+Object.assign(P18.en,{start:'Start!',revB:'🔁 Review ({n})',revT:'Brain Boost Review',revDone:'Review done! Your memory is stronger 💪',mRev:'🔁 {n} tricky questions are back for a quick review. Tap me!',trophy:'Class trophy',finishAll:'Finish every adventure to win the grade trophy!',pathT:'🗺️ Adventure path'});
 Object.assign(P18.hi,{start:'शुरू!',revB:'🔁 दोहराओ ({n})',revT:'ब्रेन बूस्ट दोहराई',revDone:'दोहराई पूरी! तुम्हारी याददाश्त और मज़बूत हुई 💪',mRev:'🔁 {n} मुश्किल प्रश्न दोहराने के लिए तैयार हैं। मुझे टैप करो!',trophy:'कक्षा ट्रॉफ़ी',finishAll:'कक्षा ट्रॉफ़ी जीतने के लिए सभी एडवेंचर पूरे करो!',pathT:'🗺️ एडवेंचर रास्ता'});
 Object.assign(P18.mr,{start:'सुरू!',revB:'🔁 उजळणी ({n})',revT:'ब्रेन बूस्ट उजळणी',revDone:'उजळणी पूर्ण! तुमची स्मरणशक्ती आणखी मजबूत झाली 💪',mRev:'🔁 {n} अवघड प्रश्न उजळणीसाठी तयार आहेत. मला टॅप करा!',trophy:'वर्ग ट्रॉफी',finishAll:'वर्ग ट्रॉफी जिंकण्यासाठी सर्व साहसे पूर्ण करा!',pathT:'🗺️ साहस मार्ग'});
 const REV_GAP=[1,2,4,7,15];
