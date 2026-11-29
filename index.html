@@ -64,6 +64,12 @@ button{font:inherit;cursor:pointer}
 .letter{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--accent);flex:none;box-shadow:0 3px 8px #173b6020}
 .aIcon{font-size:28px;flex:none}.ansText{flex:1}
 .speak{width:36px;height:36px;border:0;border-radius:10px;background:#fff;flex:none;box-shadow:0 3px 8px #173b6016}
+/* Accessibility fix: the clickable answer tile used to be a div[role=button] that WRAPPED the
+   per-answer "listen" <button>, i.e. an interactive control nested inside another interactive
+   control. Screen readers can fail to announce nested controls correctly / get stuck on focus.
+   .ansMain is now the only focusable control for picking an answer; .speak stays a sibling. */
+.ansMain{background:none;border:0;margin:0;padding:0;font:inherit;color:inherit;text-align:inherit;display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer}
+#answers.tiles .ansMain{flex-direction:column;justify-content:center;gap:4px;width:100%;height:100%}
 .hintRow{text-align:center;margin-top:10px}
 .hintBtn{border:0;border-radius:13px;padding:9px 16px;background:#fff2c9;color:#9a6800;font-weight:900}
 .clue{display:none;margin:8px auto 0;max-width:96%;padding:11px 14px;border-radius:16px;background:#fff8d6;font-weight:800;text-align:center;color:#36556d;animation:pop .3s}.clue.show{display:block}
@@ -1282,15 +1288,16 @@ function render(){
  $('feedback').textContent=bud()+' '+t('think',{n:nm()});$('feedback').style.color='#5c7286';$('next').classList.remove('show');
  $('overlayTime').style.display='none';$('overlayEnd').style.display='none';
  order=shuffle(q.a.map((_,i)=>i));const box=$('answers');box.innerHTML='';
- order.forEach((o,i)=>{const b=document.createElement('div');b.className='ans';b.setAttribute('role','button');b.tabIndex=0;
-  b.innerHTML=`<span class="letter">${letter(i)}</span><span class="aIcon">${q.i[o]}</span><span class="ansText"></span><button type="button" class="speak needvoice" aria-label="Listen">🔊</button>`;
-  b.querySelector('.ansText').textContent=x.a[o];b.setAttribute('aria-label',letter(i)+'. '+x.a[o]);
+ order.forEach((o,i)=>{const b=document.createElement('div');b.className='ans';
+  b.innerHTML=`<button type="button" class="ansMain"><span class="letter">${letter(i)}</span><span class="aIcon">${q.i[o]}</span><span class="ansText"></span></button><button type="button" class="speak needvoice" aria-label="Listen">🔊</button>`;
+  const main=b.querySelector('.ansMain');
+  b.querySelector('.ansText').textContent=x.a[o];main.setAttribute('aria-label',letter(i)+'. '+x.a[o]);
   b.querySelector('.speak').onclick=e=>{e.stopPropagation();readOne(i)};
-  b.onclick=()=>answer(i);b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();answer(i)}};box.appendChild(b)});
+  main.onclick=()=>answer(i);box.appendChild(b)});
  $('timer').textContent='60 '+t('sec');$('timer').className='timer';updToggles();if(timerOn)startTimer()}
 function relang(){
  if(!RUN)return;const q=curQ(),x=QX(q);$('question').textContent=x.q;$('ribbon').textContent=advRibbon(q.adv);$('topTitle').textContent=runName();$('clsBadge').textContent='🔬 '+t('clsSci',{n:clsOf(q.adv)});$('count').textContent=t('qOf',{a:idx+1,b:RUN.list.length});
- document.querySelectorAll('.ans').forEach((b,i)=>{b.querySelector('.ansText').textContent=x.a[order[i]];b.setAttribute('aria-label',letter(i)+'. '+x.a[order[i]])});
+ document.querySelectorAll('.ans').forEach((b,i)=>{b.querySelector('.ansText').textContent=x.a[order[i]];b.querySelector('.ansMain').setAttribute('aria-label',letter(i)+'. '+x.a[order[i]])});
  $('clue').textContent=(locked?t('didyk')+' '+x.fact:'💡 '+x.tip);setXpChip();if(!locked)$('feedback').textContent=bud()+' '+t('think',{n:nm()})}
 function startTimer(){clearInterval(tm);tm=setInterval(()=>{if(locked)return;secs--;$('timer').textContent=secs+' '+t('sec');$('timer').className=secs<=10?'timer danger':'timer';if(secs<=0){clearInterval(tm);timeup()}},1000)}
 function timeup(){locked=true;stopSpeech();$('overlayTime').style.display='flex'}
