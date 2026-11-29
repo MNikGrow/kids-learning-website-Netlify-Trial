@@ -89,7 +89,7 @@ def grade_name(g):
 
 def ngss_note(T, g):
     if T.get("ngss"):
-        return "Grade guide: %s (ages %s). Matches NGSS %s — %s." % (grade_name(g), GRADES[g]["age"], E(T["ngss"]), E(T["ngss_label"]))
+        return "Grade guide: %s (ages %s). Matches NGSS* %s — %s." % (grade_name(g), GRADES[g]["age"], E(T["ngss"]), E(T["ngss_label"]))
     return "Grade guide: %s (ages %s). Health bonus topic (not part of NGSS science standards)." % (grade_name(g), GRADES[g]["age"])
 
 
@@ -161,6 +161,7 @@ def page(path, title, meta, h1, body, crumbs, lead="", cta=None, ld=(), priority
 <footer class="foot"><div class="wrap">
 <p><b>BodhiCubs</b> — free, ad-free science games, brain games and mindful breathing for kids ages 6–12. No sign-up, no ads, no chat. Progress stays on your own device.</p>
 <p><a href="/science-games/">Science games</a> · <a href="/brain-games/">Brain games</a> · <a href="/learning-games/">Learning games</a> · <a href="/calm-minute/">Calm Minute</a> · <a href="/printables/">Free printables</a> · <a href="/blog/">Blog</a> · <a href="/parents-and-teachers/">Parents &amp; teachers</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></p>
+<p class="small">* NGSS* and Next Generation Science Standards* are registered trademarks of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this website, and do not endorse it.</p>
 <p class="small">© 2026 BodhiCubs</p></div></footer>
 </body></html>
 """
@@ -230,7 +231,7 @@ def grade_pages():
 <p>Every grade turns its science questions into arcade games: Answer Catch, Memory Match, True or False and Balloon Pop{(', plus a special game — <a href="/learning-games/%s/">%s</a>' % (special[0]['slug'], E(special[0]['name']))) if special else ''}.</p>
 <h2>Other grades</h2>
 <p>{' · '.join('<a href="%s">%s science games</a>' % (grade_url(x), grade_name(x)) for x in GRADES if x != g)}</p>
-<p class="small">Topics follow the {grade_name(g).lower()} units of the Next Generation Science Standards (NGSS) used by most US states{', plus a health bonus topic' if any(not TOPICS[t].get('ngss') for t in ts) else ''}.</p>"""
+<p class="small">Topics follow the {grade_name(g).lower()} units of the Next Generation Science Standards* (NGSS*) used by most US states{', plus a health bonus topic' if any(not TOPICS[t].get('ngss') for t in ts) else ''}.</p>"""
         title = "%s Science Games (Ages %s) – Free | BodhiCubs" % (grade_name(g), G["age"])
         meta = "Free %s science games for kids ages %s: %s. Picture quizzes with hints. No ads, no sign-up." % (
             grade_name(g).lower(), G["age"], ", ".join(us(t).lower() for t in ts[:4]))
