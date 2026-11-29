@@ -1,0 +1,12 @@
+# Netlify settings for bodhicubs.com (static site, no build step).
+[build]
+  publish = "."
+  # Skip the production deploy (saves 15 credits) when a push only changes internal files
+  # such as the _tools/ logs used by the scheduled marketing tasks.
+  # Exit code 0 = skip the build, 1 = build. Docs: https://docs.netlify.com/configure-builds/ignore-builds/
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)_tools' ':(exclude)README.md'"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
