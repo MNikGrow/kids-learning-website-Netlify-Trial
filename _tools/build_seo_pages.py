@@ -1,0 +1,415 @@
+# -*- coding: utf-8 -*-
+"""Builds the static, crawlable SEO pages for bodhicubs.com from the game data in index.html
+plus the hand-written text in _tools/seo_content.py and _tools/blog_posts.py.
+
+Run from the repo root:   python3 _tools/build_seo_pages.py
+It (re)writes: /science-games/**, /brain-games/**, /learning-games/**, /calm-minute/,
+/parents-and-teachers/, /about/, /blog/**, /404.html, /assets/site.css and /sitemap.xml.
+It never edits index.html or /printables/ (the sitemap keeps every existing /printables/ page).
+"""
+import html, json, os, random, re, sys, datetime
+sys.path.insert(0, os.path.dirname(__file__))
+from seo_content import GRADES, GRADE_INTRO, TOPICS, BRAIN, ARCADE
+from blog_posts import POSTS
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://bodhicubs.com"
+TODAY = datetime.date.today().isoformat()
+GA = "G-YG3XM6J38Q"
+E = html.escape
+PAGES = []  # (path, lastmod, priority)
+
+
+def app_slug(name):
+    """Must match slugOf() in index.html's deep-link script."""
+    return re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", "and")))
+
+
+# ---------------- read game data from index.html ----------------
+def load_game_data():
+    s = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    adv = {}
+    for m in re.finditer(r'mkAdv\("([^"]+)",M\("([^"]*)","([^"]*)","([^"]*)","([^"]*)"[^)]*\),\[(.*?)\]\);', s, re.S):
+        name, _rib, _badge, card, desc, body = m.groups()
+        qs = []
+        for row in re.findall(r'"((?:[^"\\]|\\.)*)"', body):
+            p = row.split("|")
+            if len(p) >= 7:
+                qs.append(dict(q=p[0], a=p[1:5], c=0, tip=p[5], ok=p[6]))
+        adv[name] = dict(desc=desc, card=card, qs=qs, facts=[])
+    qre = r'\{q:"(.*?)",a:\[(.*?)\],c:(\d)[^}]*?tip:"(.*?)",ok:"(.*?)"'
+    for m in re.finditer(r'^"([^"]+)":\{accent:.*?\n((?: \{q:.*\n)+)', s, re.M):
+        qs = [dict(q=q.group(1), a=re.findall(r'"(.*?)"', q.group(2)), c=int(q.group(3)), tip=q.group(4), ok=q.group(5))
+              for q in re.finditer(qre, m.group(2))]
+        adv.setdefault(m.group(1), dict(desc="", card="", qs=[], facts=[]))["qs"] += qs
+    ex = re.search(r"const EXTRA=\{(.*?)\n\};", s, re.S)
+    if ex:
+        for m in re.finditer(r'^"([^"]+)":\[\n((?: \{q:.*\n?)+)', ex.group(1), re.M):
+            for q in re.finditer(qre, m.group(2)):
+                adv[m.group(1)]["qs"].append(dict(q=q.group(1), a=re.findall(r'"(.*?)"', q.group(2)), c=int(q.group(3)), tip=q.group(4), ok=q.group(5)))
+    fa = re.search(r"const FACTS=\{(.*?)\n\};", s, re.S)
+    if fa:
+        for m in re.finditer(r'^"([^"]+)":\[(.*?)\],?$', fa.group(1), re.M):
+            if m.group(1) in adv:
+                adv[m.group(1)]["facts"] = re.findall(r'"(.*?)"', m.group(2))
+    classes = {}
+    for m in re.finditer(r"(\d):\{label:'Class \d',age:'[^']*',emoji:'[^']*'[^}]*?adv:(\[[^\]]*\]|CL4\.slice\(\))", s):
+        classes[int(m.group(1))] = m.group(2)
+    for m in re.finditer(r"CLASSES\[(\d)\]=\{label:'Class \d'.*?adv:(\[[^\]]*\])", s):
+        classes[int(m.group(1))] = m.group(2)
+    cl4 = re.findall(r'^"([^"]+)":\{accent:', s, re.M)
+    grade_topics = {g: (cl4 if v.startswith("CL4") else re.findall(r'"(.*?)"', v)) for g, v in classes.items()}
+    return adv, grade_topics
+
+
+ADV, GRADE_TOPICS = load_game_data()
+TOPIC_GRADE = {t: g for g, ts in GRADE_TOPICS.items() for t in ts}
+missing = [t for t in TOPIC_GRADE if t not in TOPICS]
+if missing:
+    sys.exit("Add text for these topics in _tools/seo_content.py first: %s" % missing)
+
+
+def us(text):
+    """Light US-spelling pass for game text shown on the pages."""
+    for a, b in (("Colours", "Colors"), ("colours", "colors"), ("Colour", "Color"), ("colour", "color"),
+                 ("favourite", "favorite"), ("centre", "center"), ("metres", "meters"), ("Torches", "Flashlights"),
+                 ("torch", "flashlight"), ("fibre", "fiber"), ("grey", "gray")):
+        text = text.replace(a, b)
+    return text
+
+
+def grade_name(g):
+    return "%s Grade" % GRADES[g]["ord"]
+
+
+def topic_url(t):
+    return "/science-games/%s/" % TOPICS[t]["slug"]
+
+
+def grade_url(g):
+    return "/science-games/%s-grade/" % GRADES[g]["ord"]
+
+
+# ---------------- page template ----------------
+NAV = [("/science-games/", "Science Games"), ("/brain-games/", "Brain Games"), ("/learning-games/", "Learning Games"),
+       ("/calm-minute/", "Calm Minute"), ("/printables/", "Printables"), ("/blog/", "Blog"), ("/parents-and-teachers/", "Parents & Teachers")]
+
+
+def breadcrumb_ld(crumbs):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (u, n) in enumerate(crumbs)]}
+
+
+def faq_ld(faq):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+
+
+def faq_html(faq):
+    if not faq:
+        return ""
+    return '<section class="faq"><h2>Frequently asked questions</h2>' + "".join(
+        '<details><summary>%s</summary><p>%s</p></details>' % (E(q), E(a)) for q, a in faq) + "</section>"
+
+
+def page(path, title, meta, h1, body, crumbs, lead="", cta=None, ld=(), priority="0.6", og_type="website"):
+    assert len(title) <= 65, (path, len(title), title)
+    assert len(meta) <= 160, (path, len(meta), meta)
+    lds = [breadcrumb_ld(crumbs)] + [x for x in ld if x]
+    nav = "".join('<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if path.startswith(u) else "", E(n)) for u, n in NAV)
+    bc = " <span>›</span> ".join(('<a href="%s">%s</a>' % (u, E(n)) if i < len(crumbs) - 1 else '<span aria-current="page">%s</span>' % E(n))
+                                 for i, (u, n) in enumerate(crumbs))
+    cta_html = '<p class="ctaRow"><a class="cta" href="%s">%s</a></p>' % (E(cta[0]), E(cta[1])) if cta else ""
+    doc = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(meta)}">
+<link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="{og_type}"><meta property="og:url" content="{SITE}{path}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(meta)}"><meta property="og:image" content="{SITE}/landing-1280.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="theme-color" content="#684bff">
+<link rel="stylesheet" href="/assets/site.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}');</script>
+{"".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in lds)}
+</head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">Bodhi<span>Cubs</span> <b aria-hidden="true">🐘</b></a><nav aria-label="Main">{nav}</nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb">{bc}</nav>
+<h1>{E(h1)}</h1>
+{('<p class="lead">%s</p>' % lead) if lead else ""}
+{cta_html}
+{body}
+</main>
+<footer class="foot"><div class="wrap">
+<p><b>BodhiCubs</b> — free, ad-free science games, brain games and mindful breathing for kids ages 6–12. No sign-up, no ads, no chat. Progress stays on your own device.</p>
+<p><a href="/science-games/">Science games</a> · <a href="/brain-games/">Brain games</a> · <a href="/learning-games/">Learning games</a> · <a href="/calm-minute/">Calm Minute</a> · <a href="/printables/">Free printables</a> · <a href="/blog/">Blog</a> · <a href="/parents-and-teachers/">Parents &amp; teachers</a> · <a href="/about/">About</a></p>
+<p class="small">© 2026 BodhiCubs</p></div></footer>
+</body></html>
+"""
+    out = os.path.join(ROOT, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(ROOT, path.strip("/"))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w", encoding="utf-8").write(doc)
+    if path != "/404.html":
+        PAGES.append((path, TODAY, priority))
+
+
+def cards(items):
+    """items: (url, emoji, title, text)"""
+    return '<div class="cards">' + "".join(
+        '<a class="card" href="%s"><span class="em" aria-hidden="true">%s</span><b>%s</b><small>%s</small></a>' % (u, e, E(t), E(x))
+        for u, e, t, x in items) + "</div>"
+
+
+# ---------------- science topic pages ----------------
+def topic_pages():
+    for t, g in TOPIC_GRADE.items():
+        T, G, A = TOPICS[t], GRADES[g], ADV[t]
+        qs = A["qs"]
+        learn = "".join("<li>%s</li>" % E(us(q["ok"])) for q in qs[:6])
+        rnd = random.Random(t)
+        qhtml = []
+        for i, q in enumerate(qs, 1):
+            opts = list(range(len(q["a"])))
+            rnd.shuffle(opts)
+            letters = "ABCD"
+            ans_letter = letters[opts.index(q["c"])]
+            qhtml.append('<li><p class="q"><b>%d.</b> %s</p><ol class="opts" type="A">%s</ol><details><summary>Show answer</summary><p><b>%s) %s</b> — %s</p><p class="hint">💡 Hint: %s</p></details></li>' % (
+                i, E(us(q["q"])), "".join("<li>%s</li>" % E(us(q["a"][k])) for k in opts), ans_letter, E(us(q["a"][q["c"]])), E(us(q["ok"])), E(us(q["tip"]))))
+        facts = "".join("<li>%s</li>" % E(us(f)) for f in A["facts"])
+        sibs = [x for x in GRADE_TOPICS[g] if x != t]
+        body = f"""
+<p>{E(T['intro'])}</p>
+<section><h2>What your child will learn</h2><ul class="ticks">{learn}</ul></section>
+<section><h2>Practice questions ({len(qs)})</h2><p>Try these with your child, then <a href="/?adv={app_slug(t)}">play the full game</a> for pictures, hints, stars and stickers.</p><ol class="quiz">{''.join(qhtml)}</ol></section>
+{('<section><h2>Did you know?</h2><ul>%s</ul></section>' % facts) if facts else ''}
+<section><h2>Try it at home</h2><ul>{''.join('<li>%s</li>' % E(h) for h in T['home'])}</ul></section>
+<section><h2>More {grade_name(g).lower()} science games</h2>{cards([(topic_url(x), ADV[x]['card'] or '🔬', TOPICS[x]['kw'], us(ADV[x]['desc'])) for x in sibs])}
+<p><a href="{grade_url(g)}">See all {grade_name(g).lower()} science games →</a> · <a href="/brain-games/">Brain games</a> · <a href="/printables/">Free printables</a></p></section>
+<p class="small">Grade guide: {grade_name(g)} (ages {G['age']}). Also matches Class {g} primary science (CBSE/NCERT EVS themes).</p>"""
+        ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": T["kw"], "description": T["meta"],
+              "url": SITE + topic_url(t), "learningResourceType": ["Game", "Quiz"], "educationalLevel": "%s (ages %s)" % (grade_name(g), G["age"]),
+              "isAccessibleForFree": True, "inLanguage": "en", "teaches": us(A["desc"]) or T["kw"],
+              "audience": {"@type": "EducationalAudience", "educationalRole": "student"},
+              "provider": {"@type": "Organization", "name": "BodhiCubs", "url": SITE + "/"}}
+        page(topic_url(t), "%s (Free) | BodhiCubs" % T["kw"] if len(T["kw"]) < 44 else "%s | BodhiCubs" % T["kw"], T["meta"], T["kw"], body,
+             [("/", "Home"), ("/science-games/", "Science Games"), (grade_url(g), grade_name(g)), (topic_url(t), T["kw"])],
+             lead="Free · %s (ages %s) · %d questions · No ads, no sign-up" % (grade_name(g), G["age"], len(qs)),
+             cta=("/?adv=%s" % app_slug(t), "▶ Play %s now — free" % us(t)), ld=[ld], priority="0.7")
+
+
+def grade_pages():
+    for g, G in GRADES.items():
+        ts = GRADE_TOPICS[g]
+        special = [a for a in ARCADE.values() if a.get("grade") == g]
+        body = f"""
+<p>{E(GRADE_INTRO[g])}</p>
+<h2>{grade_name(g)} science topics</h2>
+{cards([(topic_url(t), ADV[t]['card'] or '🔬', TOPICS[t]['kw'], us(ADV[t]['desc'])) for t in ts])}
+<h2>Arcade games for {grade_name(g).lower()}</h2>
+<p>Every grade turns its science questions into arcade games: Answer Catch, Memory Match, True or False and Balloon Pop{(', plus a special game — <a href="/learning-games/%s/">%s</a>' % (special[0]['slug'], E(special[0]['name']))) if special else ''}.</p>
+<h2>Other grades</h2>
+<p>{' · '.join('<a href="%s">%s science games</a>' % (grade_url(x), grade_name(x)) for x in GRADES if x != g)}</p>
+<p class="small">Also matches Class {g} primary science (CBSE/NCERT EVS themes).</p>"""
+        title = "%s Science Games (Ages %s) – Free | BodhiCubs" % (grade_name(g), G["age"])
+        meta = "Free %s science games for kids ages %s: %s. Picture quizzes with hints. No ads, no sign-up." % (
+            grade_name(g).lower(), G["age"], ", ".join(us(t).lower() for t in ts[:4]))
+        if len(meta) > 160:
+            meta = "Free %s science games for kids ages %s. Picture quizzes with hints and fun facts. No ads, no sign-up." % (grade_name(g).lower(), G["age"])
+        ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "%s science games" % grade_name(g),
+              "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + topic_url(t), "name": TOPICS[t]["kw"]} for i, t in enumerate(ts)]}
+        page(grade_url(g), title, meta, "%s Science Games for Kids (Ages %s)" % (grade_name(g), G["age"]), body,
+             [("/", "Home"), ("/science-games/", "Science Games"), (grade_url(g), grade_name(g))],
+             lead="%d free topics · picture quizzes · arcade games · no ads" % len(ts),
+             cta=("/?grade=%d" % g, "▶ Play %s science — free" % grade_name(g).lower()), ld=[ld], priority="0.8")
+
+
+def science_hub():
+    faq = [("Are these science games free?", "Yes. Every science game on BodhiCubs is free, with no ads and no sign-up."),
+           ("What grades are covered?", "1st to 6th grade (ages 6–12). Each grade has 4–5 science topics plus arcade games."),
+           ("Do the games work on phones and tablets?", "Yes. They run in any modern browser on phones, tablets, Chromebooks and computers."),
+           ("Is it safe for my child?", "Yes. There are no ads, no chat and no accounts. Progress is saved only on your own device.")]
+    body = "".join(f"""<h2><a href="{grade_url(g)}">{grade_name(g)} science games</a> <small>(ages {G['age']})</small></h2>
+{cards([(topic_url(t), ADV[t]['card'] or '🔬', TOPICS[t]['kw'], us(ADV[t]['desc'])) for t in GRADE_TOPICS[g]])}""" for g, G in GRADES.items())
+    body = '<p>BodhiCubs has %d free science topics for 1st to 6th grade. Each one is a short picture quiz with hints, “Did you know?” facts, stars and stickers — wrong answers turn into clues, so kids learn by trying again.</p>' % len(TOPIC_GRADE) + body + faq_html(faq)
+    page("/science-games/", "Free Science Games for Kids (Grades 1–6) | BodhiCubs",
+         "Free online science games for kids in 1st to 6th grade: plants, animals, the body, magnets, light, water and more. No ads, no sign-up.",
+         "Free Science Games for Kids (Grades 1–6)", body, [("/", "Home"), ("/science-games/", "Science Games")],
+         lead="%d topics · ages 6–12 · works on any device · no ads" % len(TOPIC_GRADE), cta=("/", "▶ Start playing — free"), ld=[faq_ld(faq)], priority="0.9")
+
+
+def brain_pages():
+    items = [("/brain-games/%s/" % B["slug"], e, B["kw"], B["intro"].split(".")[0] + ".") for (bid, B), e in zip(BRAIN.items(), "💡🚂🔍🔢👀🌗")]
+    for (bid, B), e in zip(BRAIN.items(), "💡🚂🔍🔢👀🌗"):
+        others = [x for x in items if x[0] != "/brain-games/%s/" % B["slug"]]
+        body = f"""<p>{E(B['intro'])}</p>
+<h2>How to play</h2><ol>{''.join('<li>%s</li>' % E(h) for h in B['how'])}</ol>
+<h2>Why it helps</h2><p>{E(B['name'])} trains <b>{E(B['skill'])}</b>. The game adapts to your child: it gets harder after three right answers in a row and easier after a mistake, so kids stay challenged but not frustrated. One to three minutes a day is enough.</p>
+<h2>More brain games</h2>{cards(others)}
+<p><a href="/blog/brain-games-for-kids/">Parent guide: which brain games actually help →</a></p>"""
+        ld = {"@context": "https://schema.org", "@type": "LearningResource", "name": B["name"], "description": B["intro"], "learningResourceType": "Game",
+              "isAccessibleForFree": True, "teaches": B["skill"], "educationalLevel": "Ages 6–12", "url": SITE + "/brain-games/%s/" % B["slug"]}
+        page("/brain-games/%s/" % B["slug"], "%s – %s, Free | BodhiCubs" % (B["kw"], B["name"]) if len(B["kw"]) + len(B["name"]) < 38 else "%s (Free) | BodhiCubs" % B["kw"],
+             ("Free %s game for kids ages 6–12: %s. Adapts to your child's level. No ads, no sign-up." % (B["skill"], B["name"]))[:158],
+             (B["kw"] if B["name"].lower() in B["kw"].lower() else "%s: %s" % (B["kw"], B["name"])), body, [("/", "Home"), ("/brain-games/", "Brain Games"), ("/brain-games/%s/" % B["slug"], B["name"])],
+             lead="Free · ages 6–12 · trains %s · 1–3 minutes" % E(B["skill"]), cta=("/?brain=%s" % bid, "▶ Play %s — free" % B["name"]), ld=[ld])
+    faq = [("Are these brain games free?", "Yes. All six Brain Gym games are free, ad-free and need no sign-up."),
+           ("What ages are they for?", "Ages 6–12. The games adapt, so younger and older kids both stay at the right level."),
+           ("How long should my child play?", "One to three minutes per game, or about five minutes a day in total, is plenty.")]
+    body = """<p>The BodhiCubs Brain Gym has six short brain-training games for kids. Each one practices a different thinking skill — memory, logic, reasoning, speed, focus and spatial thinking — and adapts to your child's level. A skills chart shows parents how their child is growing.</p>""" + cards(items) + \
+        """<h2>A simple daily routine</h2><p>Try “three minutes, three games”: one memory game, one logic game and one focus game, then stop. Short, regular practice works better than long sessions.</p><p><a href="/blog/brain-games-for-kids/">Read the parent guide to brain games →</a></p>""" + faq_html(faq)
+    page("/brain-games/", "Free Brain Games for Kids (Ages 6–12) | BodhiCubs",
+         "Free brain games for kids ages 6–12: memory, logic, focus, quick math and spatial puzzles that adapt to your child. No ads, no sign-up.",
+         "Free Brain Games for Kids (Ages 6–12)", body, [("/", "Home"), ("/brain-games/", "Brain Games")],
+         lead="6 games · memory, logic, focus, speed, spatial · adapts to your child", cta=("/?brain=1", "▶ Open the Brain Gym — free"), ld=[faq_ld(faq)], priority="0.9")
+
+
+def arcade_pages():
+    items = [("/learning-games/%s/" % A["slug"], "🎮", A["name"], A["intro"].split(".")[0] + ".") for A in ARCADE.values()]
+    for gid, A in ARCADE.items():
+        if gid == "fc":
+            play = ("/?play=fruit-catch", "▶ Play Fruit Catch — free")
+            how = "<p>Move your finger or mouse to move the basket. Healthy food earns points, stars earn bonus points, and catching junk food loses points. A round lasts 5 minutes.</p>"
+        elif A.get("grade"):
+            g = A["grade"]
+            play = ("/?game=%s&grade=%d" % (gid, g), "▶ Play %s — free" % A["name"])
+            how = '<p>%s uses the <a href="%s">%s science questions</a>, so kids review real topics while they play.</p>' % (E(A["name"]), grade_url(g), grade_name(g).lower())
+        else:
+            play = ("/?game=%s&grade=3" % gid, "▶ Play %s — free" % A["name"])
+            how = "<p>Choose your grade to play with that grade's science questions: " + " · ".join(
+                '<a href="/?game=%s&amp;grade=%d">%s</a>' % (gid, g, grade_name(g)) for g in GRADES) + "</p>"
+        body = "<p>%s</p><h2>How it works</h2>%s<h2>More learning games</h2>%s" % (E(A["intro"]), how, cards([x for x in items if x[2] != A["name"]]))
+        page("/learning-games/%s/" % A["slug"], "%s: Free Science Game for Kids | BodhiCubs" % A["name"] if gid != "fc" else "Fruit Catch: Healthy Food Game for Kids | BodhiCubs",
+             ("%s: free %s for kids ages 6–12. %s No ads." % (A["name"], "healthy eating game" if gid == "fc" else "science review game", A["intro"].split(".")[0] + "."))[:158],
+             ("Fruit Catch: a Healthy Food Game for Kids" if gid == "fc" else "%s: a Science Review Game for Kids" % A["name"]), body,
+             [("/", "Home"), ("/learning-games/", "Learning Games"), ("/learning-games/%s/" % A["slug"], A["name"])],
+             lead="Free · ages 6–12 · no ads, no sign-up", cta=play, priority="0.5")
+    body = "<p>BodhiCubs turns science questions into arcade games, so practice feels like play. Each grade unlocks its own special game, and Fruit Catch teaches healthy eating in five minutes.</p>" + cards(items)
+    page("/learning-games/", "Fun Learning Games for Kids (Free, No Ads) | BodhiCubs",
+         "Free fun learning games for kids ages 6–12: catch, match, pop and race to the right science answer. Ad-free arcade games that teach.",
+         "Fun Learning Games for Kids", body, [("/", "Home"), ("/learning-games/", "Learning Games")],
+         lead="%d arcade games · science review · ages 6–12" % len(ARCADE), cta=("/", "▶ Start playing — free"), priority="0.8")
+
+
+def calm_page():
+    faq = [("How long is the Calm Minute?", "Exactly one minute — about six slow breaths."),
+           ("What age is it for?", "Ages 4–12. Younger children can follow the circle with an adult."),
+           ("Is it free?", "Yes. It is free, ad-free and needs no sign-up.")]
+    body = """<p>The Calm Minute is a free, one-minute guided breathing exercise for kids. A circle grows while your child breathes in and shrinks while they breathe out, and Bodhi the baby elephant breathes along. It is a simple way to settle down before homework, after recess or at bedtime.</p>
+<h2>How to use it</h2><ol><li>Sit comfortably and put one hand on your tummy.</li><li>Breathe in through your nose while the circle grows.</li><li>Breathe out slowly while the circle shrinks.</li><li>Repeat until the minute is over, then notice how your body feels.</li></ol>
+<h2>When it helps</h2><ul><li>Before tests or homework, to focus</li><li>After active play, to slow down</li><li>When feelings get big, as a calm-down tool</li><li>At bedtime, as part of a wind-down routine</li></ul>
+<p>Breathing exercises are an everyday calming tool, not a treatment. If you are worried about your child's anxiety, talk with your pediatrician or school counselor.</p>
+<p><a href="/blog/breathing-exercises-for-kids/">7 more breathing exercises for kids →</a></p>""" + faq_html(faq)
+    page("/calm-minute/", "1-Minute Breathing Exercise for Kids (Free) | BodhiCubs",
+         "Free 1-minute guided breathing exercise for kids: breathe with Bodhi the elephant as the circle grows and shrinks. Calm down, focus, sleep. No ads.",
+         "Calm Minute: a 1-Minute Breathing Exercise for Kids", body, [("/", "Home"), ("/calm-minute/", "Calm Minute")],
+         lead="Free · 1 minute · ages 4–12 · no ads", cta=("/?calm=1", "🧘 Start the Calm Minute"), ld=[faq_ld(faq)], priority="0.8")
+
+
+def parents_page():
+    faq = [("Do kids need an account?", "No. There are no accounts. A first name (or nickname) and progress are stored only on your own device."),
+           ("Can teachers assign homework?", "Yes. Pick a grade and topic, set the number of questions and share the link. Students send back a short result code that you paste into the results page."),
+           ("Is there a school plan?", "School plans are coming soon. Everything shown here is free today.")]
+    body = """<p>BodhiCubs is built for busy parents and teachers who want screen time to be short, useful and safe. Everything here is free and works on any device without an app download.</p>
+<h2>For parents</h2><ul class="ticks"><li><b>Progress report</b> — stars, accuracy, strong and weak topics, and a brain-skills chart.</li><li><b>Screen-time limit</b> — set a daily limit; Bodhi gently suggests a break when time is up.</li><li><b>No ads, no chat, no accounts</b> — progress stays on your device.</li><li><b>Free printables</b> — <a href="/printables/">screen-free puzzle and activity packs</a> to print at home.</li></ul>
+<h2>For teachers</h2><ul class="ticks"><li><b>Homework links</b> — choose a grade, topic and number of questions, then share the link with your class or by message.</li><li><b>Result codes</b> — students send back a code; paste codes to see a class results table.</li><li><b>Printable worksheets</b> — print any grade's science questions with an answer key.</li><li><b>Quick warm-ups</b> — the <a href="/brain-games/">Brain Gym</a> and <a href="/calm-minute/">Calm Minute</a> work as 1–3 minute class starters.</li></ul>
+<h2>Browse by grade</h2><p>""" + " · ".join('<a href="%s">%s</a>' % (grade_url(g), grade_name(g)) for g in GRADES) + "</p>" + faq_html(faq)
+    page("/parents-and-teachers/", "Free Science Games for Classroom & Home | BodhiCubs",
+         "Free science and brain games for teachers and parents: homework links, result codes, progress reports, worksheets and screen-time limits. No ads.",
+         "For Parents and Teachers", body, [("/", "Home"), ("/parents-and-teachers/", "Parents & Teachers")],
+         lead="Homework links · progress reports · printable worksheets · screen-time limits", cta=("/?teacher=1", "Open the Parent & Teacher Corner"), ld=[faq_ld(faq)], priority="0.7")
+
+
+def about_page():
+    body = """<p><b>BodhiCubs</b> is a free, ad-free learning website for children aged 6–12. Kids learn science through picture quizzes and arcade games, train their thinking in the Brain Gym and take a one-minute breathing break in the Calm Minute.</p>
+<h2>Our promise</h2><ul class="ticks"><li>Free to play, with no ads.</li><li>No accounts, no chat and no personal data collected from children. Progress stays on your device.</li><li>Short sessions and gentle screen-time limits — we want kids learning, not hooked.</li><li>Mistakes become hints, so children learn by trying again.</li></ul>
+<h2>Why “Bodhi”?</h2><p><i>Bodhi</i> means “awakening” — a mind that is curious, calm and kind. Our guide, Bodhi, is a friendly baby elephant who shares a short thought about kindness, patience or noticing the world each day.</p>
+<h2>Contact</h2><p>Questions or ideas from parents and teachers are always welcome — use the feedback option inside the Parent &amp; Teacher Corner.</p>"""
+    org = {"@context": "https://schema.org", "@type": "Organization", "name": "BodhiCubs", "url": SITE + "/", "logo": SITE + "/icon-512.png"}
+    page("/about/", "About BodhiCubs – Free, Ad-Free Learning for Kids", "BodhiCubs is a free, ad-free learning website for kids ages 6–12: science games, brain games and mindful breathing. No accounts, no chat, no ads.",
+         "About BodhiCubs", body, [("/", "Home"), ("/about/", "About")], ld=[org], priority="0.4")
+
+
+def blog_pages():
+    for p in POSTS:
+        url = "/blog/%s/" % p["slug"]
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": p["h1"][:110], "description": p["meta"], "datePublished": p["date"], "dateModified": p["date"],
+               "author": {"@type": "Organization", "name": "BodhiCubs"}, "publisher": {"@type": "Organization", "name": "BodhiCubs", "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}},
+               "mainEntityOfPage": SITE + url, "image": SITE + "/landing-1280.webp"}
+        others = [x for x in POSTS if x is not p]
+        body = '<p class="small">Updated %s · BodhiCubs team</p><article class="post">%s</article>%s<h2>More from the blog</h2>%s' % (
+            p["date"], p["body"], faq_html(p.get("faq")), cards([("/blog/%s/" % x["slug"], "📝", x["title"], x["summary"][:110] + "…") for x in others]))
+        page(url, p["title"] + " | BodhiCubs" if len(p["title"]) <= 52 else p["title"], p["meta"], p["h1"], body,
+             [("/", "Home"), ("/blog/", "Blog"), (url, p["title"])], lead=E(p["summary"]), ld=[art, faq_ld(p["faq"]) if p.get("faq") else None], priority="0.6", og_type="article")
+    body = cards([("/blog/%s/" % x["slug"], "📝", x["title"], x["summary"]) for x in POSTS])
+    page("/blog/", "BodhiCubs Blog: Science, Brain Games & Calm for Kids",
+         "Practical ideas for parents and teachers: easy science experiments, brain games, breathing exercises and screen-time tips for kids ages 6–12.",
+         "The BodhiCubs Blog", body, [("/", "Home"), ("/blog/", "Blog")], lead="Short, practical ideas for parents and teachers of kids ages 6–12.", priority="0.7")
+
+
+def not_found():
+    body = '<p>Sorry, we couldn’t find that page. Try one of these:</p>' + cards([("/", "🏠", "Home", "Start playing"), ("/science-games/", "🔬", "Science games", "Grades 1–6"),
+                                                                                    ("/brain-games/", "🧠", "Brain games", "Memory, logic, focus"), ("/printables/", "🖨️", "Printables", "Free PDFs")])
+    page("/404.html", "Page not found | BodhiCubs", "This page doesn't exist. Find free science games, brain games and printables for kids on BodhiCubs.", "Page not found", body, [("/", "Home"), ("/404.html", "Not found")])
+
+
+def sitemap():
+    old = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+    keep = [(u.replace(SITE, ""), lm, pr) for u, lm, pr in re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>.*?<priority>([^<]+)</priority>", old)
+            if "/printables/" in u or u.rstrip("/") == SITE]
+    if not any(u == "/" for u, _, _ in keep):
+        keep.insert(0, ("/", TODAY, "1.0"))
+    keep = [("/", TODAY, "1.0") if u == "/" else (u, lm, pr) for u, lm, pr in keep]
+    seen, rows = set(), []
+    for u, lm, pr in keep + PAGES:
+        if u in seen:
+            continue
+        seen.add(u)
+        rows.append("  <url><loc>%s%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>" % (SITE, u, lm, pr))
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % "\n".join(rows))
+    return len(rows)
+
+
+CSS = """:root{--ink:#173b60;--accent:#0f7a3d;--purple:#684bff;--orange:#d9660c;--bg:#f4fbef;--card:#fff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Trebuchet MS",system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+a{color:#1f5fbf}a:hover{color:var(--purple)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.top{background:#fff;box-shadow:0 2px 10px #173b6014;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{font-weight:900;font-size:24px;color:var(--purple);text-decoration:none}.logo span{color:var(--orange)}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}.top nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:6px 10px;border-radius:99px}
+.top nav a:hover,.top nav a[aria-current]{background:#efe9ff;color:var(--purple)}
+main{padding-top:18px;padding-bottom:48px}
+.crumbs{font-size:13px;color:#5a7085;margin-bottom:6px}.crumbs a{color:#5a7085}.crumbs span{margin:0 2px}
+h1{font-size:clamp(28px,4.6vw,42px);line-height:1.15;margin:8px 0 10px}
+h2{font-size:clamp(21px,3vw,28px);line-height:1.25;margin:34px 0 10px}h2 small{font-size:15px;color:#5a7085;font-weight:400}h2 a{color:inherit;text-decoration:none}
+.lead{font-size:18px;color:#36556f;font-weight:700;margin:0 0 14px}
+.ctaRow{margin:18px 0 22px}.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:900;font-size:19px;padding:14px 26px;border-radius:16px;box-shadow:0 6px 0 #0a5a2c}
+.cta:hover{color:#fff;transform:translateY(-2px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:12px 0}
+.card{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:0 4px 14px #173b6012;border:2px solid transparent}
+.card:hover{border-color:#b9a8ff;color:var(--ink)}.card .em{font-size:30px}.card b{font-size:17px}.card small{color:#4f6a80;font-size:14px}
+.ticks{list-style:none;padding:0}.ticks li{padding-left:28px;position:relative;margin:6px 0}.ticks li:before{content:"✅";position:absolute;left:0}
+.quiz{padding-left:0;list-style:none}.quiz>li{background:#fff;border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:0 3px 10px #173b600f}
+.quiz .q{margin:0 0 6px;font-size:18px}.opts{margin:0 0 8px;padding-left:28px}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}.hint{color:#5a7085;font-size:15px;margin:4px 0 0}
+.faq details{background:#fff;border-radius:14px;padding:12px 16px;margin:8px 0}.faq summary{color:var(--ink)}
+.post h2{margin-top:30px}.post h3{margin:22px 0 6px}
+.small{font-size:14px;color:#5a7085}
+.foot{background:#173b60;color:#dfe9f2;padding:26px 0;font-size:15px}.foot a{color:#fff}
+@media (max-width:640px){body{font-size:16px}.top{position:static}.top nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.top nav a{font-size:13px;padding:5px 8px;white-space:nowrap}}
+"""
+
+
+def main():
+    os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
+    open(os.path.join(ROOT, "assets", "site.css"), "w", encoding="utf-8").write(CSS)
+    topic_pages(); grade_pages(); science_hub(); brain_pages(); arcade_pages(); calm_page(); parents_page(); about_page(); blog_pages(); not_found()
+    n = sitemap()
+    print("pages built:", len(PAGES), "| sitemap URLs:", n)
+
+
+if __name__ == "__main__":
+    main()

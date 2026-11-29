@@ -8,3 +8,14 @@ Used by the monthly BodhiCubs marketing task.
 
 Each monthly pack lives at `/printables/<slug>/` with `index.html`, PDFs and `img/` previews,
 and is linked from `/printables/index.html` and listed in `/sitemap.xml`.
+
+## SEO pages (added 29 Nov 2026)
+- `build_seo_pages.py` builds every static SEO page (science topics by grade, brain games, learning games,
+  Calm Minute, parents & teachers, about, blog, 404) and rewrites `sitemap.xml` (keeps all /printables/ URLs).
+- Text lives in `seo_content.py` (topics, grades, games) and `blog_posts.py` (blog). Game questions are read
+  from `index.html`, so new adventures appear automatically once their text is added to `seo_content.py`.
+- Run `python3 _tools/build_seo_pages.py` after any change, check the pages, then open a pull request.
+- Deep links into the app: `/?grade=3`, `/?adv=<slug>`, `/?brain=<id>`, `/?game=<id>&grade=<n>`, `/?calm=1`, `/?teacher=1`.
+- Target audience for SEO: USA first (grades + ages, US spelling), worldwide-friendly. CBSE/NCERT only as a secondary note.
+- `netlify.toml` skips deploys when a push only touches `_tools/` (saves Netlify credits).
+- Log every SEO change in `_tools/seo_log.md`.
