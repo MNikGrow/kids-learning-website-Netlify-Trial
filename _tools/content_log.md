@@ -3,6 +3,7 @@ Newest first. Goal: 1,000+ high-quality questions/activities, aligned to the US 
 
 | Date | What was added | Questions added | Running total |
 |---|---|---|---|
+| 2026-12-02 | +54 questions: every topic now has 10–11 (lowest first: Weather, Water & Climate +5, Ecosystems & Interactions +4, all 8-question topics +3, all 9-question topics +1). Fixed "Food pipe" → "Esophagus (food pipe)" (US term) in Cells & Body Systems. No new adventure (run 3 = odd run; every grade already has its 4 NGSS units). | 54 | 273 |
 | 2026-11-29 | Re-organized all topics by NGSS grade units: 26 topics (4 NGSS units per grade + 2 health bonus topics). Reused 108 existing questions, wrote 111 new ones; removed off-standard topics (colors & shapes, vehicles, fruit names). | +51 net | 219 |
 | 2026-11-29 | +2 questions per topic (US examples and spelling) | 51 | 168 |
 | before | Original question bank | 117 | 117 |
@@ -15,4 +16,4 @@ Newest first. Goal: 1,000+ high-quality questions/activities, aligned to the US 
 - 5th: Matter & Its Properties (5-PS1) · Food Webs & Energy (5-PS3-1, 5-LS1-1, 5-LS2-1) · Earth Systems & Water (5-ESS2, 5-ESS3) · Sun, Stars & Gravity (5-PS2-1, 5-ESS1) · Healthy Eating (health bonus)
 - 6th (middle school): Cells & Body Systems (MS-LS1) · Ecosystems & Interactions (MS-LS2) · Forces, Motion & Energy (MS-PS2, MS-PS3) · Weather, Water & Climate (MS-ESS2)
 
-Next priorities: bring every topic to 10+ questions; add "Did you know?" facts for the new topics; consider a Kindergarten set (NGSS K: pushes & pulls, animals/plants needs, weather).
+Next priorities: bring every topic to 15 questions; next run (run 4) may add one new NGSS adventure if a genuinely uncovered topic exists (e.g. Kindergarten set); add "Did you know?" facts for the new topics; consider a Kindergarten set (NGSS K: pushes & pulls, animals/plants needs, weather).
