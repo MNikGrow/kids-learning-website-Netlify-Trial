@@ -198,9 +198,11 @@ def topic_pages():
         sibs = [x for x in GRADE_TOPICS[g] if x != t]
         body = f"""
 <p>{E(T['intro'])}</p>
+{('<section><h2>How to play</h2><ol>%s</ol></section>' % ''.join('<li>%s</li>' % E(h) for h in T['how'])) if T.get('how') else ''}
 <section><h2>What your child will learn</h2><ul class="ticks">{learn}</ul></section>
 <section><h2>Practice questions ({len(qs)})</h2><p>Try these with your child, then <a href="/?adv={app_slug(t)}">play the full game</a> for pictures, hints, stars and stickers.</p><ol class="quiz">{''.join(qhtml)}</ol></section>
 {('<section><h2>Did you know?</h2><ul>%s</ul></section>' % facts) if facts else ''}
+{('<section><h2>Tip for parents</h2><p>%s</p></section>' % E(T['tip'])) if T.get('tip') else ''}
 <section><h2>Try it at home</h2><ul>{''.join('<li>%s</li>' % E(h) for h in T['home'])}</ul></section>
 <section><h2>More {grade_name(g).lower()} science games</h2>{cards([(topic_url(x), ADV[x]['card'] or '🔬', TOPICS[x]['kw'], us(ADV[x]['desc'])) for x in sibs])}
 <p><a href="{grade_url(g)}">See all {grade_name(g).lower()} science games →</a> · <a href="/brain-games/">Brain games</a> · <a href="/printables/">Free printables</a></p></section>
