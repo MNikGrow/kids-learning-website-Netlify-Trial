@@ -25,8 +25,8 @@ GRADE_INTRO = {1: '1st grade science in the Next Generation Science Standards (N
     'weathering, erosion, earthquakes and volcanoes shape Earth.',
  5: "5th grade NGSS science covers the properties of matter, food webs and how energy flows from the Sun, Earth's systems and water, and the Sun, "
     'stars and gravity. Questions ask kids to explain, not just name things.',
- 6: '6th grade (middle school) NGSS science covers cells and body systems, ecosystems and interactions, forces, motion and energy, and weather and '
-    'climate. The games work as quick review before a test or as a class warm-up.'}
+ 6: '6th grade (middle school) NGSS science covers cells and body systems, ecosystems and interactions, forces, motion and energy, weather and '
+    'climate, and the Earth-Sun-Moon system (moon phases, eclipses and seasons). The games work as quick review before a test or as a class warm-up.'}
 
 # slug, keyword (H1), meta, intro, try-at-home ideas, NGSS code + topic (empty ngss = health bonus topic)
 TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
@@ -290,7 +290,27 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                               'home': ['Track air pressure from a weather app for a week and compare it with the weather.',
                                        'Compare the yearly temperatures of a coastal city and an inland city.'],
                               'ngss': 'MS-ESS2',
-                              'ngss_label': 'Weather and Climate'}}
+                              'ngss_label': 'Weather and Climate'},
+ 'Moon, Eclipses & Seasons': {'slug': 'moon-phases-eclipses-and-seasons-game-6th-grade',
+                              'kw': 'Moon Phases, Eclipses and Seasons Game for 6th Grade',
+                              'meta': 'Free 6th grade space game (NGSS MS-ESS1-1): why the Moon has phases, how solar and lunar eclipses '
+                                      'happen, and what causes seasons. No ads.',
+                              'intro': 'Middle schoolers use the Sun, Earth and Moon as a moving model: why we see a crescent one week and a '
+                                       'full moon two weeks later, why an eclipse needs a near-perfect lineup, and why Earth\u2019s tilt \u2014 '
+                                       'not its distance from the Sun \u2014 gives us summer and winter.',
+                              'how': ['Pick 6th Grade, then the Moon, Eclipses & Seasons adventure.',
+                                      'Read the question and picture where the Sun, Earth and Moon are before you choose.',
+                                      'Stuck? Tap the hint \u2014 it points to the part of the model to think about without giving the answer away.',
+                                      'Read the short explanation after each answer; it is the fact to remember for the test.'],
+                              'tip': 'Do the classic lamp-and-ball model together: in a dark room, one person holds a ball at arm\u2019s '
+                                     'length and slowly turns in a circle around a lamp. Watching the lit part of the ball grow and shrink '
+                                     'makes the phases click far faster than a diagram does, and lining the ball up with the lamp shows '
+                                     'why eclipses are rare.',
+                              'home': ['Sketch the Moon\u2019s shape each clear evening for two weeks and label waxing or waning.',
+                                       'Look up today\u2019s sunrise and sunset times, then check again in a month. Is the day getting '
+                                       'longer or shorter?'],
+                              'ngss': 'MS-ESS1-1',
+                              'ngss_label': 'Space Systems: the Earth-Sun-Moon system'}}
 
 BRAIN = {  # id in BGAMES -> page
     "mem": dict(slug="memory-games-for-kids", name="Memory Lights", kw="Memory Games for Kids", skill="working memory",
