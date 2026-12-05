@@ -17,4 +17,6 @@ Reviewed every 15 days by the weekly pin task. Newest review first. Weekly runs 
 
 **Check at next review (first run on/after 2026-12-19):** need real Analytics numbers (outbound clicks, saves, impressions per pin) for all pins since Nov 30; did game/activity titles beat worksheet titles again; which board brought views; A/B result once those pins are 2+ weeks old (judge at the review after that).
 
+**Update 2026-12-05 (Analytics screenshot, last 30 days):** 623 impressions, 7 engagements, 1 save, 1 outbound click in total. The only click came from "FREE Christmas Brain Teasers" (2.3% click rate), which was also #2 by views. That supports the brain-game / puzzle angle: keep at least 1 puzzle or brain-game pin per week, and keep "FREE" at the start of titles. A pin titled "Free Class 1 Science Worksheet" is on the account but not in pin_log. "Class 1" is not a US term, so the owner should edit it to "1st Grade" (it is not counted as a test). The numbers are still too small to judge design or board; collect per-pin impressions and saves at the next review.
+
 **Note:** pins for weeks of 7, 14 and 21 Dec were already made on 30 Nov under the old approach, so the first week that uses this strategy is 28 Dec – 1 Jan.
