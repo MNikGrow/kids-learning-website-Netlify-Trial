@@ -290,16 +290,19 @@ def arcade_pages():
     for gid, A in ARCADE.items():
         if gid == "fc":
             play = ("/?play=fruit-catch", "▶ Play Fruit Catch — free")
-            how = "<p>Move your finger or mouse to move the basket. Healthy food earns points, stars earn bonus points, and catching junk food loses points. A round lasts 5 minutes.</p>"
+            practice = "<p>%s A round lasts 5 minutes.</p>" % E(A["practice"])
         elif A.get("grade"):
             g = A["grade"]
             play = ("/?game=%s&grade=%d" % (gid, g), "▶ Play %s — free" % A["name"])
-            how = '<p>%s uses the <a href="%s">%s science questions</a>, so kids review real topics while they play.</p>' % (E(A["name"]), grade_url(g), grade_name(g).lower())
+            practice = '<p>%s uses the <a href="%s">%s science questions</a>, so kids review real topics while they play.</p>' % (E(A["name"]), grade_url(g), grade_name(g).lower())
         else:
             play = ("/?game=%s&grade=3" % gid, "▶ Play %s — free" % A["name"])
-            how = "<p>Choose your grade to play with that grade's science questions: " + " · ".join(
+            practice = ("<p>Choose your grade to play with that grade's science questions: " + " · ".join(
                 '<a href="/?game=%s&amp;grade=%d">%s</a>' % (gid, g, grade_name(g)) for g in GRADES) + "</p>"
-        body = "<p>%s</p><h2>How it works</h2>%s<h2>More learning games</h2>%s" % (E(A["intro"]), how, cards([x for x in items if x[2] != A["name"]]))
+                + "<p>%s</p>" % E(A["practice"]))
+        how_steps = "<ol>%s</ol>" % "".join("<li>%s</li>" % E(s) for s in A["how"])
+        body = "<p>%s</p><h2>How to play</h2>%s<h2>What your child practices</h2>%s<h2>Tip for parents</h2><p>%s</p><h2>More learning games</h2>%s" % (
+            E(A["intro"]), how_steps, practice, E(A["tip"]), cards([x for x in items if x[2] != A["name"]]))
         page("/learning-games/%s/" % A["slug"], "%s: Free Science Game for Kids | BodhiCubs" % A["name"] if gid != "fc" else "Fruit Catch: Healthy Food Game for Kids | BodhiCubs",
              ("%s: free %s for kids ages 6–12. %s No ads." % (A["name"], "healthy eating game" if gid == "fc" else "science review game", A["intro"].split(".")[0] + "."))[:158],
              ("Fruit Catch: a Healthy Food Game for Kids" if gid == "fc" else "%s: a Science Review Game for Kids" % A["name"]), body,
