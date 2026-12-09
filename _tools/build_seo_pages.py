@@ -11,6 +11,7 @@ import html, json, os, random, re, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from seo_content import GRADES, GRADE_INTRO, TOPICS, BRAIN, ARCADE
 from blog_posts import POSTS
+from christmas_content import STORIES, DAYS, HUB_FAQ
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://bodhicubs.com"
@@ -108,7 +109,7 @@ def grade_url(g):
 
 
 # ---------------- page template ----------------
-NAV = [("/science-games/", "Science Games"), ("/brain-games/", "Brain Games"), ("/learning-games/", "Learning Games"),
+NAV = [("/christmas/", "🎄 Christmas"), ("/science-games/", "Science Games"), ("/brain-games/", "Brain Games"), ("/learning-games/", "Learning Games"),
        ("/calm-minute/", "Calm Minute"), ("/printables/", "Printables"), ("/blog/", "Blog"), ("/parents-and-teachers/", "Parents & Teachers")]
 
 
@@ -129,7 +130,7 @@ def faq_html(faq):
         '<details><summary>%s</summary><p>%s</p></details>' % (E(q), E(a)) for q, a in faq) + "</section>"
 
 
-def page(path, title, meta, h1, body, crumbs, lead="", cta=None, ld=(), priority="0.6", og_type="website"):
+def page(path, title, meta, h1, body, crumbs, lead="", cta=None, ld=(), priority="0.6", og_type="website", head_extra="", body_extra="", og_image="/landing-1280.webp"):
     assert len(title) <= 65, (path, len(title), title)
     assert len(meta) <= 160, (path, len(meta), meta)
     lds = [breadcrumb_ld(crumbs)] + [x for x in ld if x]
@@ -143,9 +144,9 @@ def page(path, title, meta, h1, body, crumbs, lead="", cta=None, ld=(), priority
 <title>{E(title)}</title>
 <meta name="description" content="{E(meta)}">
 <link rel="canonical" href="{SITE}{path}">
-<meta property="og:type" content="{og_type}"><meta property="og:url" content="{SITE}{path}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(meta)}"><meta property="og:image" content="{SITE}/landing-1280.webp"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="{og_type}"><meta property="og:url" content="{SITE}{path}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(meta)}"><meta property="og:image" content="{SITE}{og_image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="theme-color" content="#684bff">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css">{head_extra}
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA}',{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>
 {"".join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in lds)}
@@ -162,7 +163,7 @@ def page(path, title, meta, h1, body, crumbs, lead="", cta=None, ld=(), priority
 <p><b>BodhiCubs</b> — free, ad-free science games, brain games and mindful breathing for kids ages 6–12. No sign-up, no ads, no chat. Progress stays on your own device.</p>
 <p><a href="/science-games/">Science games</a> · <a href="/brain-games/">Brain games</a> · <a href="/learning-games/">Learning games</a> · <a href="/calm-minute/">Calm Minute</a> · <a href="/printables/">Free printables</a> · <a href="/blog/">Blog</a> · <a href="/parents-and-teachers/">Parents &amp; teachers</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></p>
 <p class="small">* NGSS* and Next Generation Science Standards* are registered trademarks of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this website, and do not endorse it.</p>
-<p class="small">© 2026 BodhiCubs</p></div></footer>
+<p class="small">© 2026 BodhiCubs</p></div></footer>{body_extra}
 </body></html>
 """
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(ROOT, path.strip("/"))
@@ -406,6 +407,180 @@ def legal_pages():
          "Terms of Use", terms, [("/", "Home"), ("/terms/", "Terms of Use")], priority="0.3")
 
 
+# ---------------- Christmas Special (/christmas/) ----------------
+def vhash(s):
+    """Same as vhash() in index.html: names the recorded voice clip /audio/en/<vhash>.mp3 for a line."""
+    import unicodedata
+    s = str(s).lower()
+    s = "".join(c for c in s if c == " " or unicodedata.category(c)[0] in "LMN")
+    s = re.sub(r" +", " ", s).strip()
+    h = 5381
+    for c in s:
+        h = ((h << 5) + h + ord(c)) & 0xFFFFFFFF
+    d, out = "0123456789abcdefghijklmnopqrstuvwxyz", ""
+    while True:
+        h, r = divmod(h, 36); out = d[r] + out
+        if not h:
+            return out
+
+
+XM_HEAD = '<link rel="stylesheet" href="/assets/christmas.css?v=1">'
+XM_JS = '<script src="/assets/christmas.js?v=1" defer></script>'
+XM_OG = "/img/christmas-special-og.jpg"
+XM_CRUMB = ("/christmas/", "Christmas Special")
+
+
+def story_minutes(st):
+    words = sum(len(l.split()) for l in st["lines"])
+    return max(2, round(words / 120))
+
+
+def learning_ld(url, name, desc, kind, ages, minutes=None, extra=None):
+    d = {"@context": "https://schema.org", "@type": ["CreativeWork", "LearningResource"], "name": name, "description": desc,
+         "url": SITE + url, "inLanguage": "en-US", "isAccessibleForFree": True, "learningResourceType": kind,
+         "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": ages},
+         "publisher": {"@type": "Organization", "name": "BodhiCubs", "url": SITE + "/"}}
+    if minutes:
+        d["timeRequired"] = "PT%dM" % minutes
+    if extra:
+        d.update(extra)
+    return d
+
+
+def christmas_pages():
+    clips = set(os.path.splitext(f)[0] for f in os.listdir(os.path.join(ROOT, "audio", "en"))) if os.path.isdir(os.path.join(ROOT, "audio", "en")) else set()
+    voice_lines = []
+    # ---- story pages ----
+    for st in STORIES:
+        url = "/christmas/%s/" % st["slug"]
+        paras, cur = [], []
+        for ln in st["lines"] + [""]:
+            if ln == "":
+                if cur:
+                    paras.append(cur); cur = []
+                continue
+            h = vhash(ln); voice_lines.append((h, ln, h in clips))
+            cur.append('<span class="ln" data-h="%s" data-clip="%d">%s</span>' % (h, 1 if h in clips else 0, E(ln)))
+        text = "".join("<p>%s</p>" % " ".join(p) for p in paras)
+        mins = story_minutes(st)
+        others = [s for s in STORIES if s is not st]
+        body = f"""<div class="story" data-slug="{st['slug']}">
+<div class="stCtl"><button class="stPlay" type="button" aria-pressed="false">▶ Listen to the story</button><button class="stRestart" type="button">↺ Start over</button><span class="stBar" aria-hidden="true"><i></i></span><p class="stStatus" aria-live="polite"></p></div>
+<div class="stText">{text}</div>
+</div>
+<section class="talk" id="talk"><h2>💬 Talk about it together</h2><ol>{"".join("<li>%s</li>" % E(q) for q in st["questions"])}</ol>
+<p class="small">There are no wrong answers. Ask “How do you know?” and let your child explain.</p></section>
+<section class="tryit"><h2>🔬 Try it at home</h2><p>{E(st["tryit"])}</p></section>
+<h2>The science behind the story (for grown-ups)</h2><p>{E(st["science"])}</p>
+<p><b>Play next:</b> <a href="{st['game'][0]}">{E(st['game'][1])} →</a></p>
+<h2>More Christmas audio stories</h2>{cards([("/christmas/%s/" % s["slug"], s["emoji"], s["h1"].split(":")[0], s["short"]) for s in others])}
+<p><a href="/christmas/">← All Christmas games &amp; stories</a></p>"""
+        page(url, st["title"], st["meta"], st["h1"], body, [("/", "Home"), XM_CRUMB, (url, st["h1"].split(":")[0])],
+             lead="🎧 Free read-along audio story · about %d minutes · %s · %s" % (mins, st["ages"], st["topic"]),
+             ld=[learning_ld(url, st["h1"], st["meta"], "Audio story", st["ages"], mins,
+                             {"genre": "Children's Christmas story", "educationalUse": "Read-along listening and discussion",
+                              "accessMode": ["auditory", "textual"], "accessibilityFeature": ["readingOrder", "highContrastDisplay"]})],
+             priority="0.8", og_type="article", head_extra=XM_HEAD, body_extra=XM_JS, og_image=XM_OG)
+
+    # ---- Santa's Sleigh Push game ----
+    gurl = "/christmas/santa-sleigh-push-game/"
+    gfaq = [("What does the Sleigh Push game teach?", "Pushes and friction: a bigger push makes the sleigh go farther, a heavier sleigh needs a bigger push, and rough surfaces stop it sooner than smooth ice. It matches NGSS K-PS2-1 and 3-PS2-1."),
+            ("Can two people play?", "Yes. Choose “2 players” and a kid and a grown-up take turns for 10 rounds. Whoever earns more stars wins."),
+            ("Does it work on phones?", "Yes. It works in any browser on phones, tablets and computers, with no app and no sign-up.")]
+    gbody = """<section id="sleighGame" aria-label="Santa's Sleigh Push game">
+<fieldset class="spMode"><legend>Who's playing?</legend><label><input type="radio" name="spMode" value="1" checked> 1 player</label><label><input type="radio" name="spMode" value="2"> 2 players (kid vs grown-up)</label></fieldset>
+<canvas width="800" height="360" role="img" aria-label="A sleigh on a snowy, icy or grassy path with a house to deliver presents to. The orange arrow shows how hard you will push."></canvas>
+<p class="spInfo" id="spInfo" aria-live="polite"></p>
+<div class="spRow"><label for="spPush">Push strength:</label><button class="spBtn" id="spMinus" type="button" aria-label="Push gentler">−</button><input type="range" id="spPush" min="1" max="10" step="1" value="5"><button class="spBtn" id="spPlus" type="button" aria-label="Push harder">+</button><output id="spPushOut" for="spPush"></output></div>
+<div class="spRow"><button class="spGo" id="spGo" type="button">🛷 Push!</button><button class="btn2" id="spAgain" type="button" hidden>🔁 Play again</button></div>
+<p class="spMsg" id="spMsg" aria-live="polite"></p><p class="spScore" id="spScore"></p>
+<noscript><p>This game needs JavaScript turned on.</p></noscript>
+</section>
+<h2>How to play</h2><ol><li>Look at the path: snow, ice or grass, and how many sacks of presents are on the sleigh.</li><li>Choose how hard to push (1 is gentle, 10 is super strong). The orange arrow shows your push.</li><li>Press <b>Push!</b> and watch the sleigh slide. Stop it in the glowing spot at the house for 3 stars, or close by for 1 star.</li><li>Use what happened to plan your next push. In 2-player mode, take turns and see who earns more stars.</li></ol>
+<h2>What your child learns</h2><ul class="ticks"><li><b>Pushes change motion:</b> a stronger push makes the sleigh go faster and farther (NGSS K-PS2-1).</li><li><b>Mass matters:</b> sacks of presents make the sleigh heavier, so the same push moves it less.</li><li><b>Friction:</b> smooth ice barely slows the sleigh, snow slows it some, rough grass and mud stop it fast. Unbalanced forces change motion (NGSS 3-PS2-1).</li><li><b>Predict, test, adjust:</b> every round is a tiny experiment, which is exactly how scientists work.</li></ul>
+<h2>Tip for parents</h2><p>Before each push, ask your child to <b>predict</b>: “Will it reach the house, stop short or slide past?” After a miss, ask “Should we push harder or gentler, and why?” Then try it for real: slide a toy car across a rug and a smooth floor with the same push.</p>
+<p><b>Listen first:</b> <a href="/christmas/santa-sleigh-friction-story/">Santa's Sleigh and the Slippery Hill (audio story) →</a> · <b>More forces:</b> <a href="/science-games/forces-and-magnets-game-3rd-grade/">Forces &amp; Magnets game (3rd grade)</a> · <a href="/science-games/forces-and-motion-game-6th-grade/">Forces &amp; Motion game (6th grade)</a></p>""" + faq_html(gfaq)
+    page(gurl, "Santa's Sleigh Push: Free Forces & Motion Game for Kids", "Free Christmas physics game for kids: push Santa's sleigh across snow, ice and grass to the house. Learn pushes and friction. 1 or 2 players, no ads.",
+         "Santa's Sleigh Push: a Christmas Forces & Motion Game", gbody, [("/", "Home"), XM_CRUMB, (gurl, "Santa's Sleigh Push")],
+         lead="🎮 Free · ages 5–9 (K–3rd grade) · 1 or 2 players · no ads, no sign-up",
+         ld=[learning_ld(gurl, "Santa's Sleigh Push", "Christmas forces and motion game: push a sleigh across snow, ice and grass and learn about friction.", "Game", "Ages 5–9",
+                         5, {"@type": ["VideoGame", "LearningResource"], "genre": "Educational game", "gamePlatform": "Web browser", "numberOfPlayers": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2},
+                             "educationalAlignment": [{"@type": "AlignmentObject", "alignmentType": "teaches", "educationalFramework": "NGSS", "targetName": n} for n in ("K-PS2-1", "3-PS2-1")]}),
+             faq_ld(gfaq)],
+         priority="0.8", head_extra=XM_HEAD, body_extra=XM_JS, og_image=XM_OG)
+
+    # ---- 12 Days of Christmas Science ----
+    durl = "/christmas/12-days-of-christmas-science/"
+    items = []
+    for i, (em, t, how, why, g, q) in enumerate(DAYS, 1):
+        items.append(f"""<li class="day"><h3><span aria-hidden="true">{em}</span>Day {i}: {E(t)}</h3><p>{E(how)}</p><p class="why"><b>What's happening?</b> {E(why)}</p>
+<p>🎮 <b>2-minute game:</b> <a href="{g[0]}">{E(g[1])}</a></p><p>💬 <b>Talk:</b> {E(q)}</p>
+<label class="ck"><input type="checkbox" class="dayCk" value="{i}"> We did Day {i}!</label></li>""")
+    dfaq = [("When should we do the 12 days?", "Any 12 days you like. Many families start on December 14 and finish on Christmas Day, or do them during winter break from December 22 to January 2."),
+            ("What supplies do we need?", "Kitchen basics: baking soda, vinegar, salt, sugar, ice cubes, candy canes, a balloon, paper and scissors, a metal can, a bell, a sock, a bowl of water, a flashlight and pine cones if you can find them."),
+            ("Is it safe for young kids?", "Yes, with a grown-up helping. Keep vinegar away from eyes, check that the metal can has no sharp edges, and don't let little ones eat the candy canes after the experiment.")]
+    dbody = f"""<div class="xmHero"><p><b>One tiny experiment + one 2-minute game + one question to talk about, every day.</b> Do it with your kids during the 12 days before Christmas or over winter break. Everything uses things you already have at home.</p></div>
+<div class="dayTop"><span id="dayProg" aria-live="polite"></span><button class="btn2" id="printDays" type="button">🖨️ Print the checklist</button></div>
+<p class="small">⚠️ A grown-up should help with every experiment, especially Day 1 (vinegar) and Day 8 (metal can). Your ticks are saved only on this device.</p>
+<ol class="days">{"".join(items)}</ol>
+<p id="dayFinish" class="talk" hidden>🎉 <b>You finished all 12 days of Christmas science!</b> You are official BodhiCubs Christmas Scientists. Do the <a href="/?calm=1">Calm Minute</a> together and tell each other your favorite day.</p>
+<h2>Why do science together at Christmas?</h2><p>Short, hands-on experiments give kids something to do during the long winter break that isn't another hour of screens, and doing them together turns them into family memories. Each day pairs a 10-minute kitchen experiment with a 2-minute BodhiCubs game on the same idea, plus one question to talk about at dinner. Many days also connect to our <a href="/christmas/">free Christmas audio stories</a>.</p>
+<p><b>More for winter break:</b> <a href="/printables/holiday-break-brain-games/">Holiday Break Brain Games printable pack</a> · <a href="/blog/easy-science-experiments-at-home/">10 easy science experiments at home</a> · <a href="/christmas/santa-sleigh-push-game/">Santa's Sleigh Push game</a></p>""" + faq_html(dfaq)
+    page(durl, "12 Days of Christmas Science Experiments for Kids (Free)", "12 easy Christmas science experiments for kids with kitchen supplies, each paired with a 2-minute game and a question to talk about. Free printable checklist.",
+         "12 Days of Christmas Science: Experiments + Games for Kids", dbody, [("/", "Home"), XM_CRUMB, (durl, "12 Days of Christmas Science")],
+         lead="🔬 Free · ages 5–10 · 10 minutes a day · kitchen supplies only · printable",
+         ld=[learning_ld(durl, "12 Days of Christmas Science", "12 easy Christmas science experiments for kids, each with a 2-minute game and a talk question.", "Activity", "Ages 5–10", 15),
+             {"@context": "https://schema.org", "@type": "ItemList", "name": "12 Days of Christmas Science", "numberOfItems": len(DAYS),
+              "itemListElement": [{"@type": "ListItem", "position": i, "name": "Day %d: %s" % (i, d[1])} for i, d in enumerate(DAYS, 1)]},
+             faq_ld(dfaq)],
+         priority="0.8", head_extra=XM_HEAD, body_extra=XM_JS, og_image=XM_OG)
+
+    # ---- hub ----
+    note = ("Dear families,\n\nWinter break is almost here! If your child would like something fun and educational to do at home, "
+            "BodhiCubs has a free Christmas Special with read-along audio science stories, a two-player sleigh game about forces, "
+            "and a 12 Days of Christmas Science challenge that uses simple kitchen supplies.\n\n"
+            "It is free, ad-free and needs no sign-up or app: bodhicubs.com/christmas\n\nHappy holidays!")
+    story_cards = cards([("/christmas/%s/" % s["slug"], s["emoji"], s["h1"].split(":")[0], "🎧 %d min · %s" % (story_minutes(s), s["short"])) for s in STORIES])
+    hbody = f"""<div class="xmHero"><p><b>🎄 Our Christmas gift to families:</b> cozy read-along audio stories with real science inside, a two-player sleigh game to play together, and a 12-day experiment challenge for winter break.</p>
+<p>All free. No ads, no sign-up, no app. Works on phones, tablets and computers.</p>
+<div class="chips"><a href="#stories">🎧 Audio stories</a><a href="{gurl}">🛷 Sleigh game</a><a href="{durl}">🔬 12 Days of Science</a><a href="#snowday">❄️ Snow Day Kit</a></div></div>
+<h2 id="stories">🎧 Christmas audio stories for kids <small>(read-along, 2–3 minutes)</small></h2>
+<p>Press play and the story is read aloud while each line lights up, so early readers can follow along. Every story ends with two questions to talk about together and a tiny experiment to try.</p>
+<div class="xmCards">{story_cards}</div>
+<h2>🛷 Play together: Santa's Sleigh Push</h2>
+<p>A new forces-and-motion game: push Santa's sleigh across snow, ice and grass and stop it at the house. Choose <b>2 players</b> for a kid-vs-grown-up match. Kids learn that bigger pushes move things farther and that friction slows them down.</p>
+<p class="ctaRow"><a class="cta" href="{gurl}">🛷 Play Sleigh Push</a></p>
+<h2>🔬 12 Days of Christmas Science</h2>
+<p>One kitchen experiment, one 2-minute game and one dinner-table question for each of 12 days: fizzy snowmen, candy cane races, frost in a can, static snowstorms and more. Tick off each day and print the checklist.</p>
+<p class="ctaRow"><a class="cta" href="{durl}">🔬 See the 12 days</a></p>
+<h2 id="snowday">❄️ Snow Day Kit: no-school days sorted</h2>
+<p>Kids home for winter break or a snow day? Here is a ready plan mixing screen time and screen-free time:</p>
+{cards([("/printables/holiday-break-brain-games/", "🧩", "Holiday Break Brain Games", "Free printable: logic puzzles, sudoku, mazes, bingo"),
+        ("/printables/", "🖨️", "Christmas printables", "Free PDFs: math, word search, mazes, routine charts"),
+        ("/printables/new-year-fun/", "🎆", "New Year Fun pack", "Goals, countdown math, mazes"),
+        ("/brain-games/", "🧠", "Brain Gym", "3-minute brain games"),
+        ("/science-games/", "🔬", "Science games", "1st–6th grade, NGSS topics"),
+        ("/calm-minute/", "🧘", "Calm Minute", "1-minute breathing to wind down")])}
+<h2>For teachers: a note to send home before break</h2>
+<p>Copy this into your class newsletter, email or app message:</p>
+<div class="note" id="noteText">{E(note)}</div>
+<p><button class="btn2" id="copyNote" type="button">📋 Copy the note</button></p>""" + faq_html(HUB_FAQ)
+    page("/christmas/", "Free Christmas Games & Audio Stories for Kids | BodhiCubs", "Free Christmas games and read-along audio stories for kids ages 5–10: science stories, a 2-player sleigh game and 12 days of experiments. No ads.",
+         "Christmas Special: Free Games & Audio Stories for Kids", hbody, [("/", "Home"), XM_CRUMB],
+         lead="🎁 Free · ages 5–10 · no ads · no sign-up · made for playing and learning together",
+         ld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": "BodhiCubs Christmas Special", "url": SITE + "/christmas/", "inLanguage": "en-US",
+              "hasPart": [{"@type": "CreativeWork", "name": s["h1"], "url": "%s/christmas/%s/" % (SITE, s["slug"])} for s in STORIES] +
+                         [{"@type": "VideoGame", "name": "Santa's Sleigh Push", "url": SITE + gurl}, {"@type": "CreativeWork", "name": "12 Days of Christmas Science", "url": SITE + durl}]},
+             faq_ld(HUB_FAQ)],
+         priority="0.9", head_extra=XM_HEAD, body_extra=XM_JS, og_image=XM_OG)
+
+    # list of story lines for recording the kid voice later (same naming as /audio/en/)
+    with open(os.path.join(ROOT, "_tools", "christmas_voice_lines.txt"), "w", encoding="utf-8") as f:
+        f.write("# Christmas story lines -> record as /audio/en/<hash>.mp3 (same voice as the app), then re-run build_seo_pages.py\n")
+        for h, ln, has in voice_lines:
+            f.write("%s\t%s\t%s\n" % (h, "recorded" if has else "TODO", ln))
+
+
 def not_found():
     body = '<p>Sorry, we couldn’t find that page. Try one of these:</p>' + cards([("/", "🏠", "Home", "Start playing"), ("/science-games/", "🔬", "Science games", "Grades 1–6"),
                                                                                     ("/brain-games/", "🧠", "Brain games", "Memory, logic, focus"), ("/printables/", "🖨️", "Printables", "Free PDFs")])
@@ -439,7 +614,7 @@ a{color:#1f5fbf}a:hover{color:var(--purple)}
 .top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .logo{font-weight:900;font-size:24px;color:var(--purple);text-decoration:none}.logo span{color:var(--orange)}
 .top nav{display:flex;gap:6px;flex-wrap:wrap}.top nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:6px 10px;border-radius:99px}
-.top nav a:hover,.top nav a[aria-current]{background:#efe9ff;color:var(--purple)}
+.top nav a:hover,.top nav a[aria-current]{background:#efe9ff;color:#4b2bd6}
 main{padding-top:18px;padding-bottom:48px}
 .crumbs{font-size:13px;color:#5a7085;margin-bottom:6px}.crumbs a{color:#5a7085}.crumbs span{margin:0 2px}
 h1{font-size:clamp(28px,4.6vw,42px);line-height:1.15;margin:8px 0 10px}
@@ -457,7 +632,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--accent)}.hint{color:#
 .faq details{background:#fff;border-radius:14px;padding:12px 16px;margin:8px 0}.faq summary{color:var(--ink)}
 .post h2{margin-top:30px}.post h3{margin:22px 0 6px}
 .small{font-size:14px;color:#5a7085}
-.foot{background:#173b60;color:#dfe9f2;padding:26px 0;font-size:15px}.foot a{color:#fff}
+.foot{background:#173b60;color:#dfe9f2;padding:26px 0;font-size:15px}.foot a{color:#fff}.foot .small{color:#c5d3e0}
 @media (max-width:640px){body{font-size:16px}.top{position:static}.top nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.top nav a{font-size:13px;padding:5px 8px;white-space:nowrap}}
 """
 
@@ -465,7 +640,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--accent)}.hint{color:#
 def main():
     os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
     open(os.path.join(ROOT, "assets", "site.css"), "w", encoding="utf-8").write(CSS)
-    topic_pages(); grade_pages(); science_hub(); brain_pages(); arcade_pages(); calm_page(); parents_page(); about_page(); legal_pages(); blog_pages(); not_found()
+    topic_pages(); grade_pages(); science_hub(); brain_pages(); arcade_pages(); calm_page(); parents_page(); about_page(); legal_pages(); blog_pages(); christmas_pages(); not_found()
     n = sitemap()
     print("pages built:", len(PAGES), "| sitemap URLs:", n)
 

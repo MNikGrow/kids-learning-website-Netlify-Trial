@@ -1,6 +1,14 @@
 # SEO log
 Newest first. Every SEO task adds a dated entry so the next run doesn't repeat work.
 
+## 2026-12-09 – Christmas Special (/christmas/, 8 new crawlable pages)
+- Competitor check: Topmarks and Busy Things (UK, Busy Things paid), Twinkl (sign-up), ABCya (ads) for Christmas games; Christmas audio stories are mostly paid (Audible); "12 days of Christmas science" results are ad-heavy blog lists (Science Sparks, Little Bins); sleigh-physics resources are UK worksheets (IET). Gap filled: free, ad-free, no sign-up, US grades, read-along audio + play-together game.
+- New pages: /christmas/ (hub + Snow Day Kit + teacher send-home note), 5 read-along audio science stories, /christmas/santa-sleigh-push-game/ (new forces & friction game, 1–2 players, NGSS K-PS2-1, 3-PS2-1), /christmas/12-days-of-christmas-science/ (experiment + 2-min game + talk question per day, printable checklist).
+- Each page: own title/meta/canonical, breadcrumb + LearningResource/VideoGame/ItemList/FAQ schema, OG image /img/christmas-special-og.jpg, in sitemap.xml, linked from homepage (glowing top bar + SEO section + nav) and the main nav on every static page.
+- Stories use the recorded kid voice when /audio/en/<vhash>.mp3 exists (list in _tools/christmas_voice_lines.txt, all TODO), otherwise the browser voice (en-US).
+- Site-wide: contrast fixes for current nav link and footer small text (WCAG AA). Homepage bar switches back to printables after 6 Jan 2027.
+- Next: request indexing for /christmas/ pages in Search Console; pins for the new pages once live; record kid voice for story lines.
+
 ## 2026-11-29 (later) – NGSS + USA-only + legal pages
 - All 26 topic pages now target "[topic] game for [N]th grade" keywords and show their NGSS code; LearningResource schema has educationalAlignment (NGSS).
 - Removed all CBSE/NCERT references; US units/spelling; app labels "Grade"; Spanish "coming soon" instead of Hindi/Marathi.
