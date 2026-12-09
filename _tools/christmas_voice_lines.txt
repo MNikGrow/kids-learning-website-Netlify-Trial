@@ -81,24 +81,24 @@ fy5uka	TODO	On the other side of the pond, the snow had melted and there was mud
 1akyk39	TODO	"You learned the secret of sleighs," he said. "A push makes things move. A bigger push makes them move more. And friction slows them down."
 o8l1rw	TODO	"That's why sleighs have smooth runners and like snow and ice!" said Juniper.
 1lt88lx	TODO	Now it's your turn. Can you push the sleigh to the house?
-1tr35fk	TODO	In the middle of December, Leo noticed something strange.
-5dgh8r	TODO	It was only five o'clock, and the sky outside was already dark.
-1n0gg2b	TODO	"Mom, where did the daytime go?" he asked.
-55wssd	TODO	Mom got a flashlight and an orange.
-1u4zkdn	TODO	"Let's pretend the flashlight is the Sun and the orange is the Earth," she said.
-y87xgz	TODO	She stuck a toothpick into the top of the orange and tipped it a little to the side.
-1beagqy	TODO	"The Earth is tilted, just like this. It always leans the same way as it travels around the Sun."
-hmzpa	TODO	"In December, our half of the Earth leans away from the Sun."
-1rkh9s3	TODO	"So the Sun stays low in the sky, and it shines on us for fewer hours."
-m541r	TODO	"Around December twenty-first, we get the shortest day and the longest night of the whole year."
-q7p2wl	TODO	"That day is called the winter solstice."
-1m6ufh4	TODO	"Is it cold because we are far from the Sun?" asked Leo.
-8dmjsu	TODO	Mom smiled. "That's what lots of people think. But in early January, the Earth is actually a little closer to the Sun than in July!"
-pudj2j	TODO	"It's the tilt that makes winter, not the distance."
-1lyk7y3	TODO	Leo and Mom put on their coats and went outside.
-h3jik8	TODO	The long night was perfect for stars.
-16v6ovw	TODO	Mom pointed to three bright stars in a row. "That's Orion's Belt. You can see it on winter evenings."
-10v3rfl	TODO	"Will the days stay short forever?" Leo asked.
-lc4613	TODO	"No," said Mom. "After the solstice, every day gets a little longer, all the way until summer."
-5vwp4x	TODO	Leo smiled. The longest night meant the light was coming back.
-1gnq1zg	TODO	And until then, there was more time for stars.
+1tr35fk	recorded	In the middle of December, Leo noticed something strange.
+5dgh8r	recorded	It was only five o'clock, and the sky outside was already dark.
+1n0gg2b	recorded	"Mom, where did the daytime go?" he asked.
+55wssd	recorded	Mom got a flashlight and an orange.
+1u4zkdn	recorded	"Let's pretend the flashlight is the Sun and the orange is the Earth," she said.
+y87xgz	recorded	She stuck a toothpick into the top of the orange and tipped it a little to the side.
+1beagqy	recorded	"The Earth is tilted, just like this. It always leans the same way as it travels around the Sun."
+hmzpa	recorded	"In December, our half of the Earth leans away from the Sun."
+1rkh9s3	recorded	"So the Sun stays low in the sky, and it shines on us for fewer hours."
+m541r	recorded	"Around December twenty-first, we get the shortest day and the longest night of the whole year."
+q7p2wl	recorded	"That day is called the winter solstice."
+1m6ufh4	recorded	"Is it cold because we are far from the Sun?" asked Leo.
+8dmjsu	recorded	Mom smiled. "That's what lots of people think. But in early January, the Earth is actually a little closer to the Sun than in July!"
+pudj2j	recorded	"It's the tilt that makes winter, not the distance."
+1lyk7y3	recorded	Leo and Mom put on their coats and went outside.
+h3jik8	recorded	The long night was perfect for stars.
+16v6ovw	recorded	Mom pointed to three bright stars in a row. "That's Orion's Belt. You can see it on winter evenings."
+10v3rfl	recorded	"Will the days stay short forever?" Leo asked.
+lc4613	recorded	"No," said Mom. "After the solstice, every day gets a little longer, all the way until summer."
+5vwp4x	recorded	Leo smiled. The longest night meant the light was coming back.
+1gnq1zg	recorded	And until then, there was more time for stars.
