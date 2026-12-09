@@ -1,0 +1,104 @@
+# Christmas story lines -> record as /audio/en/<hash>.mp3 (same voice as the app), then re-run build_seo_pages.py
+1ov6f3d	TODO	It was Christmas Eve in Minnesota, and it was very, very cold.
+s1jyr4	TODO	Mia zipped her coat up to her chin and stepped outside with Grandpa to look at the stars.
+1nxmhs3	TODO	Squeak. Squeak. Squeak.
+45kvs	TODO	Mia stopped. "Grandpa, the snow is squeaking! Is there a mouse under there?"
+1m680br	TODO	Grandpa laughed, and his breath made a little white cloud.
+1ne59eb	TODO	"No mouse," he said. "The snow only squeaks on very cold nights. Tonight it is colder than fourteen degrees."
+pym4x3	TODO	"But why?" asked Mia.
+y0q6w1	TODO	"Snow is made of tiny pieces of ice called crystals," said Grandpa. "When it is only a little cold, your boot presses the snow and a thin, wet layer helps the crystals slide quietly."
+1t67ook	TODO	"And when it is super cold?"
+1s6haez	TODO	"Then the crystals are hard and dry. Your boot squashes them, and they crack and rub against each other. That tiny cracking makes the squeak."
+douhkq	TODO	Mia took a big step. Squeak! She took a tiny step. Squeak.
+1p56vdy	TODO	"So the sound tells us how cold it is?"
+1w8k5ik	TODO	"It does," said Grandpa. "Your ears are like a thermometer tonight."
+188sfj7	TODO	Mia walked all the way to the mailbox, making a squeaky song with her boots.
+ljjn7f	TODO	Back inside, she held a mug of warm cocoa and looked at the snow on her boots.
+1s098dh	TODO	It was melting into little drops of water.
+14c068v	TODO	"Look, Grandpa! The crystals turned into water because it is warm in here."
+16can1l	TODO	"That's science," said Grandpa. "Ice and water are the same stuff. Heat changes one into the other."
+btzlau	TODO	That night, Mia fell asleep listening for squeaky footsteps on the roof.
+12s1rq1	TODO	Merry Christmas, Mia.
+3ta2ql	TODO	Far up north in Alaska, where the snow is deep, lived a young reindeer named Rudi.
+g5bh	TODO	It was almost Christmas, and the wind was blowing hard.
+1ko25ef	TODO	"Mama, I am not cold at all," said Rudi. "Why not?"
+1l7ksex	TODO	"Look at your fur," said Mama. "Each long hair is hollow inside, like a tiny straw full of air."
+1hg7x2c	TODO	"Air keeps the cold out, like a puffy winter coat."
+14jna9n	TODO	Rudi fluffed up his coat. It really was cozy.
+ynuv56	TODO	"And my nose?" asked Rudi. "It feels warm, even in the wind."
+q01gbp	TODO	"Your nose has lots of tiny blood vessels," said Mama. "Warm blood heats the icy air before it goes into your body."
+16504ga	TODO	"Is that why some reindeer noses look a little pink?"
+15wtu09	TODO	"Yes," Mama smiled. "All that warm blood can make a nose look rosy."
+16doqfd	TODO	Rudi walked onto a frozen pond. Click, click, went his feet.
+14hi62v	TODO	"In winter, the soft pads of our hooves shrink," said Mama, "and the hard edge of the hoof grips the ice like ice skates."
+gf3pza	TODO	"And what is that clicking sound?"
+u1tm9x	TODO	"That sound comes from our feet when we walk. It helps the herd hear each other in a snowstorm."
+7j5b7w	TODO	That night the sky was dark for a long, long time.
+q6c6u6	TODO	Rudi could still see the moss under the snow.
+1x3fn0t	TODO	"Our eyes change color in winter," said Mama. "They turn blue, and that helps us see in the dark."
+1q779l3	TODO	Rudi looked up at the stars and felt proud.
+fv7q3w	TODO	He had a hollow-hair coat, a warm nose, ice-skate hooves and winter eyes.
+sqetp1	TODO	"I don't need magic," said Rudi. "I am already amazing."
+rxvclt	TODO	High up in a cold, gray cloud, a tiny speck of dust floated in the air.
+sg2c2t	TODO	Water vapor stuck to the dust and froze. A baby ice crystal was born!
+1etkpuk	TODO	Let's call her Flurry.
+1lhuush	TODO	Flurry was shaped like a little hexagon, a shape with six sides.
+ca22ar	TODO	That is because tiny pieces of water, called molecules, always fit together in a six-sided pattern when they freeze.
+1govrad	TODO	So every snowflake starts with six sides.
+dyxmko	TODO	Flurry began to fall.
+1dsh25b	TODO	She fell through a very cold part of the cloud, and six long arms began to grow.
+ol15x5	TODO	Then she fell through a slightly warmer part, and little branches sprouted on each arm.
+oq27it	TODO	Because all six arms fell through the same air at the same time, they grew almost the same.
+19teyhw	TODO	Flurry looked at the other snowflakes around her.
+1uz8glr	TODO	Each one had taken a different path through the cloud, so each one looked a little different.
+1n3ig1d	TODO	That is why scientists say two big snowflakes are almost never exactly alike.
+1kx7dus	TODO	Down, down, down she fell, onto the mitten of a boy in Vermont.
+5l7fxr	TODO	"Look!" he said. "A perfect star with six arms!"
+re5ggf	TODO	A long time ago, in 1885, a farmer in Vermont named Wilson Bentley did the same thing.
+1nff9ad	TODO	He caught snowflakes on black velvet and took the first ever photos of a single snowflake.
+45dii	TODO	People called him Snowflake Bentley.
+16kudvj	TODO	The boy breathed on his mitten, and Flurry melted into a tiny drop of water.
+mvp6lx	TODO	Someday that drop would float up into a cloud again.
+wps3q7	TODO	And maybe, next Christmas, Flurry would come back down as a brand-new snowflake.
+1l4kncm	TODO	It was the day before Christmas, and two elves named Pip and Juniper had a job to do.
+12p3zjk	TODO	They had to push the practice sleigh from the workshop to the barn.
+11lsto	TODO	Pip gave the sleigh a tiny push. It moved a little and stopped.
+i27pdt	TODO	Juniper gave it a big push. Whoosh! It went much farther.
+ff65es	TODO	"A bigger push makes it go farther," said Juniper.
+1qe9c8r	TODO	Next they loaded the sleigh with heavy sacks of presents.
+1hlyet8	TODO	Pip pushed just as hard as before, but the sleigh moved only a little way.
+5cd1c0	TODO	"Heavier things need a bigger push to get moving," said Pip.
+xh2ah9	TODO	Then they came to a frozen pond.
+1ggcn9d	TODO	Juniper gave a small push, and the sleigh slid, and slid, and slid, all the way across the ice.
+1edrodp	TODO	"Why did it go so far?" asked Pip.
+lwlsjv	TODO	"Ice is very smooth," said Juniper. "There is hardly any friction to slow it down."
+1hox2qb	TODO	"What is friction?"
+eagadp	TODO	"Friction is a force that happens when two things rub together. It slows things down."
+fy5uka	TODO	On the other side of the pond, the snow had melted and there was muddy grass.
+15i0n5a	TODO	They pushed hard, but the sleigh stopped almost right away.
+1ycvhtm	TODO	"Grass and mud are rough," said Pip. "Lots of friction!"
+1nuu6r8	TODO	Santa came out of the barn and smiled.
+1akyk39	TODO	"You learned the secret of sleighs," he said. "A push makes things move. A bigger push makes them move more. And friction slows them down."
+o8l1rw	TODO	"That's why sleighs have smooth runners and like snow and ice!" said Juniper.
+1lt88lx	TODO	Now it's your turn. Can you push the sleigh to the house?
+1tr35fk	TODO	In the middle of December, Leo noticed something strange.
+5dgh8r	TODO	It was only five o'clock, and the sky outside was already dark.
+1n0gg2b	TODO	"Mom, where did the daytime go?" he asked.
+55wssd	TODO	Mom got a flashlight and an orange.
+1u4zkdn	TODO	"Let's pretend the flashlight is the Sun and the orange is the Earth," she said.
+y87xgz	TODO	She stuck a toothpick into the top of the orange and tipped it a little to the side.
+1beagqy	TODO	"The Earth is tilted, just like this. It always leans the same way as it travels around the Sun."
+hmzpa	TODO	"In December, our half of the Earth leans away from the Sun."
+1rkh9s3	TODO	"So the Sun stays low in the sky, and it shines on us for fewer hours."
+m541r	TODO	"Around December twenty-first, we get the shortest day and the longest night of the whole year."
+q7p2wl	TODO	"That day is called the winter solstice."
+1m6ufh4	TODO	"Is it cold because we are far from the Sun?" asked Leo.
+8dmjsu	TODO	Mom smiled. "That's what lots of people think. But in early January, the Earth is actually a little closer to the Sun than in July!"
+pudj2j	TODO	"It's the tilt that makes winter, not the distance."
+1lyk7y3	TODO	Leo and Mom put on their coats and went outside.
+h3jik8	TODO	The long night was perfect for stars.
+16v6ovw	TODO	Mom pointed to three bright stars in a row. "That's Orion's Belt. You can see it on winter evenings."
+10v3rfl	TODO	"Will the days stay short forever?" Leo asked.
+lc4613	TODO	"No," said Mom. "After the solstice, every day gets a little longer, all the way until summer."
+5vwp4x	TODO	Leo smiled. The longest night meant the light was coming back.
+1gnq1zg	TODO	And until then, there was more time for stars.
