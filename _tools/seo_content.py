@@ -286,6 +286,26 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                             'Stack colored play dough layers and cut them to model rock layers.'],
                    'ngss': '4-ESS1, 4-ESS2, 4-ESS3',
                    'ngss_label': "Earth's Systems: Processes That Shape the Earth"},
+ 'Engineering & Design': {
+     'slug': 'engineering-design-game-4th-grade',
+     'kw': 'Engineering Design Game for 4th Grade',
+     'meta': 'Free 4th grade engineering game (NGSS 3-5-ETS1): define a problem, work within limits, run fair tests and improve a design. No ads.',
+     'intro': 'A squished sandwich, a leaky backpack, a straw tower that keeps falling over: each question drops kids into a small '
+              'design problem. They sort goals from limits, spot unfair tests and decide what to fix next, which is the thinking behind '
+              'the engineering design standards for grades 3 to 5.',
+     'how': ['Choose 4th Grade and open Engineering & Design.',
+             'Find the goal in the story (what must it do?) and the limit (how much money, time or material?).',
+             'Rule out any answer that breaks the limit or changes two things at once.',
+             'If you miss one, read the explanation and say what you would test next. Engineers do that all day.'],
+     'tip': 'When a tower or bridge collapses at home, wait before offering a fix. Ask “Where did it break first?” and let your child '
+            'point to the spot. Many kids want to start over with a brand-new idea, but strengthening one weak part and testing again '
+            'teaches them more about why a design works.',
+     'home': ['Build a bridge between two stacks of books with one sheet of paper and 12 inches of tape. Count how many pennies it holds, '
+              'change one thing, and count again.',
+              'Pick one small annoyance, like tangled headphones or a door that slams. Sketch three fixes, then build the cheapest one from '
+              'things in the recycling bin.'],
+     'ngss': '3-5-ETS1',
+     'ngss_label': 'Engineering Design (grades 3–5)'},
  'Matter & Its Properties': {'slug': 'matter-properties-game-5th-grade',
                              'kw': 'Properties of Matter Game for 5th Grade',
                              'meta': 'Free 5th grade matter game (NGSS 5-PS1): particles, states of water, mixtures, dissolving, conservation of '
