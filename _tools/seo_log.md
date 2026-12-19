@@ -1,6 +1,11 @@
 # SEO log
 Newest first. Every SEO task adds a dated entry so the next run doesn't repeat work.
 
+## 2026-12-18 – Weekly QA: "How to play" / "Tip for parents" for grade 3 topics
+- Continuing the plan logged 2026-12-11: wrote `how` (4-step how-to-play) and `tip` (specific, non-boilerplate tip for parents) for the 4 grade-3 topics — Forces & Magnets, Life Cycles & Traits, Survival & Fossils, Weather & Climate — in `_tools/seo_content.py`, then ran `build_seo_pages.py`. 14 of 27 topic pages now have both sections (was 10); 13 remain (grades 4–6).
+- Each tip ties to that topic's existing "Try it at home" activity and names a specific kid misconception (e.g. "shiny = magnetic", inherited vs. learned traits, weather vs. climate) rather than generic praise advice — checked against the Google-safe content rules (no invented facts, no reused boilerplate, no stock AI phrases).
+- Next run: do grade 4 (Energy, Waves & Information, Animal & Plant Structures, Earth Changes), then grades 5–6.
+
 ## 2026-12-09 – Christmas Special (/christmas/, 8 new crawlable pages)
 - Competitor check: Topmarks and Busy Things (UK, Busy Things paid), Twinkl (sign-up), ABCya (ads) for Christmas games; Christmas audio stories are mostly paid (Audible); "12 days of Christmas science" results are ad-heavy blog lists (Science Sparks, Little Bins); sleigh-physics resources are UK worksheets (IET). Gap filled: free, ad-free, no sign-up, US grades, read-along audio + play-together game.
 - New pages: /christmas/ (hub + Snow Day Kit + teacher send-home note), 5 read-along audio science stories, /christmas/santa-sleigh-push-game/ (new forces & friction game, 1–2 players, NGSS K-PS2-1, 3-PS2-1), /christmas/12-days-of-christmas-science/ (experiment + 2-min game + talk question per day, printable checklist).
