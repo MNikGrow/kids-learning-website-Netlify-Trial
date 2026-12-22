@@ -253,6 +253,13 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                      'electricity, and energy changes form into light, heat and sound.',
             'home': ['Roll two toy cars down ramps of different heights. Which one knocks a block farther?',
                      'Rub your hands together for 10 seconds and feel the heat from friction.'],
+            'how': ['Pick 4th Grade, then Energy.',
+                    "Notice whether the question is about motion, a circuit, or energy changing form \u2014 that usually narrows the choices fast.",
+                    "Unsure? Tap the hint \u2014 it points toward the clue in the picture instead of the answer.",
+                    "Read the short fact after each answer; it's the one line worth remembering."],
+            'tip': 'Kids this age often think "energy" only means electricity. When you try the ramp-and-blocks activity below, ask '
+                   '\u201cwhere did the energy go?\u201d right after the car hits the block \u2014 tying the word to something they just '
+                   'watched move does more than any definition.',
             'ngss': '4-PS3, 4-ESS3-1',
             'ngss_label': 'Energy'},
  'Waves & Information': {'slug': 'waves-game-4th-grade',
@@ -263,6 +270,13 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                                   'Morse code and phone signals carry information, matching the 4th grade NGSS waves unit.',
                          'home': ['Float a cork in a tub and make waves. Does the cork travel or bob up and down?',
                                   'Send a message to a friend using flashlight flashes in a simple code.'],
+                         'how': ['Pick 4th Grade, then Waves & Information.',
+                                 "Picture what's actually moving in the question \u2014 water, sound or light \u2014 before you choose.",
+                                 'If you\u2019re stuck, use the hint; it nudges toward the picture\u2019s clue rather than giving the answer away.',
+                                 'The short explanation after each question is worth reading twice \u2014 wave ideas take a little repetition.'],
+                         'tip': 'The flashlight-code activity below pairs well with this game: after your child sends a message in flashes, '
+                                'ask how the pattern \u2014 not just the light \u2014 carried the message. That\u2019s the real idea behind this '
+                                'standard, and it\u2019s easy to miss if the quiz is the only exposure.',
                          'ngss': '4-PS4',
                          'ngss_label': 'Waves: Waves and Information'},
  'Animal & Plant Structures': {'slug': 'animal-and-plant-structures-game-4th-grade',
@@ -274,6 +288,13 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                                         'standard.',
                                'home': ['Do a blindfolded smell test with 5 kitchen spices.',
                                         'Put a celery stick in colored water and see the stem carry it to the leaves.'],
+                               'how': ['Choose 4th Grade, then Animal & Plant Structures.',
+                                       'Ask what job the structure in the picture does \u2014 protect, sense, or move water \u2014 before picking an answer.',
+                                       "The hint describes the structure's job without naming it, so use it before guessing.",
+                                       'Read the fact after each answer out loud; it explains why that structure matters.'],
+                               'tip': 'After the celery experiment below, ask your child to name one more plant or animal part and guess its '
+                                      'job before you tell them. Guessing first \u2014 even guessing wrong \u2014 makes the real answer stick '
+                                      'better than hearing it cold.',
                                'ngss': '4-LS1',
                                'ngss_label': 'Structure, Function, and Information Processing'},
  'Earth Changes': {'slug': 'earth-changes-game-4th-grade',
@@ -284,6 +305,15 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                             "earthquakes and volcanoes happen along plate edges. It follows the 4th grade NGSS Earth's systems unit.",
                    'home': ['Shake sugar cubes in a jar for a minute to see how rocks weather.',
                             'Stack colored play dough layers and cut them to model rock layers.'],
+                   'how': ['Pick 4th Grade, then Earth Changes.',
+                           'Decide if the question is about something fast (an earthquake, a volcano) or slow (weathering, rock layers) \u2014 '
+                           'that\u2019s usually the first clue.',
+                           'Stuck? The hint points to the process, not the answer.',
+                           'The one-line fact after each question is the part to remember \u2014 Earth\u2019s changes happen at very '
+                           'different speeds.'],
+                   'tip': 'The sugar-cube jar below is the fastest way to make \u201cweathering\u201d real \u2014 ask your child to guess how '
+                          'long real rocks might take to look the same way, then talk about why rock layers (like the play dough) end up '
+                          'recording time.',
                    'ngss': '4-ESS1, 4-ESS2, 4-ESS3',
                    'ngss_label': "Earth's Systems: Processes That Shape the Earth"},
  'Engineering & Design': {
@@ -314,6 +344,15 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                                       'total weight stays the same when things dissolve, and how reactions make new substances.',
                              'home': ['Weigh a cup of water and a spoon of salt, mix them, and weigh again.',
                                       'With an adult, mix baking soda and vinegar in a bottle and catch the gas in a balloon.'],
+                             'how': ['Pick 5th Grade, then Matter & Its Properties.',
+                                     'Check whether the question is about tiny particles, a mixture, or a reaction \u2014 each gives a '
+                                     'different kind of clue.',
+                                     'Use the hint if a question stalls you; it\u2019s there so a wrong guess still teaches something.',
+                                     'Read the explanation after each answer \u2014 the idea that total weight doesn\u2019t change is easy to '
+                                     'forget without it.'],
+                             'tip': 'The salt-water weighing activity below tests the hardest idea in this unit \u2014 that matter doesn\u2019t '
+                                    'disappear when it dissolves. Weigh the empty cup first and let your child do the subtraction themselves; '
+                                    'seeing the numbers match convinces in a way that being told never does.',
                              'ngss': '5-PS1',
                              'ngss_label': 'Structure and Properties of Matter'},
  'Food Webs & Energy': {'slug': 'food-webs-game-5th-grade',
@@ -324,6 +363,14 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                                  'bodies mostly from air and water — the 5th grade NGSS matter and energy in ecosystems unit.',
                         'home': ['Draw a food web for your backyard or a park, starting with the Sun.',
                                  'Keep a slice of bread in a sealed bag for a week and watch decomposers (mold) at work — don’t open it.'],
+                        'how': ['Pick 5th Grade, then Food Webs & Energy.',
+                                'Trace where the energy in the question starts \u2014 it\u2019s almost always the Sun \u2014 before deciding '
+                                'who eats whom.',
+                                'Not sure? The hint points to the role (producer, consumer, decomposer) instead of naming it.',
+                                'Read the fact after each answer together; it\u2019s what ties the food web back to air and water.'],
+                        'tip': 'The sealed-bread-bag activity below (don\u2019t open it) gives decomposers a bad reputation they don\u2019t '
+                               'deserve \u2014 once the mold appears, ask what it\u2019s \u201ceating\u201d and where that matter goes next. '
+                               'It turns something a little gross into the clearest decomposer lesson there is.',
                         'ngss': '5-PS3-1, 5-LS1-1, 5-LS2-1',
                         'ngss_label': 'Matter and Energy in Organisms and Ecosystems'},
  'Earth Systems & Water': {'slug': 'earth-systems-and-water-game-5th-grade',
@@ -334,6 +381,15 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                                     "water cycle, and how communities protect Earth's resources, following the 5th grade NGSS standards.",
                            'home': ['Make a water cycle in a sealed bag taped to a sunny window.',
                                     'Do a one-week home water audit and find two ways to save water.'],
+                           'how': ['Pick 5th Grade, then Earth Systems & Water.',
+                                   'Work out which of Earth\u2019s four systems \u2014 land, water, air or living things \u2014 the question '
+                                   'is really about.',
+                                   'Stuck on a water-cycle step? The hint points to the step, not the answer.',
+                                   'Read the fact after each question; most of Earth\u2019s water turns out to be in a place kids don\u2019t '
+                                   'expect.'],
+                           'tip': 'Tape the water-cycle bag below to a sunny window and check it daily for a week \u2014 watching the '
+                                  '\u201crain\u201d actually appear teaches more than any diagram. It also sets up the water-audit activity: '
+                                  'ask where the water your family saves eventually goes.',
                            'ngss': '5-ESS2, 5-ESS3',
                            'ngss_label': "Earth's Systems"},
  'Sun, Stars & Gravity': {'slug': 'sun-stars-and-gravity-game-5th-grade',
@@ -344,6 +400,15 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                                    'orbit cause changing shadows and seasonal star patterns — the 5th grade NGSS space unit.',
                           'home': ['Trace a toy’s shadow with chalk at 9 am, noon and 3 pm.',
                                    'Find the Big Dipper in the night sky and check again in a month.'],
+                          'how': ['Pick 5th Grade, then Sun, Stars & Gravity.',
+                                  'Ask whether the question is about gravity pulling things down, or about how the sky looks from Earth \u2014 '
+                                  'they\u2019re two separate ideas in this unit.',
+                                  'The hint points to which part of the pattern to picture, not the answer.',
+                                  'Read the short fact after each question \u2014 shadows and star patterns both come back to Earth\u2019s '
+                                  'spin and orbit.'],
+                          'tip': 'The chalk-shadow tracing below makes gravity and the Sun\u2019s path visible in one afternoon \u2014 compare '
+                                 'the three shadows and ask your child why they\u2019re different lengths and point different ways, rather '
+                                 'than explaining it first.',
                           'ngss': '5-PS2-1, 5-ESS1',
                           'ngss_label': 'Space Systems: Stars and the Solar System'},
  'Healthy Eating': {'slug': 'nutrition-game-for-kids',
@@ -353,6 +418,15 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                     'intro': 'A health bonus topic for older elementary kids: the main nutrients, what each one does, and how to build a balanced '
                              'meal.',
                     'home': ['Read a food label together and find the protein and fiber.', 'Plan one balanced dinner for the family.'],
+                    'how': ['Open Healthy Eating from the 5th Grade adventures \u2014 it\u2019s a bonus health topic, not an NGSS unit.',
+                            'Think about which nutrient the question is describing \u2014 what it does for the body \u2014 before picking '
+                            'an answer.',
+                            'The hint gives a clue about the nutrient\u2019s job without naming it.',
+                            'Read the short fact after each answer; it\u2019s the detail worth remembering next time you\u2019re at the '
+                            'grocery store together.'],
+                    'tip': 'Reading a food label together, as suggested below, works best as a conversation, not a lecture \u2014 ask your '
+                           'child to find the protein or fiber number themselves and guess whether it\u2019s a little or a lot. Letting them '
+                           'do the finding keeps it from feeling like a rule about \u201cgood\u201d and \u201cbad\u201d foods.',
                     'ngss': '',
                     'ngss_label': 'Health bonus (not NGSS)'},
  'Cells & Body Systems': {'slug': 'cells-and-body-systems-game-6th-grade',
@@ -363,6 +437,15 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                                    'digestion, circulation, breathing and the senses.',
                           'home': ['Look at an onion skin under a magnifying glass or microscope.',
                                    'Measure your pulse at rest and after 1 minute of jumping jacks.'],
+                          'how': ['Pick 6th Grade, then Cells & Body Systems.',
+                                  'Decide if the question is about a cell part or a whole body system \u2014 digestion, circulation, '
+                                  'breathing or the senses.',
+                                  'Use the hint if you\u2019re unsure; it points to the job the part or system does.',
+                                  'Read the explanation after each answer \u2014 body systems in this unit connect to each other, so the '
+                                  'fact often ties back to an earlier question.'],
+                          'tip': 'The pulse-before-and-after-jumping-jacks activity below makes \u201cbody systems work together\u201d '
+                                 'concrete \u2014 ask your child why the heart beats faster from moving their legs. That question, more '
+                                 'than the answer, is the whole point of this standard.',
                           'ngss': 'MS-LS1',
                           'ngss_label': 'Structure, Function, and Information Processing'},
  'Ecosystems & Interactions': {'slug': 'ecosystems-game-6th-grade',
@@ -373,6 +456,15 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                                         'while energy flows through ecosystems, following the middle school NGSS standards.',
                                'home': ['Watch a bird feeder for 15 minutes and note which birds compete for food.',
                                         'Build a food web with string connecting cards of plants and animals.'],
+                               'how': ['Pick 6th Grade, then Ecosystems & Interactions.',
+                                       'Figure out which kind of interaction the question describes \u2014 competing, helping each other, or '
+                                       'one eating another \u2014 before choosing.',
+                                       'Stuck? The hint names the type of interaction without giving away which answer is correct.',
+                                       'Read the short fact after each question; it\u2019s usually the detail that separates two similar-'
+                                       'looking answers.'],
+                               'tip': 'The bird-feeder watch below turns competition from a vocabulary word into something your child has '
+                                      'actually seen \u2014 afterward, ask them to name one more place they\u2019ve noticed animals '
+                                      'competing, at a park or even in your own backyard.',
                                'ngss': 'MS-LS2',
                                'ngss_label': 'Matter and Energy in Organisms and Ecosystems'},
  'Forces, Motion & Energy': {'slug': 'forces-and-motion-game-6th-grade',
@@ -383,6 +475,13 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                                       'and kinetic energy, and electromagnets.',
                              'home': ['Slide a book across carpet, wood and tile. Which surface has the most friction?',
                                       'With an adult, wrap wire around a nail and connect a battery to make an electromagnet.'],
+                             'how': ['Pick 6th Grade, then Forces, Motion & Energy.',
+                                     'Decide whether the question is about a force, friction, or energy changing from one form to another.',
+                                     'The hint points to which of those three to think about, without spoiling the answer.',
+                                     'Read the explanation after each answer; a few questions build directly on ideas from earlier ones.'],
+                             'tip': 'The friction test below (book on carpet, wood, tile) is the easiest way to make \u201cfriction\u201d '
+                                    'something your child can predict rather than just define \u2014 have them guess the order before '
+                                    'testing, then talk about why they were right or wrong.',
                              'ngss': 'MS-PS2, MS-PS3',
                              'ngss_label': 'Forces and Interactions; Energy'},
  'Weather, Water & Climate': {'slug': 'weather-and-climate-game-6th-grade',
@@ -393,6 +492,15 @@ TOPICS = {'Light & Sound': {'slug': 'light-and-sound-game-1st-grade',
                                        'climate, and how scientists measure air pressure — the middle school NGSS weather and climate unit.',
                               'home': ['Track air pressure from a weather app for a week and compare it with the weather.',
                                        'Compare the yearly temperatures of a coastal city and an inland city.'],
+                              'how': ['Pick 6th Grade, then Weather, Water & Climate.',
+                                      'Ask whether the question is about day-to-day weather or the long-term pattern (climate) \u2014 mixing '
+                                      'the two up is the most common slip at this age.',
+                                      'The hint points to which idea \u2014 fronts, pressure, or ocean effects \u2014 to think about.',
+                                      'Read the one-line fact after each answer; several questions come back to the difference between '
+                                      'weather and climate.'],
+                              'tip': 'The coastal-vs-inland temperature comparison below is a quick way to make \u201coceans moderate '
+                                     'climate\u201d real \u2014 look up both cities\u2019 summer and winter averages together and ask your '
+                                     'child to guess which city swings more before you check.',
                               'ngss': 'MS-ESS2',
                               'ngss_label': 'Weather and Climate'},
  'Moon, Eclipses & Seasons': {'slug': 'moon-phases-eclipses-and-seasons-game-6th-grade',

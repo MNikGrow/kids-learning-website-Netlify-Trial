@@ -2498,7 +2498,8 @@ function run(){try{var g=+p.get('grade');
  if(p.get('game')&&g>=1&&g<=6){CLS=g;startQG(p.get('game'));return}
  if(g>=1&&g<=6){openHub(g);return}
  if(p.get('calm')){calmOpen();return}
- if(p.get('teacher')&&typeof teacherCorner==='function'){parentGate();return}
+ if(p.get('teacher')&&typeof teacherCorner==='function'){teacherCorner();return}
+ if(p.get('play')==='fruit-catch'){var w=document.getElementById('cWrap');if(w){if(typeof fcReady==='function')fcReady();w.scrollIntoView({behavior:'smooth',block:'center'});var f=document.getElementById('cField');if(f)f.focus()}return}
 }catch(e){}}
 setTimeout(run,700)})();</script>
 </body></html>
