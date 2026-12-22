@@ -319,7 +319,7 @@ def arcade_pages():
 
 
 def calm_page():
-    faq = [("How long is the Calm Minute?", "Exactly one minute — about six slow breaths."),
+    faq = [("How long is the Calm Minute?", "A little under a minute — six slow breaths."),
            ("What age is it for?", "Ages 4–12. Younger children can follow the circle with an adult."),
            ("Is it free?", "Yes. It is free, ad-free and needs no sign-up.")]
     body = """<p>The Calm Minute is a free, one-minute guided breathing exercise for kids. A circle grows while your child breathes in and shrinks while they breathe out, and Bodhi the baby elephant breathes along. It is a simple way to settle down before homework, after recess or at bedtime.</p>
@@ -360,14 +360,16 @@ def about_page():
 def blog_pages():
     for p in POSTS:
         url = "/blog/%s/" % p["slug"]
-        art = {"@context": "https://schema.org", "@type": "Article", "headline": p["h1"][:110], "description": p["meta"], "datePublished": p["date"], "dateModified": p["date"],
-               "author": {"@type": "Organization", "name": "BodhiCubs"}, "publisher": {"@type": "Organization", "name": "BodhiCubs", "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}},
+        art = {"@context": "https://schema.org", "@type": "Article", "headline": p["h1"][:110], "description": p["meta"], "datePublished": p["date"], "dateModified": p.get("updated", p["date"]),
+               "author": {"@type": "Person", "name": p["author"], "jobTitle": "Founder of BodhiCubs", "url": SITE + "/about/"} if p.get("author") else {"@type": "Organization", "name": "BodhiCubs"}, "publisher": {"@type": "Organization", "name": "BodhiCubs", "logo": {"@type": "ImageObject", "url": SITE + "/icon-512.png"}},
                "mainEntityOfPage": SITE + url, "image": SITE + "/landing-1280.webp"}
         others = [x for x in POSTS if x is not p]
-        body = '<p class="small">Updated %s · BodhiCubs team</p><article class="post">%s</article>%s<h2>More from the blog</h2>%s' % (
-            p["date"], p["body"], faq_html(p.get("faq")), cards([("/blog/%s/" % x["slug"], "📝", x["title"], x["summary"][:110] + "…") for x in others]))
+        byline = "By %s, founder of BodhiCubs" % E(p["author"]) if p.get("author") else "BodhiCubs team"
+        box = '<aside class="author"><p><b>By %s, founder of BodhiCubs</b></p><p>BodhiCubs is a free, ad-free learning website for kids ages 6–12. <a href="/about/">About BodhiCubs</a></p></aside>' % E(p["author"]) if p.get("author") else ""
+        body = '<p class="small">Updated %s · %s</p><article class="post">%s</article>%s%s<h2>More from the blog</h2>%s' % (
+            p.get("updated", p["date"]), byline, p["body"], faq_html(p.get("faq")), box, cards([("/blog/%s/" % x["slug"], "📝", x["title"], x["summary"][:110] + "…") for x in others]))
         page(url, p["title"] + " | BodhiCubs" if len(p["title"]) <= 52 else p["title"], p["meta"], p["h1"], body,
-             [("/", "Home"), ("/blog/", "Blog"), (url, p["title"])], lead=E(p["summary"]), ld=[art, faq_ld(p["faq"]) if p.get("faq") else None], priority="0.6", og_type="article")
+             [("/", "Home"), ("/blog/", "Blog"), (url, p["title"])], lead=E(p["summary"]), cta=p.get("cta"), ld=[art, faq_ld(p["faq"]) if p.get("faq") else None], priority="0.6", og_type="article")
     body = cards([("/blog/%s/" % x["slug"], "📝", x["title"], x["summary"]) for x in POSTS])
     page("/blog/", "BodhiCubs Blog: Science, Brain Games & Calm for Kids",
          "Practical ideas for parents and teachers: easy science experiments, brain games, breathing exercises and screen-time tips for kids ages 6–12.",
@@ -630,6 +632,7 @@ h2{font-size:clamp(21px,3vw,28px);line-height:1.25;margin:34px 0 10px}h2 small{f
 .quiz .q{margin:0 0 6px;font-size:18px}.opts{margin:0 0 8px;padding-left:28px}
 details summary{cursor:pointer;font-weight:700;color:var(--accent)}.hint{color:#5a7085;font-size:15px;margin:4px 0 0}
 .faq details{background:#fff;border-radius:14px;padding:12px 16px;margin:8px 0}.faq summary{color:var(--ink)}
+.author{background:#fff;border-left:5px solid var(--purple);border-radius:14px;padding:10px 16px;margin:26px 0}.author p{margin:4px 0}
 .post h2{margin-top:30px}.post h3{margin:22px 0 6px}
 .small{font-size:14px;color:#5a7085}
 .foot{background:#173b60;color:#dfe9f2;padding:26px 0;font-size:15px}.foot a{color:#fff}.foot .small{color:#c5d3e0}

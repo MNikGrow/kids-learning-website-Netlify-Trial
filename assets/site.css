@@ -23,6 +23,7 @@ h2{font-size:clamp(21px,3vw,28px);line-height:1.25;margin:34px 0 10px}h2 small{f
 .quiz .q{margin:0 0 6px;font-size:18px}.opts{margin:0 0 8px;padding-left:28px}
 details summary{cursor:pointer;font-weight:700;color:var(--accent)}.hint{color:#5a7085;font-size:15px;margin:4px 0 0}
 .faq details{background:#fff;border-radius:14px;padding:12px 16px;margin:8px 0}.faq summary{color:var(--ink)}
+.author{background:#fff;border-left:5px solid var(--purple);border-radius:14px;padding:10px 16px;margin:26px 0}.author p{margin:4px 0}
 .post h2{margin-top:30px}.post h3{margin:22px 0 6px}
 .small{font-size:14px;color:#5a7085}
 .foot{background:#173b60;color:#dfe9f2;padding:26px 0;font-size:15px}.foot a{color:#fff}.foot .small{color:#c5d3e0}

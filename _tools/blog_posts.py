@@ -1,26 +1,32 @@
 # -*- coding: utf-8 -*-
 """Blog posts for /blog/. Each post: slug, title (<60 chars), meta (<155), date, h1, summary, body (HTML), faq.
+Optional: updated (date of last real edit), author ("Nikams" shows the author box), cta=(url, label) for a start button at the top.
 Add new posts at the TOP of the list, then re-run _tools/build_seo_pages.py."""
 
 POSTS = [
 dict(
 slug="breathing-exercises-for-kids",
-title="7 Easy Breathing Exercises for Kids (Calm Down Fast)",
-meta="Simple breathing exercises for kids ages 4–12 that parents and teachers can use anywhere: balloon, flower, star and more. Free 1-minute guided version.",
+title="7 Breathing Exercises for Kids + a 1-Minute Game",
+meta="7 breathing exercises for kids ages 4–12, plus a free 1-minute breathing game they can follow on screen. For home, class or bedtime. No ads, no sign-up.",
 date="2026-11-29",
-h1="7 Easy Breathing Exercises for Kids That Actually Calm Them Down",
-summary="Slow breathing is one of the quickest, free ways to help a child calm down. Here are seven kid-friendly exercises, when to use them, and a free one-minute guided version your child can follow on screen.",
+updated="2026-12-18",
+author="Nikams",
+cta=("/?calm=1", "▶ Start the 1-minute breathing game"),
+h1="7 Breathing Exercises for Kids (and a 1-Minute Game to Try Now)",
+summary="These breathing exercises for kids take about a minute each and need no equipment. Start the free breathing game right now, or pick one of the seven exercises below to do together.",
 body="""
-<p><b>The short answer:</b> the best breathing exercises for kids are short (about one minute), use a picture or a story, and make the out-breath slower than the in-breath. Practice them when your child is already calm, so they are ready to use when big feelings arrive.</p>
+<p><b>The short answer:</b> the breathing exercises that work best for kids are short (about one minute), use a picture or a story, and make the out-breath slower than the in-breath. Practice them when your child is already calm, so they are ready to use when big feelings arrive.</p>
 
 <h2>Why slow breathing helps kids calm down</h2>
-<p>When children feel upset, their breathing gets fast and shallow. Slowing the breath down — especially making the breath out longer — is a simple signal to the body that it is safe to relax. You don't need any equipment, and it works in the car, in class or at bedtime.</p>
+<p>When children feel upset, their breathing gets fast and shallow. Slowing the breath down — especially making the breath out longer — is a simple signal to the body that it is safe to relax. It works in the car, in class or at bedtime.</p>
+<p>You may also hear this called <b>breathwork for kids</b>. It sounds technical, but for a six-year-old it just means paying attention to a few slow breaths.</p>
+<p>One minute can be enough to make a difference. In a <a href="https://ed.stanford.edu/news/how-calm-stressed-kid-one-minute-video-can-help-according-stanford-researchers">Stanford study of 342 children</a>, about 7 years old on average, kids who watched a one-minute video that guided them through four slow breaths had a lower heart rate than kids who watched a similar video without the breathing. The children were fairly calm to begin with, so the study doesn't tell us how well it works in the middle of a meltdown. That is one more reason to practice ahead of time.</p>
 
 <h2>1. Balloon breathing (ages 4+)</h2>
 <p>Put both hands on the belly. Breathe in through the nose and “blow up the balloon” in your tummy. Breathe out slowly through the mouth and feel the balloon shrink. Repeat five times.</p>
 
 <h2>2. Smell the flower, blow out the candle (ages 4+)</h2>
-<p>Hold up one finger as a flower and breathe in to smell it. Then hold up another finger as a candle and blow it out slowly. The story keeps young children focused on a long out-breath.</p>
+<p>Hold up one finger as a flower and breathe in to smell it. Then hold up another finger as a candle and blow it out slowly. The story keeps young children focused on a long out-breath. It is also the picture used in the Stanford video above.</p>
 
 <h2>3. Star breathing (ages 5+)</h2>
 <p>Spread one hand like a star. Trace up each finger while breathing in and down while breathing out. Five fingers equal five calm breaths — and kids can see when they are done.</p>
@@ -35,18 +41,24 @@ body="""
 <p>Draw a square in the air: breathe in for 4, hold for 4, breathe out for 4, hold for 4. Older kids like counting, and it works well before a test or a game.</p>
 
 <h2>7. A one-minute guided breath with Bodhi (ages 6–12)</h2>
-<p>Our free <a href="/calm-minute/">Calm Minute</a> shows a circle that grows as your child breathes in and shrinks as they breathe out, guided by Bodhi the baby elephant. It takes exactly one minute, has no ads and needs no sign-up.</p>
+<p>Some kids find it easier to follow a picture than a grown-up's voice. In our free <a href="/calm-minute/">Calm Minute</a>, a circle grows while your child breathes in and shrinks while they breathe out, with Bodhi the baby elephant in the middle. It lasts six slow breaths, a little under a minute, with no ads and no sign-up. <a href="/?calm=1">Open the breathing game</a> and do the first round side by side.</p>
 
 <h2>Tips for parents and teachers</h2>
 <ul>
 <li><b>Practice when calm.</b> A skill learned during calm moments is easier to use during upset ones.</li>
 <li><b>Do it together.</b> Children copy adults. Breathe with them instead of telling them to breathe.</li>
 <li><b>Keep it short.</b> One minute or five breaths is enough for most kids.</li>
-<li><b>Make it a routine.</b> Try one exercise before homework, after recess or at bedtime.</li>
+<li><b>Make it a routine.</b> Try one exercise before homework, after recess or at bedtime. If your child likes a warm-up before schoolwork, follow the breathing with one short <a href="/brain-games/">Brain Gym</a> game.</li>
+</ul>
+
+<h2>What children's health experts suggest</h2>
+<ul>
+<li>The American Academy of Pediatrics' parent site suggests <a href="https://www.healthychildren.org/English/healthy-living/emotional-wellness/Pages/Just-Breathe-The-Importance-of-Meditation-Breaks-for-Kids.aspx">adding deep breathing to the bedtime routine</a>, and taking a few deep breaths before a test or a game.</li>
+<li>Children's Health in Texas explains <a href="https://www.childrens.com/health-wellness/breathing-exercises-for-kids">how to teach belly breathing</a>: one hand on the belly, one on the chest, and practice while your child is calm.</li>
 </ul>
 <p>Breathing exercises are a helpful everyday tool, not a treatment. If you are worried about your child's anxiety or behavior, talk with your pediatrician or school counselor.</p>
 """,
-faq=[("How long should a breathing exercise for kids last?","About one minute, or five slow breaths, is enough for most children. Short and regular works better than long and rare."),
+faq=[("How long should a breathing exercise for kids last?","About one minute, or five to six slow breaths, is enough for most children. Short and regular works better than long and rare."),
      ("What age can kids start breathing exercises?","Many children can try simple ones like balloon breathing or “smell the flower, blow out the candle” from around age 4."),
      ("Is the Calm Minute free?","Yes. The BodhiCubs Calm Minute is free, has no ads and needs no sign-up.")],
 ),
