@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eef8ff">
+<title>Voice Tutor Demo | BodhiCubs</title>
+<meta name="description" content="Try the BodhiCubs voice-first science tutor prototype for elementary learners.">
+<style>
+:root{--ink:#183b5b;--blue:#176fa8;--green:#167b50;--pale:#eaf7ff;--gold:#fff0c4;--line:#d7e8f3}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#e5f6ff,#f4ffe9);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",Arial,sans-serif;min-height:100vh}
+button,select,input{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e39b20;outline-offset:3px}
+.wrap{max-width:1040px;margin:auto;padding:22px 16px 42px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.brand{font-size:25px;font-weight:900;color:#684bff;text-decoration:none}.brand span{color:#d9660c}
+.back{color:var(--blue);font-weight:800;text-decoration:none}
+.hero{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 12px 35px #24506b12}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);font-weight:900}
+h1{font-size:clamp(28px,5vw,42px);margin:8px 0}.sub{font-size:17px;line-height:1.5;color:#4e6880;max-width:700px;margin:0}
+.layout{display:grid;grid-template-columns: minmax(0,1.45fr) minmax(250px,.8fr);gap:18px;margin-top:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 28px #24506b0c}
+.lessonbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+select{border:1px solid #b8d4e5;border-radius:12px;padding:10px 12px;background:#f8fcff;color:var(--ink);font-weight:800}
+.lesson{background:linear-gradient(135deg,#e9f8ff,#f5ffe9);border-radius:18px;padding:18px;margin:16px 0}
+.lesson h2{margin:4px 0 8px;font-size:25px}.lesson p{line-height:1.55;margin:0;color:#3d5b73}
+.bodhi{font-size:64px;text-align:center;margin:8px 0 0;filter:drop-shadow(0 5px 3px #173b6020)}
+.status{font-weight:800;color:#507088;font-size:14px;min-height:22px;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.btn{border:0;border-radius:14px;padding:13px 17px;font-weight:900;cursor:pointer;box-shadow:0 5px 12px #173b6018}
+.primary{background:#176fa8;color:#fff}.green{background:#16804f;color:#fff}.light{background:#edf7ff;color:#17618e}.btn:disabled{opacity:.48;cursor:not-allowed}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:170px;max-height:340px;overflow:auto;padding:4px 2px}
+.msg{padding:12px 14px;border-radius:16px;line-height:1.45;max-width:92%;white-space:pre-wrap}
+.tutor{background:#eaf6ff;align-self:flex-start;border-bottom-left-radius:4px}.child{background:#e9f8e9;align-self:flex-end;border-bottom-right-radius:4px}
+.ask{display:flex;gap:8px;margin-top:12px}.ask input{min-width:0;flex:1;border:1px solid #b8d4e5;border-radius:13px;padding:12px;color:var(--ink)}
+.ask button{border:0;border-radius:13px;padding:0 16px;background:#176fa8;color:#fff;font-weight:900}
+.side h3{margin:0 0 10px}.side p,.side li{line-height:1.5;color:#526c82}.side ul{padding-left:20px}
+.tip{background:#fff6d9;border-radius:15px;padding:13px;font-weight:700;color:#76520b;font-size:14px;margin-top:14px}
+.notice{font-size:12px;color:#64798a;line-height:1.45;border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+footer{text-align:center;color:#60778a;font-size:13px;margin-top:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding:19px}.card{padding:16px}.ask{flex-wrap:wrap}.ask input{flex-basis:100%}.ask button{min-height:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="/">Bodhi<span>Cubs</span> 🌳</a><a class="back" href="/">← Back to BodhiCubs</a></header>
+<section class="hero">
+<div class="eyebrow">Experimental learning feature</div>
+<h1>Meet your Science Voice Tutor! 🎙️</h1>
+<p class="sub">Ask a question, listen to an explanation, and think like a scientist. This is an early voice-interaction demo for elementary learners.</p>
+</section>
+<div class="layout">
+<main class="card">
+<div class="lessonbar">
+<div><div class="eyebrow">Today’s mini lesson</div><strong>Science · Living things</strong></div>
+<label for="grade">Grade
+<select id="grade" aria-label="Choose grade"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option></select></label>
+</div>
+<div class="lesson">
+<div class="bodhi" aria-hidden="true">🌱☀️</div>
+<h2>Why do plants need sunlight?</h2>
+<p>Plants use light from the Sun to make their own food. This process is called photosynthesis. Let's explore the idea together!</p>
+</div>
+<div class="controls">
+<button class="btn primary" id="listenBtn" type="button">🔊 Listen to the lesson</button>
+<button class="btn green" id="talkBtn" type="button">🎤 Ask by voice</button>
+<button class="btn light" id="stopBtn" type="button">■ Stop audio</button>
+</div>
+<div class="status" id="status" role="status" aria-live="polite">Choose “Ask by voice” or type a question below.</div>
+<div class="chat" id="chat" aria-live="polite">
+<div class="msg tutor">Hi, scientist! I'm Bodhi, your learning buddy. 🌳 What would you like to know about plants?</div>
+</div>
+<form class="ask" id="askForm">
+<input id="question" type="text" maxlength="240" autocomplete="off" placeholder="Try: What happens if a plant gets no sunlight?" aria-label="Type your question">
+<button type="submit">Ask Bodhi</button>
+</form>
+<div class="tip">🌟 Think first: What do you think a plant needs besides sunlight? Tell me your idea!</div>
+<p class="notice"><strong>Demo and privacy note:</strong> This prototype uses your browser’s built-in speech features. Speech recognition availability and processing depend on the browser and device; some browsers may send audio to their speech service. This page does not save audio or chat history. Use with an adult. Do not enter names or other personal information. This is not yet a production AI tutor.</p>
+</main>
+<aside class="card side">
+<h3>What can I ask?</h3>
+<ul>
+<li>Why do plants need sunlight?</li>
+<li>What happens if a plant gets no water?</li>
+<li>Can plants make their own food?</li>
+<li>What are the parts of a plant?</li>
+<li>Ask me a quiz question!</li>
+</ul>
+<h3>How this demo works</h3>
+<p>Bodhi listens when you tap the microphone, answers using a small, curriculum-focused lesson guide, and can read the answer aloud.</p>
+<p><strong>Future version:</strong> A real AI tutor will support open-ended questions, grade-aware explanations, hints, quizzes and progress shared with a parent dashboard.</p>
+<div class="tip">Parents: this is a concept test, not a complete lesson or a substitute for teacher guidance.</div>
+</aside>
+</div>
+<footer>© BodhiCubs · Curious minds, calm hearts</footer>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const chat=$('chat'),status=$('status'),question=$('question');
+let recognition=null;
+function addMessage(text,who){const node=document.createElement('div');node.className='msg '+who;node.textContent=text;chat.appendChild(node);chat.scrollTop=chat.scrollHeight}
+function speak(text){if(!('speechSynthesis'in window)){status.textContent='Audio playback is not supported in this browser. You can still read the lesson.';return}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';utterance.rate=.92;utterance.pitch=1.04;window.speechSynthesis.speak(utterance)}
+function answer(raw){
+const q=raw.toLowerCase();let reply;
+if(/quiz|test|question me|ask me/.test(q)){reply='Let’s try a quick quiz! What do plants use sunlight to make? A) Their food  B) Rocks  C) Rain. Think about it, then tell me your answer.'}
+else if(/water|dry|no water/.test(q)){reply='Plants need water to move nutrients through their stems and leaves. Without enough water, a plant can wilt and may die. What do you think would happen if you watered a plant every day?'}
+else if(/parts|root|stem|leaf|flower/.test(q)){reply='A plant has different parts that do different jobs. Roots take in water and hold the plant in place. The stem supports the plant and moves water. Leaves capture sunlight to help make food. Can you name one plant part you can see outside?'}
+else if(/food|eat|photosynthesis|sunlight|sun|light/.test(q)){reply='Plants make their own food using light from the Sun, water and a gas in the air called carbon dioxide. This process is called photosynthesis. The leaves do much of this work. Why do you think a plant kept in a dark cupboard might become weak?'}
+else if(/hello|hi|hey/.test(q)){reply='Hello, scientist! 🌱 I’m happy to learn with you. Ask me about sunlight, water, roots, stems or leaves.'}
+else{reply='That is a thoughtful question! In this mini demo, I can help with plant sunlight, water, roots, stems, leaves and a short quiz. Try asking: “Why do plants need sunlight?”'}
+addMessage(raw,'child');addMessage(reply,'tutor');status.textContent='Bodhi answered. You can ask another question.';speak(reply)
+}
+$('listenBtn').addEventListener('click',()=>{const text='Plants use light from the Sun to make their own food. This process is called photosynthesis. Roots take in water, stems help move water, and leaves capture sunlight. What do you think a plant needs besides sunlight?';status.textContent='Playing the mini lesson.';speak(text)});
+$('stopBtn').addEventListener('click',()=>{if('speechSynthesis'in window)window.speechSynthesis.cancel();if(recognition)recognition.abort();status.textContent='Audio stopped.'});
+$('askForm').addEventListener('submit',e=>{e.preventDefault();const value=question.value.trim();if(!value)return;question.value='';answer(value)});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){recognition=new SpeechRecognition();recognition.lang='en-US';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>{status.textContent='Listening… Speak now.';$('talkBtn').disabled=true};recognition.onresult=e=>{const heard=e.results[0][0].transcript;status.textContent='I heard: “'+heard+'”';answer(heard)};recognition.onerror=e=>{status.textContent=e.error==='not-allowed'?'Microphone permission was blocked. You can type your question instead.':'I could not hear that clearly. Please try again or type your question.'};recognition.onend=()=>{$('talkBtn').disabled=false}}
+$('talkBtn').addEventListener('click',()=>{if(!recognition){status.textContent='Voice input is not supported in this browser. Please type your question instead.';question.focus();return}try{recognition.start()}catch(e){status.textContent='The microphone is busy. Please wait a moment and try again.'}});
+})();
+</script>
+</body>
+</html>
